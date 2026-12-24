@@ -23,3 +23,15 @@
 - `data/types.d.ts` 스키마 정의, `data/README.md` 추가 가이드 + 템플릿.
 - `src/select-top3.js`: 교차 검증(`awards.length >= 2`) 우선 정렬, 지역·세부지역·상황 태그 필터, 후보<3개 안내용 `isPartial`, `maxPage`와 원형 3곳 순환(`다른 3곳 보기` 0겹침 — 후보 6곳 이상), `relaxationOptions`, `listRegions`, `listAreas`.
 - 테스트: `tests/select-top3.test.js`(13개) + `tests/restaurants-data.test.js`(8개) — **23개 전체 통과**.
+
+### Stage 3 — 초극소 UI (핵심)
+
+- `index.html` + `styles.css` + `src/app.js`: 모노크롬 에디토리얼 카드.
+  - 첫 화면: `[지역]` + `[상황·목적 (선택)]` + 주 CTA `3곳 추천받기`.
+  - 결과: 정확히 **3장의 큰 카드** — 식당명·한 줄 요약·핵심 인증 배지 최대 2개(+N)·`네이버지도 열기`.
+  - 카드 탭 → **상세 출처 바텀시트** (모든 인증의 출처·연도·링크·확인일 + 확인된 주소/영업시간/휴무/전화만).
+  - `다른 3곳 보기` — 직전 3곳과 0겹침 순환(후보 6곳 이상).
+  - `전체 리스트 보기` 바텀시트로 분리 — 메인 화면은 3장 그대로 유지.
+  - 지역 바텀시트: 시·도 → 세부지역(선택), 상황 바텀시트: 6개 태그 + 상관없음.
+- 부가 파일: `favicon.svg`, `robots.txt`, `sitemap.xml`, `vercel.json`(보안·캐시 헤더).
+- 검증: `node --check` + 로컬 정적 서버 Playwright 스모크 — 서울 1페이지(용금옥·가겐·밍글스) → 다른 3곳(미토우·3대 삼계장인·금돼지식당), 상세 시트 3건 인증, Esc 닫힘, 콘솔 에러 0.

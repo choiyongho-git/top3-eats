@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://choiyongho-git.github.io/top3-eats/sitemap.xml

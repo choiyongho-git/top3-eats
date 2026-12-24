@@ -4,9 +4,97 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="지역과 상황만 고르면 교차 검증된 실패 없는 식당 3곳을 10초 만에. 가입 없음, 광고 없음.">
+  <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Top 3 Eats — 실패 없는 식당 3곳">
+  <meta property="og:description" content="미쉐린·블루리본·백년가게·방송으로 교차 검증된 식당만. 지역을 고르면 3곳을 10초 만에.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://choiyongho-git.github.io/top3-eats/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Top 3 Eats — 실패 없는 식당 3곳</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="app">Top 3 Eats</div>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="./" aria-label="Top 3 Eats 홈">TOP 3 <span>EATS</span></a>
+      <p class="topbar-note">가입 없음 · 광고 없음</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 처음 화면 -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <p class="eyebrow">VERIFIED ONLY</p>
+      <h1 id="heroTitle">10초 만에,<br>실패 없는 식당 3곳.</h1>
+      <p class="lede">미쉐린 · 블루리본 · 백년가게 · 방송에 <strong>두 번 이상</strong> 이름을 올린 식당만 모았습니다.</p>
+
+      <div class="picker" role="group" aria-label="지역과 상황 선택">
+        <button class="field" id="regionBtn" type="button" aria-haspopup="dialog">
+          <span class="field-label">지역</span>
+          <span class="field-value" id="regionValue">서울</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <button class="field" id="tagBtn" type="button" aria-haspopup="dialog">
+          <span class="field-label">상황 <em>선택</em></span>
+          <span class="field-value" id="tagValue">상관없음</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <button class="cta" id="goBtn" type="button">3곳 추천받기 <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="hint" id="homeHint" aria-live="polite"></p>
+    </section>
+
+    <!-- 불러오는 중 -->
+    <section class="state" id="loadingState" aria-live="polite">
+      <p class="state-title">검증된 식당을 불러오는 중…</p>
+    </section>
+
+    <!-- 불러오기 실패 -->
+    <section class="state" id="errorState" hidden>
+      <p class="state-title">식당 목록을 불러오지 못했어요.</p>
+      <p class="state-desc">인터넷 연결을 확인하고 다시 시도해 주세요.</p>
+      <button class="cta" id="retryBtn" type="button">다시 불러오기</button>
+    </section>
+
+    <!-- 결과 화면 -->
+    <section class="results" id="results" hidden aria-labelledby="resultTitle">
+      <div class="result-head">
+        <div>
+          <p class="eyebrow" id="resultScope">서울 · 상황 무관</p>
+          <h2 id="resultTitle">검증된 Top 3</h2>
+        </div>
+        <button class="ghost" id="changeBtn" type="button">조건 바꾸기</button>
+      </div>
+
+      <div class="notice" id="emptyNotice" hidden></div>
+
+      <ol class="cards" id="cards" aria-live="polite"></ol>
+
+      <div class="result-actions" id="resultActions">
+        <button class="cta secondary" id="moreBtn" type="button">다른 3곳 보기 ↻</button>
+        <button class="ghost wide" id="listBtn" type="button" aria-haspopup="dialog" aria-expanded="false">전체 리스트 보기</button>
+        <p class="hint" id="moreHint"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 바텀시트 -->
+  <div class="backdrop" id="backdrop" hidden></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <header class="sheet-head">
+      <h2 class="sheet-title" id="sheetTitle">제목</h2>
+      <button class="icon-btn" id="sheetClose" type="button" aria-label="닫기">✕</button>
+    </header>
+    <div class="sheet-body" id="sheetBody" tabindex="-1"></div>
+  </section>
+
+  <footer class="foot">
+    <p>인증 출처는 각 식당의 <strong>상세 출처</strong>에서 모두 확인할 수 있습니다. 방문 전 영업시간·휴무는 매장에 확인하세요.</p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
 </body>
 </html>
