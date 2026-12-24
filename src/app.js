@@ -48,6 +48,9 @@ const els = {
   sheetTitle: $('#sheetTitle'),
   sheetClose: $('#sheetClose'),
   sheetBody: $('#sheetBody'),
+  themeBtn: $('#themeBtn'),
+  themeIcon: $('#themeIcon'),
+  themeColorMeta: $('#themeColorMeta'),
 };
 
 const state = {
@@ -204,12 +207,18 @@ function showNotice(title, desc, withRelax) {
     )
     .join('');
   const canReset = Boolean(state.area || state.tag);
+  const canGoSeoul = state.region !== '서울';
+  const fallback =
+    options.length === 0 && !canReset && canGoSeoul
+      ? '<button class="ghost" type="button" data-action="reset-all">서울 전체로 보기</button>'
+      : '';
   els.emptyNotice.innerHTML = `
     <p class="notice-title">${esc(title)}</p>
     <p class="notice-desc">${esc(desc)}</p>
     <div class="notice-actions">
       ${buttons}
       ${canReset ? '<button class="ghost" type="button" data-action="reset">조건 초기화</button>' : ''}
+      ${fallback}
     </div>`;
   els.emptyNotice.hidden = false;
 }
@@ -432,6 +441,33 @@ function trapFocus(event) {
   }
 }
 
+/* ── 테마 ─────────────────────────────── */
+
+function currentTheme() {
+  const explicit = document.documentElement.dataset.theme;
+  if (explicit === 'dark' || explicit === 'light') return explicit;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function syncThemeButton() {
+  const dark = currentTheme() === 'dark';
+  els.themeBtn.setAttribute('aria-pressed', String(dark));
+  els.themeBtn.setAttribute('aria-label', dark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
+  els.themeIcon.textContent = dark ? '☀' : '☾';
+  if (els.themeColorMeta) els.themeColorMeta.setAttribute('content', dark ? '#101010' : '#faf9f6');
+}
+
+function toggleTheme() {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try {
+    localStorage.setItem('top3-theme', next);
+  } catch {
+    // 저장이 막힌 환경(사파리 프라이빗 등)에서는 이번 세션에만 적용
+  }
+  syncThemeButton();
+}
+
 /* ── 이벤트 ─────────────────────────────── */
 
 function applyFilters(next) {
@@ -471,6 +507,8 @@ function onClick(event) {
     if (opt) applyFilters(opt.filters);
   } else if (action === 'reset') {
     applyFilters({ region: state.region, area: null, tag: null });
+  } else if (action === 'reset-all') {
+    applyFilters({ region: '서울', area: null, tag: null });
   } else if (action === 'close') {
     closeSheet();
   }
@@ -504,6 +542,11 @@ function init() {
   els.backdrop.addEventListener('click', closeSheet);
   document.addEventListener('click', onClick);
   document.addEventListener('keydown', onKeydown);
+  els.themeBtn.addEventListener('click', toggleTheme);
+  if (typeof window.matchMedia === 'function') {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', syncThemeButton);
+  }
+  syncThemeButton();
 
   loadData();
 }

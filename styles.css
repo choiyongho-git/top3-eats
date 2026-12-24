@@ -1,7 +1,7 @@
 /* Top 3 Eats — monochrome editorial, mobile first */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #faf9f6;
   --surface: #ffffff;
   --surface-2: #f3f1ec;
@@ -21,8 +21,26 @@
     "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101010;
+  --surface: #1a1a19;
+  --surface-2: #232321;
+  --ink: #f2f0ea;
+  --ink-2: #b6b2a8;
+  --ink-3: #86817a;
+  --line: #2e2d2a;
+  --line-strong: #f2f0ea;
+  --on-ink: #101010;
+  --scrim: rgba(0, 0, 0, 0.62);
+  --badge-bg: #262623;
+  --focus: #8ab4ff;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #101010;
     --surface: #1a1a19;
     --surface-2: #232321;
@@ -45,9 +63,14 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -139,6 +162,17 @@ button {
   font-size: 12px;
   color: var(--ink-3);
   letter-spacing: 0.02em;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-btn {
+  font-size: 17px;
+  line-height: 1;
 }
 
 main {
@@ -347,6 +381,7 @@ main {
 
 .results {
   padding: 28px 0 8px;
+  scroll-margin-top: 64px;
 }
 
 .result-head {
@@ -433,6 +468,7 @@ main {
 }
 
 .card-name {
+  display: block;
   margin: 6px 0 0;
   font-size: 25px;
   line-height: 1.2;
@@ -443,6 +479,7 @@ main {
 }
 
 .card-summary {
+  display: block;
   margin: 8px 0 0;
   font-size: 14.5px;
   line-height: 1.55;
@@ -768,9 +805,16 @@ main {
 }
 
 .award-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin: -10px 0 -10px -4px;
+  padding: 0 4px;
   font-size: 13px;
   font-weight: 700;
   text-underline-offset: 3px;
+  overflow-wrap: anywhere;
 }
 
 .award-checked {
@@ -806,6 +850,8 @@ main {
 }
 
 .fact a {
+  display: inline-block;
+  padding: 5px 0;
   text-underline-offset: 3px;
 }
 
@@ -913,6 +959,23 @@ main {
   select,
   textarea {
     font-size: 16px;
+  }
+  body {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+  main,
+  .foot {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+  .topbar-inner {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+  .sheet {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
 }
 
