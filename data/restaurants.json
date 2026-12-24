@@ -1,0 +1,3515 @@
+{
+ "meta": {
+  "title": "Top 3 Eats — 교차 검증 맛집 데이터",
+  "generatedAt": "2026-12-24T21:30:00+09:00",
+  "count": 115,
+  "criteria": "미쉐린 가이드 서울·부산 2026, 블루리본 서베이 서울의 맛집 2026, 백년가게 지정현황(2026-08-20), 그리고 방송·유튜브 출연 영상만 수록. 모든 award는 source/category/year/verified/sourceUrl/lastChecked 포함.",
+  "tags": [
+   "혼밥",
+   "데이트",
+   "모임",
+   "노포",
+   "가성비",
+   "특별한 날"
+  ]
+ },
+ "restaurants": [
+  {
+   "id": "gaggen",
+   "name": "가겐",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "가이세키",
+   "summary": "최현아·원진희 부부 셰프의 모던 가이세키. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 압구정로80길 19-1 (청담동)",
+   "hours": "19:00~22:30 (화~토)",
+   "closedDays": "월·일요일",
+   "phone": "010-4584-2154",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/573",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "비밀이야 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=_moYk6f6jQw&t=510s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1618063021"
+  },
+  {
+   "id": "mingles",
+   "name": "밍글스",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템포러리 한식",
+   "summary": "한국의 장과 발효를 현대적으로 풀어낸 강민구 셰프의 뉴코리안. 미쉐린 3스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 도산대로67길 19 힐탑빌딩 2층 (청담동)",
+   "hours": "12:00~22:00 (브레이크타임 15:00~18:00)",
+   "closedDays": "월·일요일",
+   "phone": "02-515-7306",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 3스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "비밀이야 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=BCgIOkje9oQ",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/35215752"
+  },
+  {
+   "id": "mitou",
+   "name": "미토우",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "가이세키·일식",
+   "summary": "직접 기른 채소와 담근 미소로 내는 권영운·김보미 셰프의 가이세키. 미쉐린 2스타·그린 스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 도산대로70길 24 (청담동)",
+   "hours": "18:00~22:00",
+   "closedDays": "월·일요일",
+   "phone": "0507-1306-9914",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 2스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 그린 스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.michelin.co.kr/categories/michelin-news-and-information/michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AF%B8%ED%86%A0%EC%9A%B0%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "kwon-sook-soo",
+   "name": "권숙수",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "모던 한식",
+   "summary": "1인 독상과 김치 카트로 정평이 난 권우중 셰프의 모던 한식 파인다이닝. 미쉐린 2스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 압구정로80길 37 이에스빌딩 4층 (청담동)",
+   "hours": "12:00~22:00 (브레이크타임 15:00~18:00)",
+   "closedDays": "월·일요일",
+   "phone": "02-542-6268",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 2스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B6%8C%EC%88%99%EC%88%98%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "soigne",
+   "name": "스와니예",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템포러리",
+   "summary": "계절마다 주제가 바뀌는 '에피소드' 코스로 유명한 이준 셰프의 컨템포러리. 미쉐린 2스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 강남대로 652 신사스퀘어 2층 (신사동)",
+   "hours": "12:00~22:00 (브레이크타임 15:00~18:00)",
+   "closedDays": "월요일",
+   "phone": "02-3477-9386",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 2스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%99%80%EB%8B%88%EC%98%88%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "alla-prima",
+   "name": "알라프리마",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템포러리",
+   "summary": "일식의 감각을 유러피언 코스로 풀어내는 김진혁 셰프의 테이스팅 메뉴. 미쉐린 2스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 학동로17길 13 (논현동)",
+   "hours": "12:00~22:00 (브레이크타임 15:00~18:00)",
+   "closedDays": "화요일",
+   "phone": "02-511-2555",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 2스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%8C%EB%9D%BC%ED%94%84%EB%A6%AC%EB%A7%88%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "jungsik",
+   "name": "정식당",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "뉴코리안",
+   "summary": "임정식 셰프의 '뉴코리안' 코스. 미쉐린 2스타·블루리본 3개를 동시에 받은 서울 대표 파인다이닝.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 선릉로158길 11 (청담동)",
+   "hours": "12:00~22:00 (브레이크타임 15:00~17:30)",
+   "closedDays": "명절 연휴",
+   "phone": "02-517-4654",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 2스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%95%EC%8B%9D%EB%8B%B9%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "mosu-seoul",
+   "name": "모수서울",
+   "region": "서울",
+   "area": "용산구",
+   "cuisine": "컨템포러리",
+   "summary": "안성재 셰프가 이태원으로 자리를 옮겨 다시 연 컨템포러리. 미쉐린 2스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 용산구 회나무로41길 4 (이태원동)",
+   "hours": "18:00~22:00 (화~토)",
+   "closedDays": "월·일요일",
+   "phone": "02-793-5995",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 2스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/573",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A8%EC%88%98%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC"
+  },
+  {
+   "id": "sosuheon",
+   "name": "소수헌",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "스시",
+   "summary": "국가유산 고택에서 즐기는 박경재 셰프의 하이엔드 스시. 미쉐린 2스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 중구 만리재로21길 8 (만리동2가)",
+   "hours": "화~금 12:00~21:00 (브레이크타임 14:00~18:30), 토 12:00~14:00",
+   "closedDays": "월·일요일",
+   "phone": "0502-1933-1337",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 2스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/573",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EC%88%98%ED%97%8C%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "goryori-ken",
+   "name": "고료리켄",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "모던 재패니즈",
+   "summary": "프렌치·이탈리안 터치를 더한 김건 셰프의 컨템포러리 재패니즈 오마카세. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 언주로152길 15-3 2층 (신사동)",
+   "hours": "18:00~22:00",
+   "closedDays": "월·일요일",
+   "phone": "02-511-7809",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B3%A0%EB%A3%8C%EB%A6%AC%EC%BC%84%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "lamant-secret",
+   "name": "라망시크레",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "컨템포러리 프렌치",
+   "summary": "레스케이프 호텔 최상층에서 계절 코스를 내는 컨템포러리 프렌치. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 중구 퇴계로 67 레스케이프 호텔 26층 (회현동1가)",
+   "hours": "12:00~22:00 (브레이크타임 15:00~18:00)",
+   "closedDays": "일요일",
+   "phone": "02-317-4003",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9D%BC%EB%A7%9D%EC%8B%9C%ED%81%AC%EB%A0%88%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "lamitie",
+   "name": "라미띠에",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프렌치",
+   "summary": "장명식 셰프의 클래식 프렌치. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 도산대로67길 30 2층 (청담동)",
+   "hours": "12:00~22:00 (브레이크타임 15:00~17:00)",
+   "closedDays": "화요일",
+   "phone": "02-546-9621",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9D%BC%EB%AF%B8%EB%9D%A0%EC%97%90%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "muoki",
+   "name": "무오키",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템포러리 프렌치",
+   "summary": "박무현 셰프의 컨템포러리 프렌치. 계절 테마 코스와 오픈 키친. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 학동로55길 12-12 (청담동)",
+   "hours": "12:00~22:00 (브레이크타임 15:00~18:00)",
+   "closedDays": "일요일",
+   "phone": "010-2948-4171",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AC%B4%EC%98%A4%ED%82%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "7th-door",
+   "name": "세븐스도어",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템포러리",
+   "summary": "발효와 숙성을 주제로 한 김대천 셰프의 코스. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 학동로97길 41 리유빌딩 4층 (청담동)",
+   "hours": "12:00~22:00 (브레이크타임 15:00~18:00)",
+   "closedDays": "월·일요일",
+   "phone": "010-9660-3011",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%84%B8%EB%B8%90%EC%8A%A4%EB%8F%84%EC%96%B4%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "onjium",
+   "name": "온지음",
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "모던 한식",
+   "summary": "정통 한식을 현대적으로 재해석하는 서울 대표 모던 한식. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 종로구 효자로 49 4층 (창성동)",
+   "hours": "12:00~22:00 (브레이크타임 15:00~18:00)",
+   "closedDays": "월·토·일요일",
+   "phone": "02-6952-0024",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A8%EC%A7%80%EC%9D%8C%20%EC%A2%85%EB%A1%9C%EA%B5%AC"
+  },
+  {
+   "id": "eatanic-garden",
+   "name": "이타닉가든",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "뉴코리안",
+   "summary": "손종원 셰프의 프렌치 기법 뉴코리안. 도심 전망과 와인·전통주 페어링. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 테헤란로 231 조선팰리스강남 36층 (역삼동)",
+   "hours": "12:00~22:00 (브레이크타임 15:00~18:00)",
+   "closedDays": "월·화요일",
+   "phone": "02-727-7610",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B4%ED%83%80%EB%8B%89%EA%B0%80%EB%93%A0%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "hane",
+   "name": "하네",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "스시",
+   "summary": "최주용 셰프의 하이엔드 스시 오마카세. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 언주로172길 14 (신사동)",
+   "hours": "화~토 12:00~21:00 (브레이크타임 13:40~18:30)",
+   "closedDays": "월·일요일",
+   "phone": "0507-1440-0887",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/573",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%98%EB%84%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "haobin",
+   "name": "호빈",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "중식",
+   "summary": "후덕죽 셰프의 광동식 파인다이닝. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "모임"
+   ],
+   "address": "서울 중구 동호로 287 앰배서더 서울 풀만 2층 (장충동2가)",
+   "hours": "매일 11:30~22:00 (브레이크타임 14:30~18:00)",
+   "closedDays": "연중무휴",
+   "phone": "02-2270-3141",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/573",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%98%B8%EB%B9%88%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "kang-minchul",
+   "name": "강민철레스토랑",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프렌치",
+   "summary": "화려한 플레이팅의 클래식 프렌치 코스. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 도산대로63길 18 (청담동)",
+   "hours": "12:00~22:00 (브레이크타임 14:30~18:00)",
+   "closedDays": "월·일요일",
+   "phone": "02-545-2511",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%AF%BC%EC%B2%A0%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "solbam",
+   "name": "솔밤",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "뉴코리안",
+   "summary": "엄태준 셰프의 12코스 한식 기반 컨템포러리. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 학동로 231 (논현동)",
+   "hours": "17:30~22:30",
+   "closedDays": "일요일",
+   "phone": "070-4405-7788",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%94%EB%B0%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "zero-complex",
+   "name": "제로컴플렉스",
+   "region": "서울",
+   "area": "용산구",
+   "cuisine": "컨템포러리 프렌치",
+   "summary": "이충후 셰프의 네오비스트로 프렌치 코스. 미쉐린 1스타·블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 용산구 서빙고로59길 11-8 (서빙고동)",
+   "hours": "12:00~22:30 (브레이크타임 15:30~18:00)",
+   "closedDays": "월요일",
+   "phone": "02-532-0876",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EB%A1%9C%EC%BB%B4%ED%94%8C%EB%A0%89%EC%8A%A4%20%EC%9A%A9%EC%82%B0%EA%B5%AC"
+  },
+  {
+   "id": "hongbogak",
+   "name": "홍보각",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "중식",
+   "summary": "여경래 셰프의 불도장·모자새우. 블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "모임"
+   ],
+   "address": "서울 강남구 봉은사로 130 노보텔 앰배서더 강남 LL층 (역삼동)",
+   "hours": "12:00~21:30 (브레이크타임 15:00~18:00)",
+   "closedDays": "연중무휴",
+   "phone": "02-531-6479",
+   "awards": [
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "정준하하하 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=yRQj5R6xR0o&t=756s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1151061731"
+  },
+  {
+   "id": "samwon-garden",
+   "name": "삼원가든",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "한우 갈비",
+   "summary": "1981년 창업한 서울 대표 양념갈비집. 블루리본 3개·백년가게.",
+   "tags": [
+    "모임",
+    "특별한 날"
+   ],
+   "address": "서울 강남구 언주로 835 (신사동)",
+   "hours": "월~금 11:30~21:30 (브레이크타임 14:30~17:30), 토~일 11:00~21:00",
+   "closedDays": "연중무휴",
+   "phone": "02-548-3030",
+   "awards": [
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "중소벤처기업부·소상공인시장진흥공단",
+     "category": "백년가게",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://python-choigosu.com/baeknyeon/11/",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%BC%EC%9B%90%EA%B0%80%EB%93%A0%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "gigas",
+   "name": "기가스",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "지중해식",
+   "summary": "정하완 셰프의 지중해 요리. 미쉐린 1스타·그린 스타.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 중구 퇴계로6가길 30 피크닉 3층",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 1스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 그린 스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.michelin.co.kr/categories/michelin-news-and-information/michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B8%B0%EA%B0%80%EC%8A%A4%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "sushi-cho",
+   "name": "스시조",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "스시",
+   "summary": "웨스틴 조선 서울 20층의 스시야. 블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 중구 소공로 106 웨스틴조선호텔 20층 (소공동)",
+   "hours": "12:00~22:00 (브레이크타임 15:00~17:30)",
+   "closedDays": "연중무휴",
+   "phone": "02-317-0373",
+   "awards": [
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EC%A1%B0%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "ariake",
+   "name": "아리아께",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "가이세키·스시",
+   "summary": "서울신라호텔 2층의 일식당. 블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 중구 동호로 249 서울신라호텔 2층 (장충동2가)",
+   "hours": "12:00~21:30 (브레이크타임 14:30~17:30)",
+   "closedDays": "연중무휴",
+   "phone": "02-2230-3356",
+   "awards": [
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%84%EB%A6%AC%EC%95%84%EA%BB%98%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "palsun",
+   "name": "팔선",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "중식",
+   "summary": "서울신라호텔 2층의 정통 중식당. 블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "모임"
+   ],
+   "address": "서울 중구 동호로 249 서울신라호텔 2층 (장충동2가)",
+   "hours": "12:00~21:30 (브레이크타임 14:30~17:30)",
+   "closedDays": "연중무휴",
+   "phone": "02-2230-3366",
+   "awards": [
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8C%94%EC%84%A0%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "passionne",
+   "name": "파씨오네",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프렌치",
+   "summary": "채소 활용에 강한 이방원 셰프의 모던 프렌치. 블루리본 3개.",
+   "tags": [
+    "특별한 날",
+    "데이트"
+   ],
+   "address": "서울 강남구 언주로164길 39 2층 (신사동)",
+   "hours": "월~금 12:00~22:00 (브레이크타임 15:00~18:00), 토 12:00~21:30 (브레이크타임 15:30~18:00)",
+   "closedDays": "일요일",
+   "phone": "02-546-7719",
+   "awards": [
+    {
+     "source": "블루리본 서베이 2026",
+     "category": "블루리본 3개",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8C%8C%EC%94%A8%EC%98%A4%EB%84%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "yonggeumok",
+   "name": "용금옥",
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "추어탕",
+   "summary": "1982년 창업한 서촌 골목의 서울식 추어탕 노포. 빕 구르망·백년가게·방송 3중 검증.",
+   "tags": [
+    "혼밥",
+    "노포",
+    "가성비"
+   ],
+   "address": "서울 종로구 자하문로 41-2 1층",
+   "hours": null,
+   "closedDays": null,
+   "phone": "02-777-4749",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "중소벤처기업부·소상공인시장진흥공단",
+     "category": "백년가게",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://python-choigosu.com/baeknyeon/11/",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "놀면 뭐하니? (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=cZFKGBJ9pdE&t=653s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/12968683"
+  },
+  {
+   "id": "yeokjeon-hoekwan",
+   "name": "역전회관",
+   "region": "서울",
+   "area": "마포구",
+   "cuisine": "불고기",
+   "summary": "1966년 창업한 마포의 바싹불고기 노포. 빕 구르망·백년가게.",
+   "tags": [
+    "모임",
+    "노포"
+   ],
+   "address": "서울 마포구 토정로37길 47 (합정동)",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "중소벤처기업부·소상공인시장진흥공단",
+     "category": "백년가게",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://python-choigosu.com/baeknyeon/11/",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AD%EC%A0%84%ED%9A%8C%EA%B4%80%20%EB%A7%88%ED%8F%AC%EA%B5%AC"
+  },
+  {
+   "id": "3dae-samgyetang",
+   "name": "3대 삼계장인",
+   "region": "서울",
+   "area": "서초구",
+   "cuisine": "삼계탕",
+   "summary": "3대째 이어온 서초의 삼계탕집. 2026 빕 구르망 신규 선정·백년가게.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "서울 서초구 반포대로28길 56-3",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/korea-bib-gourmand-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "중소벤처기업부·소상공인시장진흥공단",
+     "category": "백년가게",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://python-choigosu.com/baeknyeon/11/",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/3%EB%8C%80%20%EC%82%BC%EA%B3%84%EC%9E%A5%EC%9D%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC"
+  },
+  {
+   "id": "geumdwaeji",
+   "name": "금돼지식당",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "돼지고기구이",
+   "summary": "약수역 눈꽃목살로 유명한 돼지고기구이집. 빕 구르망·방송 검증.",
+   "tags": [
+    "모임",
+    "데이트"
+   ],
+   "address": "서울 중구 다산로 149 1층",
+   "hours": "11:30~23:00",
+   "closedDays": null,
+   "phone": "0507-1307-8750",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "와썹맨 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=aOs0ymFYBRE&t=232s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/37869877"
+  },
+  {
+   "id": "pildong-myeonok",
+   "name": "필동면옥",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "평양냉면",
+   "summary": "충무로 골목의 평양냉면집. 빕 구르망·할명수(박명수) 검증.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "서울 중구 서애로 26 (필동3가)",
+   "hours": null,
+   "closedDays": null,
+   "phone": "02-2266-2611",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "할명수 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=V0uFH9tGhVU&t=351s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/11678838"
+  },
+  {
+   "id": "gosari-express",
+   "name": "고사리 익스프레스",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "비건",
+   "summary": "신당중앙시장의 비건 면 요리. 2026 빕 구르망·그린 스타 신규 선정.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/korea-bib-gourmand-2026",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "미쉐린 그린 스타",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.michelin.co.kr/categories/michelin-news-and-information/michelin-guide-seoul-busan-2026",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B3%A0%EC%82%AC%EB%A6%AC%20%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "uraeok",
+   "name": "우래옥",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "평양냉면",
+   "summary": "을지로의 평양냉면·불고기 명가. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "모임",
+    "가성비"
+   ],
+   "address": "서울 중구 창경궁로 62-29",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9A%B0%EB%9E%98%EC%98%A5%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "daeseongjip",
+   "name": "대성집",
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "도가니탕",
+   "summary": "사직동 도가니탕 노포. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "서울 종로구 사직로 5",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8C%80%EC%84%B1%EC%A7%91%20%EC%A2%85%EB%A1%9C%EA%B5%AC"
+  },
+  {
+   "id": "mapo-ok",
+   "name": "마포옥",
+   "region": "서울",
+   "area": "마포구",
+   "cuisine": "설렁탕",
+   "summary": "마포의 한우 설렁탕 전문. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "서울 마포구 토정로 312",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A7%88%ED%8F%AC%EC%98%A5%20%EB%A7%88%ED%8F%AC%EA%B5%AC"
+  },
+  {
+   "id": "okdongsik",
+   "name": "옥동식",
+   "region": "서울",
+   "area": "마포구",
+   "cuisine": "돼지국밥",
+   "summary": "합정역 김치만두와 돼지국밥. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "서울 마포구 양화로7길 44-10",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A5%EB%8F%99%EC%8B%9D%20%EB%A7%88%ED%8F%AC%EA%B5%AC"
+  },
+  {
+   "id": "hwanggeum-kongbat",
+   "name": "황금콩밭",
+   "region": "서울",
+   "area": "마포구",
+   "cuisine": "두부",
+   "summary": "직접 만든 두부 요리를 내는 공덕역 두부집. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "모임"
+   ],
+   "address": "서울 마포구 마포대로16길 9",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%99%A9%EA%B8%88%EC%BD%A9%EB%B0%AD%20%EB%A7%88%ED%8F%AC%EA%B5%AC"
+  },
+  {
+   "id": "hwangsaengga",
+   "name": "황생가 칼국수",
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "칼국수",
+   "summary": "북촌 한옥 골목의 칼국수·만두. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "서울 종로구 북촌로5길 78",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%99%A9%EC%83%9D%EA%B0%80%20%EC%B9%BC%EA%B5%AD%EC%88%98%20%EC%A2%85%EB%A1%9C%EA%B5%AC"
+  },
+  {
+   "id": "samcheongdong-sujebi",
+   "name": "삼청동 수제비",
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "수제비",
+   "summary": "삼청동길의 바지락 수제비. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "서울 종로구 삼청로 101-1",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%BC%EC%B2%AD%EB%8F%99%20%EC%88%98%EC%A0%9C%EB%B9%84%20%EC%A2%85%EB%A1%9C%EA%B5%AC"
+  },
+  {
+   "id": "mijin",
+   "name": "미진",
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "메밀국수",
+   "summary": "광화문 메밀국수·메밀전병. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AF%B8%EC%A7%84%20%EC%A2%85%EB%A1%9C%EA%B5%AC"
+  },
+  {
+   "id": "jaha-son-mandu",
+   "name": "자하 손만두",
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "만두",
+   "summary": "청와대 앞 골목의 북한식 손만두·만둣국. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "서울 종로구 백석동길 12",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9E%90%ED%95%98%20%EC%86%90%EB%A7%8C%EB%91%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC"
+  },
+  {
+   "id": "jungin-myeonok",
+   "name": "정인면옥",
+   "region": "서울",
+   "area": "영등포구",
+   "cuisine": "평양냉면",
+   "summary": "여의도 국회 앞 평양냉면집. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "모임"
+   ],
+   "address": "서울 영등포구 국회대로76길 10",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%95%EC%9D%B8%EB%A9%B4%EC%98%A5%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC"
+  },
+  {
+   "id": "yangyang-memil",
+   "name": "양양 메밀 막국수",
+   "region": "서울",
+   "area": "서초구",
+   "cuisine": "막국수",
+   "summary": "강원 양양식 메밀 막국수. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%96%91%EC%96%91%20%EB%A9%94%EB%B0%80%20%EB%A7%89%EA%B5%AD%EC%88%98%20%EC%84%9C%EC%B4%88%EA%B5%AC"
+  },
+  {
+   "id": "limbyungjoo-kalguksu",
+   "name": "임병주 산동 칼국수",
+   "region": "서울",
+   "area": "서초구",
+   "cuisine": "칼국수",
+   "summary": "강남역 뒤 골목의 바지락 칼국수. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "서울 서초구 강남대로37길 65",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9E%84%EB%B3%91%EC%A3%BC%20%EC%82%B0%EB%8F%99%20%EC%B9%BC%EA%B5%AD%EC%88%98%20%EC%84%9C%EC%B4%88%EA%B5%AC"
+  },
+  {
+   "id": "subaru",
+   "name": "스바루",
+   "region": "서울",
+   "area": "서초구",
+   "cuisine": "소바",
+   "summary": "방배동의 자루소바 전문점. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "데이트"
+   ],
+   "address": "서울 서초구 방배중앙로21길 7",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EB%B0%94%EB%A3%A8%20%EC%84%9C%EC%B4%88%EA%B5%AC"
+  },
+  {
+   "id": "yurimmyeon",
+   "name": "유림면",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "메밀국수",
+   "summary": "시청역 메밀국수집. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "서울 중구 서소문로 139-1",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9C%A0%EB%A6%BC%EB%A9%B4%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "mandujip",
+   "name": "만두집",
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "만두",
+   "summary": "압구정의 만두전골. 2026 빕 구르망.",
+   "tags": [
+    "모임",
+    "가성비"
+   ],
+   "address": "서울 강남구 압구정로 338",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A7%8C%EB%91%90%EC%A7%91%20%EA%B0%95%EB%82%A8%EA%B5%AC"
+  },
+  {
+   "id": "jinjin",
+   "name": "진진",
+   "region": "서울",
+   "area": "마포구",
+   "cuisine": "중식",
+   "summary": "합정의 중식당. 2026 빕 구르망.",
+   "tags": [
+    "모임",
+    "가성비"
+   ],
+   "address": "서울 마포구 월드컵북로1길 60",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A7%84%20%EB%A7%88%ED%8F%AC%EA%B5%AC"
+  },
+  {
+   "id": "oreno-ramen",
+   "name": "오레노 라멘",
+   "region": "서울",
+   "area": "마포구",
+   "cuisine": "라멘",
+   "summary": "상수역 토리빠이탄 라멘. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "서울 마포구 독막로6길 14",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A4%EB%A0%88%EB%85%B8%20%EB%9D%BC%EB%A9%98%20%EB%A7%88%ED%8F%AC%EA%B5%AC"
+  },
+  {
+   "id": "sarukame",
+   "name": "사루카메",
+   "region": "서울",
+   "area": "마포구",
+   "cuisine": "라멘",
+   "summary": "연남동 라멘집. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "데이트"
+   ],
+   "address": "서울 마포구 연남로 15",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%AC%EB%A3%A8%EC%B9%B4%EB%A9%94%20%EB%A7%88%ED%8F%AC%EA%B5%AC"
+  },
+  {
+   "id": "nishimuramen",
+   "name": "니시무라멘",
+   "region": "서울",
+   "area": "마포구",
+   "cuisine": "라멘",
+   "summary": "연남동 니시무라멘 서울점. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "데이트"
+   ],
+   "address": "서울 마포구 동교로 265",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8B%88%EC%8B%9C%EB%AC%B4%EB%9D%BC%EB%A9%98%20%EB%A7%88%ED%8F%AC%EA%B5%AC"
+  },
+  {
+   "id": "gaeseong-mandu-koong",
+   "name": "개성만두 궁",
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "만두",
+   "summary": "인사동 개성식 만두전골. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "서울 종로구 인사동10길 11-3",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%9C%EC%84%B1%EB%A7%8C%EB%91%90%20%EA%B6%81%20%EC%A2%85%EB%A1%9C%EA%B5%AC"
+  },
+  {
+   "id": "ggupdang",
+   "name": "꿉당",
+   "region": "서울",
+   "area": "서초구",
+   "cuisine": "바비큐",
+   "summary": "서초 'KOKUMI' 목살로 유명한 돼지고기구이. 2026 빕 구르망.",
+   "tags": [
+    "모임",
+    "데이트"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%BF%89%EB%8B%B9%20%EC%84%9C%EC%B4%88%EA%B5%AC"
+  },
+  {
+   "id": "sobakiri-suzu",
+   "name": "소바키리 스즈",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "소바",
+   "summary": "한국산 메밀 '소토이치' 방식의 자루소바. 2026 빕 구르망 신규.",
+   "tags": [
+    "혼밥",
+    "데이트"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/korea-bib-gourmand-2026",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EB%B0%94%ED%82%A4%EB%A6%AC%20%EC%8A%A4%EC%A6%88%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "andeok",
+   "name": "안덕",
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "한식",
+   "summary": "서촌의 소고기 냉국수·만둣국. 2026 빕 구르망 신규.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/korea-bib-gourmand-2026",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%88%EB%8D%95%20%EC%A2%85%EB%A1%9C%EA%B5%AC"
+  },
+  {
+   "id": "oilje",
+   "name": "오일제",
+   "region": "서울",
+   "area": "용산구",
+   "cuisine": "한식",
+   "summary": "들깨 미역국 한 메뉴로 승부하는 용산 식당. 2026 빕 구르망 신규.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/korea-bib-gourmand-2026",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A4%EC%9D%BC%EC%A0%9C%20%EC%9A%A9%EC%82%B0%EA%B5%AC"
+  },
+  {
+   "id": "taegeukdang",
+   "name": "태극당",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "베이커리",
+   "summary": "동호로의 노포 제과점. 백년가게.",
+   "tags": [
+    "노포",
+    "가성비"
+   ],
+   "address": "서울 중구 동호로24길 7",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "중소벤처기업부·소상공인시장진흥공단",
+     "category": "백년가게",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://python-choigosu.com/baeknyeon/11/",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%83%9C%EA%B7%B9%EB%8B%B9%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "imun-seolnongtang",
+   "name": "이문설농탕",
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "설렁탕",
+   "summary": "종각의 설렁탕·도가니탕 노포. 백년가게.",
+   "tags": [
+    "노포",
+    "혼밥"
+   ],
+   "address": "서울 종로구 우정국로 38-13",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "중소벤처기업부·소상공인시장진흥공단",
+     "category": "백년가게",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://python-choigosu.com/baeknyeon/11/",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B4%EB%AC%B8%EC%84%A4%EB%86%8D%ED%83%95%20%EC%A2%85%EB%A1%9C%EA%B5%AC"
+  },
+  {
+   "id": "jinju-hoegwan",
+   "name": "진주회관",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "콩국수·부대찌개",
+   "summary": "시청역 콩국수·부대찌개 노포. 백년가게.",
+   "tags": [
+    "노포",
+    "혼밥"
+   ],
+   "address": "서울 중구 세종대로11길 26",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "중소벤처기업부·소상공인시장진흥공단",
+     "category": "백년가게",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://python-choigosu.com/baeknyeon/11/",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%ED%9A%8C%EA%B4%80%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "sinchon-gisikdang",
+   "name": "신촌기사식당",
+   "region": "서울",
+   "area": "강서구",
+   "cuisine": "백반",
+   "summary": "방화동 기사식당 백반. 백년가게.",
+   "tags": [
+    "노포",
+    "가성비",
+    "혼밥"
+   ],
+   "address": "서울 강서구 방화대로 408",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "중소벤처기업부·소상공인시장진흥공단",
+     "category": "백년가게",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://python-choigosu.com/baeknyeon/11/",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8B%A0%EC%B4%8C%EA%B8%B0%EC%82%AC%EC%8B%9D%EB%8B%B9%20%EA%B0%95%EC%84%9C%EA%B5%AC"
+  },
+  {
+   "id": "changseongok",
+   "name": "창성옥",
+   "region": "서울",
+   "area": "용산구",
+   "cuisine": "해장국",
+   "summary": "용산의 해장국 노포. 백년가게.",
+   "tags": [
+    "노포",
+    "혼밥"
+   ],
+   "address": "서울 용산구 새창로 124-10",
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "중소벤처기업부·소상공인시장진흥공단",
+     "category": "백년가게",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://python-choigosu.com/baeknyeon/11/",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%B0%BD%EC%84%B1%EC%98%A5%20%EC%9A%A9%EC%82%B0%EA%B5%AC"
+  },
+  {
+   "id": "hwangpyeongjip",
+   "name": "황평집",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "닭곰탕",
+   "summary": "을지로3가 골목의 닭곰탕·닭찜. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "혼밥"
+   ],
+   "address": "서울 중구 마른내로 74",
+   "hours": null,
+   "closedDays": null,
+   "phone": "02-2266-6875",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=De6AAPkpYzA&t=183s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1192717326"
+  },
+  {
+   "id": "pizzeria-o",
+   "name": "핏제리아오",
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "피자",
+   "summary": "혜화 대학로의 화덕 피자집. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "데이트",
+    "모임"
+   ],
+   "address": "서울 종로구 동숭길 86 2,3층 (동숭동)",
+   "hours": "11:30~22:00",
+   "closedDays": null,
+   "phone": "02-3673-5005",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=K7pq2n6ABb0&t=545s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/33646740"
+  },
+  {
+   "id": "jujeon",
+   "name": "주전",
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "전·빈대떡",
+   "summary": "약수역 골목의 전·빈대떡 술집. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "모임",
+    "데이트"
+   ],
+   "address": "서울 중구 동호로7길 14 1층",
+   "hours": "14:00~24:00",
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=dIgVva5TMCs&t=34s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1143252055"
+  },
+  {
+   "id": "ijemoo-pizza",
+   "name": "이재모피자 본점",
+   "region": "부산",
+   "area": "중구",
+   "cuisine": "피자",
+   "summary": "남포동의 수제 피자. 2026 빕 구르망·맵하니 방문.",
+   "tags": [
+    "모임",
+    "데이트"
+   ],
+   "address": "부산 중구 광복중앙로 31",
+   "hours": null,
+   "closedDays": null,
+   "phone": "051-255-9494",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    },
+    {
+     "source": "맵하니 Maphany (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=RLEEDJlVcMo",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/16433174"
+  },
+  {
+   "id": "bibijae",
+   "name": "비비재",
+   "region": "부산",
+   "area": "수영구",
+   "cuisine": "비빔밥",
+   "summary": "광안리의 비빔밥 전문점. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B9%84%EB%B9%84%EC%9E%AC%20%EC%88%98%EC%98%81%EA%B5%AC"
+  },
+  {
+   "id": "songheonjip",
+   "name": "송헌집",
+   "region": "부산",
+   "area": "수영구",
+   "cuisine": "한식 떡갈비",
+   "summary": "남천동 숯불 떡갈비 한상. 2026 빕 구르망 신규.",
+   "tags": [
+    "모임",
+    "데이트"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/korea-bib-gourmand-2026",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%A1%ED%97%8C%EC%A7%91%20%EC%88%98%EC%98%81%EA%B5%AC"
+  },
+  {
+   "id": "moemiljip",
+   "name": "뫼밀집",
+   "region": "부산",
+   "area": "해운대구",
+   "cuisine": "메밀국수",
+   "summary": "국내산 100% 메밀국수. 2026 빕 구르망 신규.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/korea-bib-gourmand-2026",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AB%BC%EB%B0%80%EC%A7%91%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC"
+  },
+  {
+   "id": "pyeongyangjip-busan",
+   "name": "평양집",
+   "region": "부산",
+   "area": "북구",
+   "cuisine": "만두",
+   "summary": "금곡동 이북식 만둣국·녹두전. 2026 빕 구르망 신규.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/korea-bib-gourmand-2026",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8F%89%EC%96%91%EC%A7%91%20%EB%B6%81%EA%B5%AC"
+  },
+  {
+   "id": "geumsu-bokguk",
+   "name": "금수복국",
+   "region": "부산",
+   "area": "해운대구",
+   "cuisine": "복국",
+   "summary": "해운대의 복국 전문점. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B8%88%EC%88%98%EB%B3%B5%EA%B5%AD%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC"
+  },
+  {
+   "id": "haewundae-amso-galbi",
+   "name": "해운대 암소갈비집",
+   "region": "부산",
+   "area": "해운대구",
+   "cuisine": "한우 갈비",
+   "summary": "해운대 한우 갈비집. 2026 빕 구르망.",
+   "tags": [
+    "모임",
+    "특별한 날"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%20%EC%95%94%EC%86%8C%EA%B0%88%EB%B9%84%EC%A7%91%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC"
+  },
+  {
+   "id": "dongnae-halmai-pajeon",
+   "name": "동래할매파전",
+   "region": "부산",
+   "area": "동래구",
+   "cuisine": "동래파전",
+   "summary": "동래의 전통 동래파전. 2026 빕 구르망.",
+   "tags": [
+    "모임",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8F%99%EB%9E%98%ED%95%A0%EB%A7%A4%ED%8C%8C%EC%A0%84%20%EB%8F%99%EB%9E%98%EA%B5%AC"
+  },
+  {
+   "id": "samihun",
+   "name": "사미헌",
+   "region": "부산",
+   "area": "부산진구",
+   "cuisine": "갈비탕",
+   "summary": "서면의 갈비탕 전문점. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%AC%EB%AF%B8%ED%97%8C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC"
+  },
+  {
+   "id": "gaya-milmyeon",
+   "name": "가야밀면",
+   "region": "부산",
+   "area": "부산진구",
+   "cuisine": "밀면",
+   "summary": "가야의 부산 밀면. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%80%EC%95%BC%EB%B0%80%EB%A9%B4%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC"
+  },
+  {
+   "id": "sinbalwon",
+   "name": "신발원",
+   "region": "부산",
+   "area": "동구",
+   "cuisine": "중국식 만두",
+   "summary": "초량의 중국식 만두·찐빵 노포. 2026 빕 구르망.",
+   "tags": [
+    "노포",
+    "혼밥"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8B%A0%EB%B0%9C%EC%9B%90%20%EB%8F%99%EA%B5%AC"
+  },
+  {
+   "id": "daegutangjip",
+   "name": "대구탕집",
+   "region": "부산",
+   "area": "중구",
+   "cuisine": "대구탕",
+   "summary": "자갈치시장 인근 대구탕. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%ED%83%95%EC%A7%91%20%EC%A4%91%EA%B5%AC"
+  },
+  {
+   "id": "songjeong-3dae-gukbap",
+   "name": "송정3대국밥",
+   "region": "부산",
+   "area": "해운대구",
+   "cuisine": "돼지국밥",
+   "summary": "송정해변 돼지국밥. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%A1%EC%A0%953%EB%8C%80%EA%B5%AD%EB%B0%A5%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC"
+  },
+  {
+   "id": "gijang-son-kalguksu",
+   "name": "기장손칼국수",
+   "region": "부산",
+   "area": "기장군",
+   "cuisine": "칼국수",
+   "summary": "기장읍의 손칼국수. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B8%B0%EC%9E%A5%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98%20%EA%B8%B0%EC%9E%A5%EA%B5%B0"
+  },
+  {
+   "id": "wonjo-halmai-gukbap",
+   "name": "원조할매국밥",
+   "region": "부산",
+   "area": "부산진구",
+   "cuisine": "돼지국밥",
+   "summary": "서면의 원조할매국밥. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": null,
+   "hours": null,
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9B%90%EC%A1%B0%ED%95%A0%EB%A7%A4%EA%B5%AD%EB%B0%A5%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC"
+  },
+  {
+   "id": "bonjeon-dwaeji-gukbap",
+   "name": "본전돼지국밥",
+   "region": "부산",
+   "area": "동구",
+   "cuisine": "돼지국밥",
+   "summary": "부산역 앞 본전돼지국밥. 2026 빕 구르망.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "부산 동구 중앙대로214번길 3-8",
+   "hours": "08:40~21:00",
+   "closedDays": null,
+   "phone": "051-441-2946",
+   "awards": [
+    {
+     "source": "미쉐린 가이드 서울 & 부산 2026",
+     "category": "빕 구르망",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/13485911"
+  },
+  {
+   "id": "geumson-1983",
+   "name": "금손1983",
+   "region": "부산",
+   "area": "수영구",
+   "cuisine": "중식",
+   "summary": "광안동의 중식·하이볼. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "데이트",
+    "모임"
+   ],
+   "address": "부산 수영구 수영로680번길 54 1층",
+   "hours": "11:00~22:00",
+   "closedDays": null,
+   "phone": "051-711-1983",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=dBjCfY2fKQc&t=224s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1489787977"
+  },
+  {
+   "id": "jungang-gomtang",
+   "name": "중앙곰탕",
+   "region": "부산",
+   "area": "중구",
+   "cuisine": "곰탕",
+   "summary": "부산 중앙역 곰탕집. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "부산 중구 충장대로9번길 9 지하1층",
+   "hours": "10:00~15:00",
+   "closedDays": null,
+   "phone": "051-469-4117",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=k9pte2X-4NA",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/16398085"
+  },
+  {
+   "id": "manrihyang",
+   "name": "만리향",
+   "region": "부산",
+   "area": "중구",
+   "cuisine": "중식",
+   "summary": "부산 중앙역 중식당. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "부산 중구 충장대로9번길 9-1 1층",
+   "hours": null,
+   "closedDays": null,
+   "phone": "051-463-2367",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=Wj_7fiFawMQ",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/36659594"
+  },
+  {
+   "id": "cheonseong-eel",
+   "name": "천성삼거리장어구이",
+   "region": "부산",
+   "area": "강서구",
+   "cuisine": "장어구이",
+   "summary": "가덕도 천성의 장어구이·장어탕. 또간집 소개.",
+   "tags": [
+    "모임"
+   ],
+   "address": "부산 강서구 가덕해안로 715 1층",
+   "hours": "07:00~20:30",
+   "closedDays": null,
+   "phone": "051-831-3310",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=1HExH6cy5BQ&t=1145s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1440925603"
+  },
+  {
+   "id": "miryang-sannae-gukbap",
+   "name": "밀양산내돼지국밥",
+   "region": "부산",
+   "area": "강서구",
+   "cuisine": "국밥",
+   "summary": "부산 강서구의 돼지국밥집. 또간집 소개.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "부산 강서구 동선1길 12-19 1층",
+   "hours": "08:30~19:30",
+   "closedDays": null,
+   "phone": "051-341-3111",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=1HExH6cy5BQ&t=1988s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/37993292"
+  },
+  {
+   "id": "dongsong-chil-naengmyeon",
+   "name": "동송칡냉면",
+   "region": "강원",
+   "area": "철원군",
+   "cuisine": "냉면",
+   "summary": "철원 동송의 칡냉면·만두전골. 또간집 철원편 소개.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "강원 철원군 동송읍 오대로 4",
+   "hours": "11:00~18:00",
+   "closedDays": null,
+   "phone": "033-455-9133",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=2WLWFZ81k6E&t=1862s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/257497713"
+  },
+  {
+   "id": "deundeun-chueotang",
+   "name": "든든한추어탕 힘나는낙지볶음",
+   "region": "강원",
+   "area": "철원군",
+   "cuisine": "추어탕·낙지볶음",
+   "summary": "철원 갈말의 추어탕과 낙지철판. 또간집 철원편 소개.",
+   "tags": [
+    "모임",
+    "혼밥"
+   ],
+   "address": "강원 철원군 갈말읍 문혜1길 4-1",
+   "hours": "11:00~21:00",
+   "closedDays": null,
+   "phone": "033-452-0670",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=2WLWFZ81k6E&t=1467s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1488687331"
+  },
+  {
+   "id": "hwagang-songeo",
+   "name": "화강송어회",
+   "region": "강원",
+   "area": "철원군",
+   "cuisine": "송어회",
+   "summary": "철원 서면의 송어회·송어 매운탕. 또간집 철원편 소개.",
+   "tags": [
+    "데이트",
+    "모임"
+   ],
+   "address": "강원 철원군 서면 와수1로19번길 4-13",
+   "hours": "11:00~22:00",
+   "closedDays": null,
+   "phone": "033-458-1111",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=2WLWFZ81k6E&t=881s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/13473866"
+  },
+  {
+   "id": "jeonwon-sikdang",
+   "name": "전원식당",
+   "region": "강원",
+   "area": "속초시",
+   "cuisine": "한식",
+   "summary": "속초 영금정 앞 전원식당. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "강원 속초시 영금정로 15",
+   "hours": "09:00~19:00",
+   "closedDays": null,
+   "phone": "033-633-0282",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=IJwIJZ3G-pw",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/15005668"
+  },
+  {
+   "id": "abai-hoe-guksu",
+   "name": "아바이회국수",
+   "region": "강원",
+   "area": "속초시",
+   "cuisine": "회국수",
+   "summary": "속초 아바이마을의 회국수·오징어순대. 님아 그 시장을 가오 소개.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "강원 속초시 청호로 115-12",
+   "hours": "09:30~19:00",
+   "closedDays": null,
+   "phone": "033-636-1299",
+   "awards": [
+    {
+     "source": "백종원 님아 그 시장을 가오 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=zGsqGy5fZ8s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/35308401"
+  },
+  {
+   "id": "bakgane",
+   "name": "박가네",
+   "region": "강원",
+   "area": "영월군",
+   "cuisine": "향토음식",
+   "summary": "영월의 단종 밥상·어수리 솥밥. 또간집 소개.",
+   "tags": [
+    "데이트",
+    "모임"
+   ],
+   "address": "강원 영월군 영월읍 중앙로 149",
+   "hours": "10:30~19:00",
+   "closedDays": null,
+   "phone": "033-375-6900",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=nxukV1yfvCA&t=970s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/33284247"
+  },
+  {
+   "id": "macha-galbi",
+   "name": "마차갈비",
+   "region": "강원",
+   "area": "영월군",
+   "cuisine": "돼지갈비",
+   "summary": "영월 북면 마차의 숯불 돼지갈비. 또간집 소개.",
+   "tags": [
+    "모임"
+   ],
+   "address": "강원 영월군 북면 마차중앙1길 22",
+   "hours": "17:00~21:00",
+   "closedDays": null,
+   "phone": "033-372-2441",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=nxukV1yfvCA&t=1543s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1349725366"
+  },
+  {
+   "id": "seonu-gisikdang",
+   "name": "선우기사식당",
+   "region": "강원",
+   "area": "강릉시",
+   "cuisine": "기사식당",
+   "summary": "강릉의 기사식당 국밥·설렁탕. 놀면 뭐하니 소개.",
+   "tags": [
+    "가성비",
+    "혼밥"
+   ],
+   "address": "강원 강릉시 하슬라로 27 2층",
+   "hours": "07:00~19:00",
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "놀면 뭐하니? (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=1J5KzFE3IXQ&t=628s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1799014321"
+  },
+  {
+   "id": "milhyanggi",
+   "name": "밀향기",
+   "region": "경기",
+   "area": "구리시",
+   "cuisine": "칼국수·만두",
+   "summary": "구리 교문동의 칼국수·김치만둣국. 또간집 소개.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "경기 구리시 아차산로 338",
+   "hours": "10:30~21:00",
+   "closedDays": null,
+   "phone": "031-557-7133",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=mVOW2N97Usk&t=1287s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1650568635"
+  },
+  {
+   "id": "donmel",
+   "name": "돈멜",
+   "region": "경기",
+   "area": "성남시",
+   "cuisine": "돼지고기구이",
+   "summary": "분당 정자동의 근고기 전문점. 또간집 소개.",
+   "tags": [
+    "모임"
+   ],
+   "address": "경기 성남시 분당구 느티로63번길 6 1층",
+   "hours": "13:00~22:00",
+   "closedDays": null,
+   "phone": "031-718-0092",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=-rdQxOZgQCE&t=1705s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/33099281"
+  },
+  {
+   "id": "hoban-dakgalbi",
+   "name": "호반닭갈비",
+   "region": "경기",
+   "area": "이천시",
+   "cuisine": "닭갈비",
+   "summary": "이천의 철판 닭갈비. 또간집 소개.",
+   "tags": [
+    "모임",
+    "가성비"
+   ],
+   "address": "경기 이천시 중리천로70번길 12",
+   "hours": "11:00~23:00",
+   "closedDays": null,
+   "phone": "031-634-9916",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=7vqYRXkPyTQ&t=682s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/34468987"
+  },
+  {
+   "id": "yeongjongdo-jogae-92",
+   "name": "영종도조개92 구읍뱃터본점",
+   "region": "인천",
+   "area": "영종구",
+   "cuisine": "조개요리",
+   "summary": "영종도 구읍뱃터의 조개구이. 또간집 소개.",
+   "tags": [
+    "데이트",
+    "모임"
+   ],
+   "address": "인천 영종구 은하수로 3 2층",
+   "hours": "11:00~23:10",
+   "closedDays": null,
+   "phone": "0503-7155-1037",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=UNAu-mPGVIU&t=720s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1933284150"
+  },
+  {
+   "id": "osatto-haejang-guk",
+   "name": "오사또해장국",
+   "region": "인천",
+   "area": "영종구",
+   "cuisine": "해장국",
+   "summary": "영종도 하늘도시의 선지해장국. 또간집 소개.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "인천 영종구 하늘별빛로65번길 7-9 스카이타워 2층",
+   "hours": "06:00~21:00",
+   "closedDays": null,
+   "phone": "032-746-5422",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=dRCJikQSF2g&t=1277s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1218539434"
+  },
+  {
+   "id": "seongsimdang",
+   "name": "성심당 본점",
+   "region": "대전",
+   "area": "중구",
+   "cuisine": "베이커리",
+   "summary": "대전 대표 빵집. 간절한입(스튜디오 수제) 소개.",
+   "tags": [
+    "가성비",
+    "데이트"
+   ],
+   "address": "대전 중구 대종로480번길 15",
+   "hours": "08:00~22:00",
+   "closedDays": null,
+   "phone": "042-229-5302",
+   "awards": [
+    {
+     "source": "간절한입 (스튜디오 수제)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=Q1MeT6gddqE",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/11871325"
+  },
+  {
+   "id": "taehwajang",
+   "name": "태화장",
+   "region": "대전",
+   "area": "동구",
+   "cuisine": "중식",
+   "summary": "대전 정동의 중식당. 성시경의 먹을텐데(백종원 동반) 소개.",
+   "tags": [
+    "모임",
+    "가성비"
+   ],
+   "address": "대전 동구 중앙로203번길 78",
+   "hours": "11:30~21:00",
+   "closedDays": null,
+   "phone": "042-256-2407",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=H78NvlNeSGk",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/11710925"
+  },
+  {
+   "id": "gunwi-sikdang",
+   "name": "군위식당",
+   "region": "대구",
+   "area": "중구",
+   "cuisine": "국밥",
+   "summary": "대구 중앙상가의 국밥집. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "대구 중구 경상감영길 101 중앙상가",
+   "hours": "09:00~21:00",
+   "closedDays": null,
+   "phone": "053-252-1294",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=KEeGBUHnJsc",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/13030442"
+  },
+  {
+   "id": "25si-odolppyeo",
+   "name": "25시소문난오돌뼈",
+   "region": "광주",
+   "area": "북구",
+   "cuisine": "오돌뼈",
+   "summary": "광주 용봉동의 오돌뼈집. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "모임",
+    "데이트"
+   ],
+   "address": "광주 북구 저불로69번길 15 1층",
+   "hours": "16:00~23:50",
+   "closedDays": null,
+   "phone": "062-514-5292",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=USVe_pWc3cg",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/38710338"
+  },
+  {
+   "id": "sincheonji-daebanjeom",
+   "name": "신천지대반점",
+   "region": "울산",
+   "area": "남구",
+   "cuisine": "중식",
+   "summary": "울산 달동의 중식당. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "울산 남구 꽃대나리로51번길 4",
+   "hours": "11:00~20:00",
+   "closedDays": null,
+   "phone": "052-245-8078",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=EJ24_XjKbxY",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/16341981"
+  },
+  {
+   "id": "jeju-dombe-gogijip",
+   "name": "제주돔베고기집",
+   "region": "제주",
+   "area": "제주시",
+   "cuisine": "돔베고기",
+   "summary": "제주 노형동의 돔베고기집. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "모임",
+    "데이트"
+   ],
+   "address": "제주 제주시 월랑로4길 6",
+   "hours": "11:30~23:00",
+   "closedDays": null,
+   "phone": "0503-7154-1285",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=hfPyFBSzqMg",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1583780094"
+  },
+  {
+   "id": "dongbok-ri-haenyeochon",
+   "name": "동복리 해녀촌",
+   "region": "제주",
+   "area": "제주시",
+   "cuisine": "국수",
+   "summary": "구좌읍 동복리의 해녀촌 국수. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "혼밥",
+    "데이트"
+   ],
+   "address": "제주 제주시 구좌읍 동복로 33",
+   "hours": "09:00~19:00",
+   "closedDays": null,
+   "phone": "064-783-5438",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=glQ2P0B-EwE",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/12886879"
+  },
+  {
+   "id": "hamdeok-golmok",
+   "name": "함덕골목 본점",
+   "region": "제주",
+   "area": "제주시",
+   "cuisine": "한식",
+   "summary": "조천읍 함덕의 아침 한식. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "가성비",
+    "혼밥"
+   ],
+   "address": "제주 제주시 조천읍 조천북6길 62",
+   "hours": "07:00~13:30",
+   "closedDays": null,
+   "phone": "064-784-5511",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=8iDE8whsJpU",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/32164641"
+  },
+  {
+   "id": "dangke-olle-guksu",
+   "name": "당케올레국수",
+   "region": "제주",
+   "area": "서귀포시",
+   "cuisine": "국수",
+   "summary": "표선면의 국수집. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "혼밥",
+    "가성비"
+   ],
+   "address": "제주 서귀포시 표선면 표선당포로 4",
+   "hours": "08:00~17:00",
+   "closedDays": null,
+   "phone": "064-787-4551",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=oGlOUzsCa4k",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/539589455"
+  },
+  {
+   "id": "cheonghwajip",
+   "name": "청화집",
+   "region": "충남",
+   "area": "천안시",
+   "cuisine": "순대국",
+   "summary": "천안 병천의 순대국집. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "가성비",
+    "혼밥"
+   ],
+   "address": "충남 천안시 동남구 병천면 충절로 1749",
+   "hours": "08:30~17:00",
+   "closedDays": null,
+   "phone": "041-564-1558",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=UHembfdHJn8",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/11711553"
+  },
+  {
+   "id": "sanjang-garden",
+   "name": "산장가든",
+   "region": "세종",
+   "area": "연서면",
+   "cuisine": "숯불갈비",
+   "summary": "세종 연서면의 원조 숯불갈비. 또간집 소개.",
+   "tags": [
+    "모임"
+   ],
+   "address": "세종 연서면 도신고복로 1131-7",
+   "hours": "10:30~21:00",
+   "closedDays": null,
+   "phone": "044-867-3333",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=BE1CT-3362Y&t=1756s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/11664351"
+  },
+  {
+   "id": "kitchen-huga",
+   "name": "키친후가",
+   "region": "전북",
+   "area": "군산시",
+   "cuisine": "수제버거",
+   "summary": "군산 조촌동의 수제버거집. 또간집 소개.",
+   "tags": [
+    "데이트",
+    "가성비"
+   ],
+   "address": "전북 군산시 양안로 32",
+   "hours": "11:00~19:30",
+   "closedDays": null,
+   "phone": "063-451-1217",
+   "awards": [
+    {
+     "source": "풍자 또간집 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=ULJd7lD2Oss&t=2319s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/34745094"
+  },
+  {
+   "id": "bokchun-sikdang",
+   "name": "복춘식당",
+   "region": "전남",
+   "area": "여수시",
+   "cuisine": "아귀찜",
+   "summary": "여수 교동의 아귀찜·해물찜. 성시경의 먹을텐데 소개.",
+   "tags": [
+    "모임",
+    "가성비"
+   ],
+   "address": "전남 여수시 교동남1길 5-8",
+   "hours": "09:00~21:00",
+   "closedDays": null,
+   "phone": "061-662-5260",
+   "awards": [
+    {
+     "source": "성시경의 먹을텐데 (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=ZZAqSGZjiPo",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/11889051"
+  },
+  {
+   "id": "dongpirang-jeonbok",
+   "name": "동피랑전복마을",
+   "region": "경남",
+   "area": "통영시",
+   "cuisine": "전복요리",
+   "summary": "통영 동피랑의 전복 물회·전복 버터구이. 놀면 뭐하니 소개.",
+   "tags": [
+    "모임",
+    "데이트"
+   ],
+   "address": "경남 통영시 해송정2길 29 대풍관 2층",
+   "hours": "09:00~21:00",
+   "closedDays": null,
+   "phone": null,
+   "awards": [
+    {
+     "source": "놀면 뭐하니? (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=kRXcHUrzDgY&t=198s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/122634233"
+  },
+  {
+   "id": "kimtaeju-gopchang",
+   "name": "김태주선산곱창 구미본점",
+   "region": "경북",
+   "area": "구미시",
+   "cuisine": "곱창전골",
+   "summary": "구미 원평동의 돼지곱창전골. 놀면 뭐하니 소개.",
+   "tags": [
+    "모임"
+   ],
+   "address": "경북 구미시 송원서로 77",
+   "hours": "08:00~22:30",
+   "closedDays": null,
+   "phone": "0502-5553-2124",
+   "awards": [
+    {
+     "source": "놀면 뭐하니? (YouTube)",
+     "category": "방송·유튜브 출연",
+     "year": 2026,
+     "verified": true,
+     "sourceUrl": "https://www.youtube.com/watch?v=jDgA7mvoaCg&t=1255s",
+     "lastChecked": "2026-12-24"
+    }
+   ],
+   "status": "영업 중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/15843245"
+  }
+ ]
+}
