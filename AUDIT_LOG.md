@@ -34,8 +34,15 @@
 - `node --test tests/*.test.js` → **44개 전체 통과** (baseline 4 · select-top3 17 · restaurants-data 11 · ui-static 12)
   - 추가 검증: 정규화 이름 중복 0, `crossVerifiedCount`·`qualityTier` 일치, 평점 null/출처 일관성, 메뉴 형식, 엄선 규모(350~500), 폐업 0, 빠른 필터·검색·인증 필터·저장함 로직.
 
-### 🔎 라이브 검증 (GitHub Pages)
-- `https://choiyongho-git.github.io/top3-eats/` — `redesign-top3` 푸시 후 배포 대기 → Playwright 375·390·430 × light·dark: 홈·Top 3·상세 시트(메뉴/주소 복사/저장)·전체 목록(검색·필터·더 보기)·저장함, 콘솔 에러 0, 페이지 에러 0, 가로 오버플로 0, 모바일 입력 16px↑. 결과는 아래 “v2 라이브 검증” 절에 기록.
+### 🔎 라이브 검증 (GitHub Pages) — 통과
+- 커밋 **`c9fcd71`** → `origin/redesign-top3` 푸시 (`main`은 `f1f564f` 그대로, 손대지 않음) → GitHub Pages 재배포 확인(index에 `crossChip`, 데이터 `count=458`).
+- `https://choiyongho-git.github.io/top3-eats/` — Playwright 375·390·430 × light·dark **전부 통과** (`_scratch/top3v2/verify_ui_v2_report.json`):
+  - HTTP 200 · 콘솔 에러 0 · 페이지 에러 0 · 가로 오버플로 0 (홈/결과/목록/저장함/시트) · 모바일 입력·선택 컨트롤 16px↑
+  - 서울 Top 3: 밍글스·필동면옥·태극당 → 다른 3곳: 용금옥·(aw-2f957c90)·(aw-e9b3a527) (0겹침)
+  - 상세 시트: 인증 3건·대표 메뉴 11개·확인 정보 8줄·공식 출처 4개, `주소를 복사했어요` 토스트 확인, 저장 토글 동작
+  - 전체 목록 458곳 → 검색 “스시” 14곳 → 교차검증 2+ 91곳 → 더 보기 동작 · 저장함 탭에 저장 1곳·배지 1 · 교차검증만 칩 힌트 “서울에서 엄선된 식당 72곳 (필터 적용)”
+- 스크린샷: `/workspace/screenshots/top3-eats-v2/live/`(라이브 30장: 6 viewport × home/results/detail/list/saved) · `/workspace/screenshots/top3-eats-v2/local/`(로컬 30장) — git 미커밋.
+  - 핵심 예: `/workspace/screenshots/top3-eats-v2/live/390_light_01_home.png`, `.../live/390_light_02_results.png`, `.../live/390_light_03_detail.png`, `.../live/390_dark_04_list.png`
 
 ### ⚠️ 한계
 - 네이버지도에서 이름 일치를 찾지 못한 신규 25곳(레스쁘아뒤이부·무오키·이문설농탕 등)은 지도 보강(평점·메뉴·시간) 없이 인증 정보만 수록.
