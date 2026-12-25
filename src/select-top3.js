@@ -1,9 +1,8 @@
 /**
- * Top 3 Eats — 선별 로직
+ * Top 3 Eats — 선별·필터·정렬 로직
  *
- * - 교차 검증(인증 2개 이상)을 먼저 보여 준다.
- * - 같은 등급 안에서는 인증 수가 많은 순 → '특별한 날' 전용이 아닌 곳(매일 가기 좋은 곳) 순 → id 순으로 정렬해
- *   결과가 항상 같도록(결정적) 만든다.
+ * - 엄선 등급(qualityTier: 1 미쉐린·블루리본 3개·교차검증 / 2 블루리본 2개·단독 엄선 / 3 기존 단일 인증) 순
+ * - 같은 등급에서는 교차 검증 수가 많은 순 → '특별한 날' 전용이 아닌 곳(매일 가기 좋은 곳) 순 → id 순(결정적)
  * - '다른 3곳 보기'는 정렬된 목록을 3개씩 원형으로 잘라 보여 준다.
  *   후보가 6곳 이상이면 직전 3곳과 절대 겹치지 않는다.
  */
@@ -16,7 +15,7 @@ export const SELECTION_SIZE = 3;
 /** @typedef {import('../data/types.js').RelaxationOption} RelaxationOption */
 
 /**
- * 인증 개수 (교차 검증 판단 기준).
+ * 인증 개수 (배지 수).
  * @param {Restaurant} restaurant
  * @returns {number}
  */
@@ -25,12 +24,32 @@ export function awardCount(restaurant) {
 }
 
 /**
- * 인증이 2개 이상이면 교차 검증된 식당.
+ * 서로 다른 검증 출처 수. 데이터에 crossVerifiedCount가 있으면 그 값을 쓴다.
+ * @param {Restaurant} restaurant
+ * @returns {number}
+ */
+export function crossVerificationCount(restaurant) {
+  if (Number.isInteger(restaurant?.crossVerifiedCount)) return restaurant.crossVerifiedCount;
+  const keys = new Set();
+  for (const a of restaurant?.awards ?? []) {
+    const cat = String(a.category ?? '');
+    const src = String(a.source ?? '');
+    if (cat.includes('미쉐린') || cat === '빕 구르망' || src.includes('미쉐린')) keys.add('michelin');
+    else if (cat.includes('블루리본') || src.includes('블루리본')) keys.add('blueribbon');
+    else if (cat.includes('백년가게') || src.includes('백년가게')) keys.add('baeknyeon');
+    else keys.add('media:' + src.replace(/\s*\(YouTube\)\s*/, '').toLowerCase());
+  }
+  return keys.size;
+}
+
+/**
+ * 인증이 2개 이상의 서로 다른 출처(교차 검증)인 식당.
  * @param {Restaurant} restaurant
  * @returns {boolean}
  */
 export function isCrossVerified(restaurant) {
-  return awardCount(restaurant) >= 2;
+  if (Number.isInteger(restaurant?.crossVerifiedCount)) return restaurant.crossVerifiedCount >= 2;
+  return crossVerificationCount(restaurant) >= 2;
 }
 
 /**
@@ -53,13 +72,26 @@ export function isOpen(restaurant) {
 }
 
 /**
+ * 엄선 등급. 데이터에 qualityTier가 없으면 교차 검증 여부로 추정한다.
+ * @param {Restaurant} restaurant
+ * @returns {number}
+ */
+export function qualityTierOf(restaurant) {
+  if (Number.isInteger(restaurant?.qualityTier)) return restaurant.qualityTier;
+  return isCrossVerified(restaurant) ? 1 : 2;
+}
+
+/**
  * 정렬 비교자. 음수면 a가 먼저.
  * @param {Restaurant} a
  * @param {Restaurant} b
  * @returns {number}
  */
 export function compareRank(a, b) {
-  const cross = Number(isCrossVerified(b)) - Number(isCrossVerified(a));
+  const tier = qualityTierOf(a) - qualityTierOf(b);
+  if (tier !== 0) return tier;
+
+  const cross = crossVerificationCount(b) - crossVerificationCount(a);
   if (cross !== 0) return cross;
 
   const awards = awardCount(b) - awardCount(a);
@@ -72,21 +104,90 @@ export function compareRank(a, b) {
 }
 
 /**
+ * 인증 필터 값에 맞는지.
+ * @param {Restaurant} restaurant
+ * @param {string | null | undefined} award
+ * @returns {boolean}
+ */
+export function matchesAward(restaurant, award) {
+  if (!award || award === 'all') return true;
+  const awards = Array.isArray(restaurant?.awards) ? restaurant.awards : [];
+  const cats = awards.map((a) => String(a.category ?? ''));
+  const srcs = awards.map((a) => String(a.source ?? ''));
+  switch (award) {
+    case 'cross':
+      return isCrossVerified(restaurant);
+    case 'michelin':
+      return cats.some((c) => c.includes('미쉐린') || c === '빕 구르망') || srcs.some((s) => s.includes('미쉐린'));
+    case 'blueribbon':
+      return cats.some((c) => c.includes('블루리본'));
+    case 'baeknyeon':
+      return cats.some((c) => c.includes('백년가게'));
+    case 'media':
+      return cats.some((c) => c.includes('방송·유튜브'));
+    default:
+      return true;
+  }
+}
+
+/**
+ * 검색어(q)가 식당 정보 어딘가에 모두 포함되는지 (공백 무시, 여러 단어는 AND).
+ * @param {Restaurant} restaurant
+ * @param {string | null | undefined} q
+ * @returns {boolean}
+ */
+export function matchesQuery(restaurant, q) {
+  const query = String(q ?? '').trim().toLowerCase();
+  if (!query) return true;
+  const hay = [
+    restaurant.name,
+    restaurant.region,
+    restaurant.area,
+    restaurant.cuisine,
+    restaurant.cuisineGroup,
+    restaurant.summary,
+    ...(restaurant.tags ?? []),
+    ...(restaurant.signatureMenus ?? []).map((m) => m.name),
+  ]
+    .join(' ')
+    .toLowerCase()
+    .replace(/\s+/g, '');
+  return query
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((tok) => hay.includes(tok.replace(/\s+/g, '')));
+}
+
+/**
  * 필터 조건에 맞는지.
  * @param {Restaurant} restaurant
  * @param {Filters} [filters]
  * @returns {boolean}
  */
 export function matchesFilters(restaurant, filters = {}) {
-  const { region, area, tag } = filters;
-  if (region && restaurant.region !== region) return false;
+  const {
+    region,
+    area,
+    tag,
+    crossVerifiedOnly,
+    hasHours,
+    cuisineGroup,
+    award,
+    q,
+  } = filters;
+  if (region && region !== 'all' && restaurant.region !== region) return false;
   if (area && restaurant.area !== area) return false;
   if (tag && !(restaurant.tags ?? []).includes(tag)) return false;
+  if (crossVerifiedOnly && !isCrossVerified(restaurant)) return false;
+  if (hasHours && !restaurant.hours) return false;
+  if (cuisineGroup && cuisineGroup !== 'all' && restaurant.cuisineGroup !== cuisineGroup) return false;
+  if (!matchesAward(restaurant, award)) return false;
+  if (!matchesQuery(restaurant, q)) return false;
   return true;
 }
 
 /**
- * 지역·세부지역·상황으로 거른 뒤 순위대로 정렬한 새 배열.
+ * 필터로 거른 뒤 순위대로 정렬한 새 배열.
  * @param {Restaurant[]} restaurants
  * @param {Filters} [filters]
  * @returns {Restaurant[]}
@@ -159,12 +260,15 @@ export function relaxationOptions(restaurants, filters = {}) {
   const { region = null, area = null, tag = null } = filters;
   const options = [];
   const push = (patch, label) => {
-    const next = { region, area, tag, ...patch };
+    const next = { ...filters, region, area, tag, ...patch };
     const count = rankRestaurants(restaurants, next).length;
     options.push({ label, filters: next, count });
   };
 
   if (tag) push({ tag: null }, `‘${tag}’ 조건 빼기`);
+  if (filters.cuisineGroup) push({ cuisineGroup: null }, `‘${filters.cuisineGroup}’ 종류 빼기`);
+  if (filters.crossVerifiedOnly) push({ crossVerifiedOnly: false }, '교차검증만 빼기');
+  if (filters.hasHours) push({ hasHours: false }, '영업시간 확인됨 빼기');
   if (area) push({ area: null }, `${area} 말고 ${region} 전체`);
   if (tag && area) push({ tag: null, area: null }, `상황·세부지역 모두 빼고 ${region} 전체`);
 
@@ -196,10 +300,70 @@ export function listRegions(restaurants) {
 export function listAreas(restaurants, region) {
   const counts = new Map();
   for (const r of restaurants ?? []) {
-    if (!isOpen(r) || r.region !== region) continue;
+    if (!isOpen(r) || r.region !== region || !r.area) continue;
     counts.set(r.area, (counts.get(r.area) ?? 0) + 1);
   }
   return [...counts.entries()]
     .map(([area, count]) => ({ area, count }))
     .sort((a, b) => b.count - a.count || a.area.localeCompare(b.area, 'ko'));
+}
+
+/**
+ * 음식 종류(cuisineGroup) 목록 (후보 수 많은 순).
+ * @param {Restaurant[]} restaurants
+ * @param {Filters} [filters] cuisineGroup 외 필터를 적용한 후보 수
+ * @returns {{ group: string, count: number }[]}
+ */
+export function listCuisineGroups(restaurants, filters = {}) {
+  const base = { ...filters, cuisineGroup: null };
+  const counts = new Map();
+  for (const r of restaurants ?? []) {
+    if (!isOpen(r) || !r.cuisineGroup) continue;
+    if (!matchesFilters(r, base)) continue;
+    counts.set(r.cuisineGroup, (counts.get(r.cuisineGroup) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .map(([group, count]) => ({ group, count }))
+    .sort((a, b) => b.count - a.count || a.group.localeCompare(b.group, 'ko'));
+}
+
+/**
+ * 저장함(localStorage 문자열) 파싱 — 잘못된 값은 빈 배열.
+ * @param {string | null | undefined} raw
+ * @returns {string[]}
+ */
+export function parseBookmarks(raw) {
+  try {
+    const v = JSON.parse(raw ?? '[]');
+    if (!Array.isArray(v)) return [];
+    return [...new Set(v.filter((x) => typeof x === 'string' && x.length > 0))];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * 저장함 토글 — 새 배열 반환(불변).
+ * @param {string[]} ids
+ * @param {string} id
+ * @returns {string[]}
+ */
+export function toggleBookmarkIds(ids, id) {
+  const list = Array.isArray(ids) ? ids : [];
+  return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+}
+
+/**
+ * 저장한 식당을 저장한 순서(최근 저장이 앞)로 정렬해 돌려준다.
+ * @param {Restaurant[]} restaurants
+ * @param {string[]} ids
+ * @returns {Restaurant[]}
+ */
+export function savedRestaurants(restaurants, ids) {
+  const byId = new Map((restaurants ?? []).map((r) => [r.id, r]));
+  return (ids ?? [])
+    .slice()
+    .reverse()
+    .map((id) => byId.get(id))
+    .filter((r) => r && isOpen(r));
 }

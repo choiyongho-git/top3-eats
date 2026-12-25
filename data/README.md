@@ -1,24 +1,52 @@
 # 식당 데이터 (`restaurants.json`)
 
 Top 3 Eats에 나오는 모든 식당은 **실제 공개 출처로 확인한 인증만** 담습니다.
-확인되지 않은 주소·영업시간·연도는 지어내지 않고 `null`로 둡니다.
+확인되지 않은 평점·영업시간·메뉴·가격은 지어내지 않고 `null` 로 둡니다.
+
+- 현재 데이터: **458곳** · 17개 시·도 · 엄선 등급 1 **238** / 2 **186** / 3 **34** · 교차 검증(2개 이상 출처) **91곳**
+- 영업시간 확인 **437** · 대표 메뉴 확인 **425** · 평점 확인 **276** · 전화 **417** · 브레이크타임 **185** · 휴무일 **246**
+- 기준일: 2026-12-25 (평점·메뉴·영업시간은 네이버지도 공개 페이지 2026-12-25 확인, 유튜버 맛집 원본 2026-12-20 확인)
+
+## 엄선 기준 (v2)
+
+| 구분 | 내용 |
+| --- | --- |
+| **Tier 1 (전원 수록)** | 미쉐린 스타(1·2·3★)·빕 구르망·그린 스타, 블루리본 3개(2026·2027), 또는 서로 다른 **2개 이상 출처** 교차 검증(가이드+방송/유튜브, 백년가게+방송 등) |
+| **Tier 1 과거 인증** | 2020~2025 명단에만 있는 곳은 **네이버지도에서 현 영업이 확인된 곳만** 수록 (75곳 중 60곳 확인, 15곳 제외) |
+| **Tier 2 (선별)** | 블루리본 2개(현행 2026·2027) 전원 / 방송·유튜브 단독은 **평점 4.2 이상·리뷰 20개 이상** 중 지역별 베이지안 상위(시·도별 12곳 목표), 서울은 예외적으로 **평점 4.6 이상·리뷰 1,000개 이상** 상위 12곳만 |
+| **Tier 3** | 기존 115곳 중 단독 인증(가이드·교차검증 아님) — 이전 조사에서 수록된 지역 앵커 |
+| **기존 115곳** | 전부 유지 (폐업 확인분 없음). 107곳은 통합 데이터와 이름으로 연결해 인증·연도를 최신으로 보강 |
+| **제외** | 폐업 확인 식당(다이닝인스페이스 등), 근거가 약한 단발성 언급, 백년가게 단독(평점 등 근거 부족), 중복 |
+
+### 1,184곳(가는중인곳)에서 이렇게 골랐습니다
+- 통합 데이터(`verified-awards.json`) 1,184곳 중 전부를 옮기지 않고 위 기준으로 **343곳을 새로 추가**했습니다(기존 115 + 신규 343 = 458).
+- 백년가게 88곳 중 대부분(87곳 서울·상세 정보 없음)은 단독 수록하지 않았고, 기존 115곳에 이미 있던 9곳과 다른 인증과 교차 검증된 곳만 남았습니다.
+- 중복은 정규화 이름(공백 제거)으로 합쳤습니다. 데이터셋 내 정규화 이름 중복 0건.
 
 ## 규칙
 
-1. **실제 식당만** — 공개 목록·기사·영상으로 확인한 식당만 추가합니다.
-2. **인증마다 6개 필드 필수** — `source`, `category`, `year`, `verified`, `sourceUrl`, `lastChecked`.
-   `verified`는 직접 확인한 경우에만 `true`로 둡니다.
-3. **인증 종류(task의 A안 기준)**
+1. **실제 식당만** — 공개 목록·기사·영상·지도에서 확인한 식당만 추가합니다.
+2. **인증마다 6개 필수 필드** — `source`, `category`, `year`, `verified`, `sourceUrl`, `lastChecked`.
+   `verified`는 직접 확인한 경우에만 `true`로 둡니다. `years`(연도 전체)는 선택 필드입니다.
+3. **인증 종류**
    - 미쉐린 가이드 (스타·빕 구르망·그린 스타)
-   - 블루리본 서베이 (블루리본 3개)
+   - 블루리본 서베이 (3개·2개·새 맛집)
    - 중소벤처기업부·소상공인시장진흥공단 백년가게
-   - 주요 방송·유튜브 (성시경의 먹을텐데, 풍자 또간집, 놀면 뭐하니?, 맵하니, 할명수, 비밀이야, 정준하하하, 백종원 님아 그 시장을 가오 등) — 영상 URL 필수
-4. **`hours`·`closedDays`·`address`·`phone`은 확인된 경우에만**, 아니면 `null`.
-5. **`tags`는 고정 목록에서만** — `혼밥`, `데이트`, `모임`, `노포`, `가성비`, `특별한 날` (1개 이상).
-6. **폐업이 확인된 식당은 삭제**합니다. 영업 상태가 불확실하면 `status`에 표기합니다.
-7. **`awards`가 2개 이상(교차 검증)이면 선별 시 우선** 순위가 됩니다.
-8. `id`는 영문 소문자·하이픈 슬러그, 전체에서 유일해야 합니다.
-9. `naverMapUrl`은 네이버지도 플레이스 URL 또는 검색 URL(`https://map.naver.com/p/search/<식당+지역>`)입니다.
+   - 방송·유튜브 (유튜브 프로그램명 `(YouTube)`, SBS 생활의 달인, TV조선 백반기행, Netflix 흑백요리사) — 영상·방송 URL 필수
+4. **확인되지 않으면 `null`** — `address`, `hours`, `breakTime`, `lastOrder`, `closedDays`, `phone`, `priceRange`, `parking`, `reservation`, `rating`, `reviewCount`, `ratingSource`, `ratingCheckedAt`.
+   - `rating`이 `null`이면 `ratingSource`·`ratingCheckedAt`도 반드시 `null`.
+   - 평점 출처는 `네이버지도`(2026-12-25 확인) 또는 `카카오맵`(유튜버 맛집 원본, 2026-12-20 확인).
+5. **`signatureMenus`** — `{ name, price?, note? }`. 네이버지도 메뉴판의 실제 항목(가격 표시 포함, 최대 10개)을 우선, 남는 자리는 유튜버 영상에서 소개된 메뉴(`note: "유튜브 영상 소개 메뉴"`, 가격 null)로 채웁니다.
+6. **`priceRange`** — 메뉴판에 표시된 가격의 최소~최대. 예: `1.5만원~4.5만원`. 가격이 하나면 그 가격만.
+7. **`tags`는 고정 목록에서만** — `혼밥`, `데이트`, `모임`, `노포`, `가성비`, `특별한 날` (1개 이상).
+   신규 항목은 인증·음식 종류에서 규칙적으로 붙입니다: 빕 구르망·백년가게→가성비, 백년가게→노포, 미쉐린 스타·파인다이닝→특별한 날·데이트, 면·국밥·분식→혼밥, 고기·구이·해산물→모임 등.
+8. **`qualityTier` / `crossVerifiedCount`**
+   - `crossVerifiedCount` = 서로 다른 출처 수(미쉐린=1, 블루리본=1, 백년가게=1, 방송·유튜브 프로그램 각 1).
+   - `qualityTier` 1 = 미쉐린 스타·빕 구르망·그린 스타·블루리본 3개·교차검증 2+ / 2 = 블루리본 2개·백년가게·단독 엄선 / 3 = 기존 수록 단독 인증.
+9. **폐업이 확인된 식당은 삭제**합니다. 과거 인증만 있는 식당은 네이버지도에서 현 영업이 확인된 곳만 남깁니다.
+10. `id`는 영문 소문자·숫자·하이픈 슬러그, 전체에서 유일해야 합니다. 신규 항목은 통합 데이터 id(`aw-xxxxxxxx`)를 그대로 씁니다.
+11. `naverMapUrl`은 네이버지도 플레이스 URL 우선, 없으면 검색 URL(`https://map.naver.com/p/search/<식당+지역>`)입니다.
+12. `provenance`는 내부 추적용(`origin`: `existing-115` | `verified-awards`, `basis`: 선정 근거)입니다.
 
 ## 템플릿
 
@@ -29,12 +57,26 @@ Top 3 Eats에 나오는 모든 식당은 **실제 공개 출처로 확인한 인
   "region": "서울",
   "area": "종로구",
   "cuisine": "추어탕",
+  "cuisineGroup": "면·국밥",
   "summary": "1982년 창업한 서촌 골목의 서울식 추어탕 노포. 빕 구르망·백년가게·방송 3중 검증.",
   "tags": ["혼밥", "노포", "가성비"],
   "address": "서울 종로구 자하문로 41-2 1층",
-  "hours": null,
-  "closedDays": null,
+  "hours": "월~목 11:30~21:05 (브레이크 15:00~17:00) (라스트오더 20:05) / 토 11:30~20:00 / 일 휴무",
+  "breakTime": "15:00~17:00",
+  "lastOrder": "토 19:00 / 월~목 20:05",
+  "closedDays": "매주 일요일 휴무",
   "phone": "02-777-4749",
+  "priceRange": "1.5만원~4.5만원",
+  "signatureMenus": [
+    { "name": "서울추어탕", "price": "15,000원" },
+    { "name": "골전", "price": "30,000원" }
+  ],
+  "parking": null,
+  "reservation": "예약 가능",
+  "rating": 4.4,
+  "reviewCount": 433,
+  "ratingSource": "네이버지도",
+  "ratingCheckedAt": "2026-12-25",
   "awards": [
     {
       "source": "미쉐린 가이드 서울 & 부산 2026",
@@ -42,18 +84,17 @@ Top 3 Eats에 나오는 모든 식당은 **실제 공개 출처로 확인한 인
       "year": 2026,
       "verified": true,
       "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "source": "놀면 뭐하니? (YouTube)",
-      "category": "방송·유튜브 출연",
-      "year": 2026,
-      "verified": true,
-      "sourceUrl": "https://www.youtube.com/watch?v=cZFKGBJ9pdE&t=653s",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2026-12-24",
+      "years": [2020, 2024, 2026]
     }
   ],
+  "officialUrls": [
+    { "label": "미쉐린 가이드 공식 페이지", "url": "https://guide.michelin.com/kr/ko/..." }
+  ],
+  "qualityTier": 1,
+  "crossVerifiedCount": 3,
   "status": "영업 중",
+  "statusCheckedAt": "2026-12-25",
   "naverMapUrl": "https://map.naver.com/p/entry/place/12968683"
 }
 ```
@@ -64,13 +105,15 @@ Top 3 Eats에 나오는 모든 식당은 **실제 공개 출처로 확인한 인
 /workspace/.local/bin/node --test tests/*.test.js
 ```
 
-`tests/restaurants-data.test.js`가 필수 필드, 인증 6개 필드, 태그 목록, 중복 `id`, 중복 식당명,
-`lastChecked` 형식, 네이버지도 URL 형식을 검사합니다. 하나라도 어긋나면 테스트가 실패합니다.
+`tests/restaurants-data.test.js`가 필수 필드, 인증 6개 필드, 태그 목록, 중복 id·정규화 이름, `lastChecked` 형식,
+`crossVerifiedCount`·`qualityTier` 일치, 평점 null/출처 일관성, 메뉴 형식, 엄선 규모(350~500), 폐업 0곳을 검사합니다.
 
 ## 데이터 출처
 
-- 미쉐린 가이드 서울 & 부산 2026 — 스타·그린 스타: `guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026`,
-  빕 구르망: `guide.michelin.com/kr/ko/selection/south-korea/restaurants/bib-gourmand`
-- 블루리본 서베이 《서울의 맛집 2026》 — `bluer.co.kr/magazine/572`, `bluer.co.kr/magazine/573`
-- 백년가게 지정현황(2026-08-20 기준, 소상공인시장진흥공단) — `python-choigosu.com/baeknyeon/11/`
-- 방송·유튜브 출연 — 각 `sourceUrl`의 실제 영상 (게시일은 영상 메타데이터로 확인)
+- **가는중인곳 통합 데이터** `all-korea-guide/data/verified-awards.json` (1,184곳, 2026-12-24 확인)
+  - 미쉐린 가이드 서울 & 부산 2026 (`guide.michelin.com`), 블루리본 서베이 2026·2027 (`bluer.co.kr/magazine/572·573·675`),
+    백년가게 지정현황(`data.go.kr`, `python-choigosu.com`), 방송(SBS 생활의 달인·TV조선 백반기행·Netflix 흑백요리사)
+- **유튜버 맛집 원본** `all-korea-guide/data/youtuber-spots.json` (728곳, 2026-12-20 네이버/카카오 확인 — 평점·메뉴·리뷰수)
+- **네이버지도 공개 모바일 페이지** (2026-12-25 확인) — 평점(방문자 별점)·리뷰수·영업시간·브레이크타임·라스트오더·휴무일·메뉴·가격·주차·예약·전화·주소
+  - 확인된 값만 입력하며, 이름이 확실히 일치하는 플레이스만 사용했습니다(후보가 여러 곳이면 리뷰가 많은 대표 플레이스를 채택).
+  - 네이버에서 찾지 못한 25곳(신규 엄선)은 지도 보강 없이 인증 정보만으로 수록했습니다.

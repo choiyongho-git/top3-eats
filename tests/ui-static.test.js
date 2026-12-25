@@ -9,25 +9,99 @@ const read = (p) => readFileSync(join(root, p), 'utf8');
 const html = read('index.html');
 const css = read('styles.css');
 const app = read('src/app.js');
+const select = read('src/select-top3.js');
 
-test('첫 화면은 지역·상황 선택과 주 CTA만 있다', () => {
-  for (const id of ['regionBtn', 'tagBtn', 'goBtn', 'regionValue', 'tagValue', 'homeHint']) {
+test('첫 화면은 지역·상황 선택 + 주 CTA + 간결한 빠른 필터 칩만 있다', () => {
+  for (const id of ['regionBtn', 'tagBtn', 'goBtn', 'regionValue', 'tagValue', 'homeHint', 'crossChip', 'cuisineChip', 'hoursChip']) {
     assert.match(html, new RegExp(`id="${id}"`), `#${id} 없음`);
   }
   assert.match(html, /3곳 추천받기/);
   assert.match(html, /<span class="field-label">지역<\/span>/);
   assert.match(html, /상황 <em>선택<\/em>/);
+  assert.match(html, /교차검증만/);
+  assert.match(html, /영업시간 확인됨/);
+  assert.match(html, /음식 종류/);
+  assert.match(app, /els\.crossChip\.addEventListener\('click'/);
+  assert.match(app, /els\.hoursChip\.addEventListener\('click'/);
+  assert.match(app, /els\.cuisineChip\.addEventListener\('click', openCuisineSheet\)/);
+  assert.match(app, /data-action="pick-cuisine"/);
 });
 
-test('결과 화면 요소가 모두 있고 바텀시트는 모달 다이얼로그로 선언되어 있다', () => {
-  for (const id of ['results', 'resultScope', 'resultTitle', 'cards', 'emptyNotice', 'moreBtn', 'listBtn', 'moreHint']) {
+test('상단/하단 탭 3개(추천·전체 목록·저장함)와 각 화면이 있다', () => {
+  assert.match(html, /role="tablist"/);
+  for (const id of ['tabHome', 'tabList', 'tabSaved', 'savedCount']) assert.match(html, new RegExp(`id="${id}"`));
+  for (const tab of ['home', 'list', 'saved']) assert.match(html, new RegExp(`data-tab="${tab}"`));
+  assert.match(html, /id="listView"[^>]*hidden/);
+  assert.match(html, /id="savedView"[^>]*hidden/);
+  assert.match(app, /function switchTab\(tab\)/);
+  assert.match(app, /tabBtn\.dataset\.tab/);
+});
+
+test('결과 화면 요소와 카드 확장 필드(메타·대표 메뉴·영업시간·배지 +N)가 있다', () => {
+  for (const id of ['results', 'resultScope', 'resultTitle', 'cards', 'emptyNotice', 'moreBtn', 'listBtn', 'moreHint', 'changeBtn']) {
     assert.match(html, new RegExp(`id="${id}"`), `#${id} 없음`);
   }
   assert.match(html, /id="sheet"[^>]*role="dialog"[^>]*aria-modal="true"[^>]*aria-labelledby="sheetTitle"/);
-  assert.match(html, /aria-haspopup="dialog"/);
   assert.match(html, /id="backdrop"/);
   assert.match(html, /다른 3곳 보기/);
-  assert.match(html, /전체 리스트 보기/);
+  assert.match(app, /class="card-name"/);
+  assert.match(app, /class="card-meta"/);
+  assert.match(app, /class="card-summary"/);
+  assert.match(app, /class="badges"/);
+  assert.match(app, /slice\(0, 2\)/);
+  assert.match(app, /\+/);
+  assert.match(app, /card-menus/);
+  assert.match(app, /card-hours/);
+  assert.match(app, /class="map-btn"/);
+  assert.match(app, /네이버지도/);
+  assert.match(app, /상세 보기/);
+  assert.match(app, /data-action="open-detail"/);
+});
+
+test('상세 시트: 대표 메뉴·영업시간·브레이크·라스트오더·휴무·주소 복사·전화(tel:)·주차·예약·저장·출처', () => {
+  for (const re of [
+    /r\.signatureMenus/, /r\.breakTime/, /r\.lastOrder/, /r\.closedDays/, /r\.hours/, /r\.parking/, /r\.reservation/,
+    /r\.officialUrls/, /r\.address/, /r\.phone/, /class="tel-link"/, /href="tel:/,
+    /data-action="copy-address"/, /navigator\.clipboard/, /data-action="toggle-save"/,
+    /네이버지도 열기/, /a\.sourceUrl/, /a\.lastChecked/, /a\.source/, /a\.year/, /출처 보기/, /엄선 기준/,
+  ]) {
+    assert.match(app, re, `상세 시트 요소 누락: ${re}`);
+  }
+  assert.match(html, /id="toast"/);
+  assert.match(app, /주소를 복사했어요/);
+  assert.match(app, /function legacyCopy\(text\)/);
+});
+
+test('전체 목록: 검색 입력 + 지역·음식·인증 필터 + 더 보기 + 엄선 기준 안내', () => {
+  for (const id of ['listSearch', 'listRegion', 'listCuisine', 'listAward', 'listItems', 'listMore', 'listEmpty', 'listCount']) {
+    assert.match(html, new RegExp(`id="${id}"`), `#${id} 없음`);
+  }
+  for (const opt of ['cross', 'michelin', 'blueribbon', 'baeknyeon', 'media']) {
+    assert.match(html, new RegExp(`<option value="${opt}"`), `인증 필터 옵션 ${opt}`);
+  }
+  assert.match(html, /placeholder="이름 · 지역 · 음식 · 메뉴로 검색"/);
+  assert.match(html, /엄선 기준 보기/);
+  assert.match(app, /els\.listSearch\.addEventListener\('input'/);
+  assert.match(app, /els\.listRegion\.addEventListener\('change'/);
+  assert.match(app, /els\.listCuisine\.addEventListener\('change'/);
+  assert.match(app, /els\.listAward\.addEventListener\('change'/);
+  assert.match(app, /els\.listMore\.addEventListener\('click'/);
+  assert.match(select, /export function listCuisineGroups/);
+  assert.match(select, /export function matchesQuery/);
+  assert.match(select, /export function matchesAward/);
+});
+
+test('저장함: localStorage 키 top3-saved 로 저장/해제, 빈 상태 안내, 저장 개수 배지', () => {
+  assert.match(app, /SAVED_KEY = 'top3-saved'/);
+  assert.match(app, /localStorage\.getItem\(SAVED_KEY\)/);
+  assert.match(app, /localStorage\.setItem\(SAVED_KEY/);
+  assert.match(app, /toggleBookmarkIds/);
+  assert.match(app, /savedRestaurants/);
+  assert.match(html, /id="savedEmpty"/);
+  assert.match(html, /저장한 식당이 없어요/);
+  assert.match(html, /id="savedGoList"/);
+  assert.match(app, /els\.savedGoList\.addEventListener\('click', \(\) => switchTab\('list'\)\)/);
+  assert.match(app, /updateSavedBadge/);
 });
 
 test('로딩·에러·다시 불러오기 상태가 있다', () => {
@@ -39,27 +113,7 @@ test('로딩·에러·다시 불러오기 상태가 있다', () => {
   assert.match(app, /fetch\('data\/restaurants\.json'/);
 });
 
-test('카드에는 식당명·요약·배지·네이버지도 버튼만 렌더링한다', () => {
-  assert.match(app, /class="card-name"/);
-  assert.match(app, /class="card-summary"/);
-  assert.match(app, /class="badges"/);
-  assert.match(app, /slice\(0, 2\)/);
-  assert.match(app, /\+/);
-  assert.match(app, /네이버지도 열기/);
-  assert.match(app, /class="map-btn"/);
-  assert.match(app, /data-action="open-detail"/);
-});
-
-test('상세 시트에는 모든 인증의 출처·연도·링크·확인일이 나온다', () => {
-  assert.match(app, /a\.source/);
-  assert.match(app, /a\.year/);
-  assert.match(app, /a\.sourceUrl/);
-  assert.match(app, /a\.lastChecked/);
-  assert.match(app, /출처 보기/);
-  assert.match(app, /상세 출처/);
-});
-
-test('모바일 CSS: 16px 입력, 가로 오버플로 차단, 오버스크롤 격리, 세이프 에어리어', () => {
+test('모바일 CSS: 16px 입력, 가로 오버플로 차단, 오버스크롤 격리, 세이프 에어리어, 하단 탭', () => {
   assert.match(css, /@media \(max-width: 768px\)\s*\{[\s\S]*?font-size: 16px;/);
   assert.match(css, /overflow-x: clip/);
   assert.match(css, /overscroll-behavior-x: none/);
@@ -68,6 +122,7 @@ test('모바일 CSS: 16px 입력, 가로 오버플로 차단, 오버스크롤 �
   assert.match(css, /env\(safe-area-inset-bottom\)/);
   assert.match(css, /env\(safe-area-inset-left\)/);
   assert.match(css, /100dvh|dvh/);
+  assert.match(css, /\.tabbar\s*\{[^}]*position: fixed;[^}]*bottom: 0;/);
 });
 
 test('터치 타깃은 44px 이상이다', () => {
@@ -75,7 +130,7 @@ test('터치 타깃은 44px 이상이다', () => {
     const re = new RegExp(`${selector}\\s*\\{[^}]*\\}`, 'g');
     return [...css.matchAll(re)].map((m) => m[0]).join('\n');
   };
-  for (const sel of ['\\.field', '\\.cta', '\\.ghost', '\\.chip', '\\.map-btn', '\\.list-btn', '\\.award-link']) {
+  for (const sel of ['\\.field', '\\.cta', '\\.ghost', '\\.chip', '\\.map-btn', '\\.list-btn', '\\.award-link', '\\.tab', '\\.official-link', '\\.copy-btn']) {
     const block = blockFor(sel);
     assert.ok(block.length > 0, `${sel} 규칙 없음`);
     const mins = [...block.matchAll(/min-height:\s*(\d+)px/g)].map((m) => Number(m[1]));
@@ -94,7 +149,7 @@ test('다크·라이트 모드와 테마 토글을 지원한다', () => {
   assert.match(app, /aria-pressed/);
 });
 
-test('접근성: 포커스 링, Esc 닫기, 포커스 트랩, 모션 최소화', () => {
+test('접근성: 포커스 링, Esc 닫기, 포커스 트랩, 모션 최소화, 탭 aria-selected', () => {
   assert.match(css, /:focus-visible/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(app, /event\.key === 'Escape'/);
@@ -103,6 +158,8 @@ test('접근성: 포커스 링, Esc 닫기, 포커스 트랩, 모션 최소화',
   assert.match(app, /lastFocus\.focus/);
   assert.match(html, /class="skip-link"/);
   assert.match(html, /aria-live="polite"/);
+  assert.match(app, /setAttribute\('aria-selected'/);
+  assert.match(html, /aria-label="화면 전환"/);
 });
 
 test('빈 결과·조건 완화·초기화 버튼이 있다', () => {

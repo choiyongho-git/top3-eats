@@ -2,25 +2,34 @@ import {
   SELECTION_SIZE,
   filterRestaurants,
   listAreas,
+  listCuisineGroups,
   listRegions,
+  parseBookmarks,
   relaxationOptions,
+  savedRestaurants,
   selectTop3,
+  toggleBookmarkIds,
 } from './select-top3.js';
 
 const SITUATION_TAGS = ['혼밥', '데이트', '모임', '노포', '가성비', '특별한 날'];
+const SAVED_KEY = 'top3-saved';
+const LIST_PAGE = 60;
 
-const PROGRAM_BADGES = {
-  '성시경의 먹을텐데 (YouTube)': '먹을텐데',
-  '풍자 또간집 (YouTube)': '또간집',
-  '놀면 뭐하니? (YouTube)': '놀면 뭐하니',
-  '맵하니 Maphany (YouTube)': '맵하니',
-  '할명수 (YouTube)': '할명수',
-  '비밀이야 (YouTube)': '비밀이야',
-  '정준하하하 (YouTube)': '정준하하하',
-  '와썹맨 (YouTube)': '와썹맨',
-  '백종원 님아 그 시장을 가오 (YouTube)': '님아 그 시장',
-  '간절한입 (스튜디오 수제)': '간절한입',
+const PROGRAM_SHORT = {
+  '성시경의 먹을텐데': '먹을텐데',
+  '풍자 또간집': '또간집',
+  '놀면 뭐하니': '놀면 뭐하니',
+  '맵하니 Maphany': '맵하니',
+  '백종원 님아 그 시장을 가오': '님아 그 시장',
+  'SBS 생활의 달인': '생활의 달인',
+  'TV조선 식객 허영만의 백반기행': '백반기행',
+  'Netflix 흑백요리사': '흑백요리사',
 };
+
+const AWARD_ORDER = [
+  ['미쉐린 3스타', 1], ['미쉐린 2스타', 2], ['미쉐린 1스타', 3], ['빕 구르망', 4], ['미쉐린 그린 스타', 5],
+  ['블루리본 3개', 6], ['블루리본 2개', 7], ['백년가게', 8], ['블루리본 새 맛집', 9], ['블루리본 1개', 10], ['방송·유튜브 출연', 11],
+];
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -36,6 +45,10 @@ const els = {
   tagValue: $('#tagValue'),
   goBtn: $('#goBtn'),
   homeHint: $('#homeHint'),
+  crossChip: $('#crossChip'),
+  cuisineChip: $('#cuisineChip'),
+  cuisineChipValue: $('#cuisineChipValue'),
+  hoursChip: $('#hoursChip'),
   resultScope: $('#resultScope'),
   changeBtn: $('#changeBtn'),
   emptyNotice: $('#emptyNotice'),
@@ -43,6 +56,25 @@ const els = {
   moreBtn: $('#moreBtn'),
   moreHint: $('#moreHint'),
   listBtn: $('#listBtn'),
+  listView: $('#listView'),
+  listTitle: $('#listTitle'),
+  listCount: $('#listCount'),
+  listSearch: $('#listSearch'),
+  listRegion: $('#listRegion'),
+  listCuisine: $('#listCuisine'),
+  listAward: $('#listAward'),
+  listItems: $('#listItems'),
+  listMore: $('#listMore'),
+  listEmpty: $('#listEmpty'),
+  savedView: $('#savedView'),
+  savedItems: $('#savedItems'),
+  savedEmpty: $('#savedEmpty'),
+  savedGoList: $('#savedGoList'),
+  savedTitleCount: $('#savedTitleCount'),
+  tabHome: $('#tabHome'),
+  tabList: $('#tabList'),
+  tabSaved: $('#tabSaved'),
+  savedCount: $('#savedCount'),
   backdrop: $('#backdrop'),
   sheet: $('#sheet'),
   sheetTitle: $('#sheetTitle'),
@@ -51,6 +83,7 @@ const els = {
   themeBtn: $('#themeBtn'),
   themeIcon: $('#themeIcon'),
   themeColorMeta: $('#themeColorMeta'),
+  toast: $('#toast'),
 };
 
 const state = {
@@ -59,7 +92,10 @@ const state = {
   area: null,
   tag: null,
   page: 0,
-  view: 'home',
+  view: 'home', // home | results | list | saved
+  filters: { crossOnly: false, cuisineGroup: null, hasHours: false },
+  list: { q: '', region: 'all', cuisine: 'all', award: 'all', limit: LIST_PAGE },
+  saved: [],
 };
 
 let pendingRegion = '서울';
@@ -68,6 +104,8 @@ let lastRelaxOptions = [];
 let lastFocus = null;
 let sheetKind = null;
 let hideTimer = 0;
+let toastTimer = 0;
+let searchTimer = 0;
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -77,20 +115,52 @@ function esc(value) {
 }
 
 function filters() {
-  return { region: state.region, area: state.area, tag: state.tag };
+  return {
+    region: state.region,
+    area: state.area,
+    tag: state.tag,
+    crossVerifiedOnly: state.filters.crossOnly,
+    hasHours: state.filters.hasHours,
+    cuisineGroup: state.filters.cuisineGroup,
+  };
 }
 
 function scopeLabel() {
-  return [state.region, state.area ?? '전체', state.tag ?? '상황 무관'].join(' · ');
+  const parts = [state.region, state.area ?? '전체', state.tag ?? '상황 무관'];
+  if (state.filters.cuisineGroup) parts.push(state.filters.cuisineGroup);
+  if (state.filters.crossOnly) parts.push('교차검증만');
+  if (state.filters.hasHours) parts.push('영업시간 확인됨');
+  return parts.join(' · ');
+}
+
+function sortedAwards(r) {
+  const rank = (a) => {
+    const hit = AWARD_ORDER.find(([cat]) => cat === a.category);
+    return hit ? hit[1] : 20;
+  };
+  return (r.awards ?? []).slice().sort((a, b) => rank(a) - rank(b));
 }
 
 function badgeLabel(award) {
-  if (award.category === '방송·유튜브 출연') {
-    return PROGRAM_BADGES[award.source] ?? award.source.replace(/\s*\(YouTube\)/, '');
+  const c = award.category ?? '';
+  if (c === '방송·유튜브 출연') {
+    const base = String(award.source ?? '').replace(/\s*\(YouTube\)\s*$/, '').trim();
+    const hit = Object.keys(PROGRAM_SHORT).find((k) => base === k || base.startsWith(k));
+    return hit ? PROGRAM_SHORT[hit] : base;
   }
-  if (award.category === '미쉐린 그린 스타') return '그린 스타';
-  if (award.category === '빕 구르망') return '미쉐린 빕 구르망';
-  return award.category;
+  if (c === '빕 구르망') return '미쉐린 빕 구르망';
+  if (c === '미쉐린 그린 스타') return '그린 스타';
+  return c;
+}
+
+function isSaved(id) {
+  return state.saved.includes(id);
+}
+
+function ratingText(r) {
+  if (r.rating === null || r.rating === undefined) return '';
+  const n = r.reviewCount ? ` (${Number(r.reviewCount).toLocaleString('ko-KR')})` : '';
+  return `★ ${r.rating}${n}`;
 }
 
 /* ── 데이터 로드 ─────────────────────────── */
@@ -98,6 +168,8 @@ function badgeLabel(award) {
 async function loadData() {
   els.home.hidden = true;
   els.results.hidden = true;
+  els.listView.hidden = true;
+  els.savedView.hidden = true;
   els.error.hidden = true;
   els.loading.hidden = false;
 
@@ -114,73 +186,91 @@ async function loadData() {
       state.region = regions[0].region;
       state.area = null;
     }
+    buildListFilters();
     els.loading.hidden = true;
-    showHome();
+    setView('home');
+    updateHome();
   } catch {
     els.loading.hidden = true;
     els.error.hidden = false;
   }
 }
 
-/* ── 홈 화면 ─────────────────────────────── */
+/* ── 화면 전환 ───────────────────────────── */
 
-function showHome() {
-  state.view = 'home';
-  els.home.hidden = false;
-  els.results.hidden = true;
+function setView(view) {
+  state.view = view;
+  els.home.hidden = view !== 'home';
+  els.results.hidden = view !== 'results';
+  els.listView.hidden = view !== 'list';
+  els.savedView.hidden = view !== 'saved';
   els.loading.hidden = true;
   els.error.hidden = true;
-  updateHome();
+  const tab = view === 'results' ? 'home' : view;
+  for (const [id, el] of [['home', els.tabHome], ['list', els.tabList], ['saved', els.tabSaved]]) {
+    el.setAttribute('aria-selected', String(id === tab));
+  }
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
+
+function switchTab(tab) {
+  if (tab === 'list') {
+    setView('list');
+    renderList();
+  } else if (tab === 'saved') {
+    setView('saved');
+    renderSaved();
+  } else {
+    setView('home');
+    updateHome();
+  }
+}
+
+/* ── 홈 화면 ─────────────────────────────── */
 
 function updateHome() {
   els.regionValue.textContent = state.area ? `${state.region} · ${state.area}` : state.region;
   els.tagValue.textContent = state.tag ?? '상관없음';
+  els.cuisineChipValue.textContent = state.filters.cuisineGroup ?? '전체';
+  els.crossChip.setAttribute('aria-pressed', String(state.filters.crossOnly));
+  els.hoursChip.setAttribute('aria-pressed', String(state.filters.hasHours));
   const count = filterRestaurants(state.restaurants, filters()).length;
   const scope = state.area ? `${state.region} ${state.area}` : state.region;
+  const filtered = state.filters.crossOnly || state.filters.hasHours || state.filters.cuisineGroup;
   els.homeHint.textContent =
     count > 0
-      ? `${scope}에서 검증된 식당 ${count}곳 · 교차 검증 식당을 먼저 보여드려요`
-      : `${scope}에서 고른 조건의 검증 식당이 아직 없어요`;
+      ? `${scope}에서 엄선된 식당 ${count}곳${filtered ? ' (필터 적용)' : ''} · 교차 검증·엄선 등급 순으로 보여드려요`
+      : `${scope}에서 고른 조건의 엄선 식당이 아직 없어요`;
 }
 
 /* ── 결과 화면 ───────────────────────────── */
 
 function enterResults() {
   state.page = 0;
-  state.view = 'results';
-  els.home.hidden = true;
-  els.error.hidden = true;
-  els.loading.hidden = true;
-  els.results.hidden = false;
+  setView('results');
   renderResults();
-  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
-function renderResults({ scrollToTop = false } = {}) {
+function renderResults() {
   const result = selectTop3(state.restaurants, { ...filters(), page: state.page });
   state.page = result.page;
-  state.view = 'results';
 
   els.resultScope.textContent = scopeLabel();
-  els.cards.innerHTML = result.items
-    .map((r, i) => cardHTML(r, i))
-    .join('');
+  els.cards.innerHTML = result.items.map((r, i) => cardHTML(r, i)).join('');
 
-  els.listBtn.textContent = `전체 리스트 보기 (${result.total})`;
+  els.listBtn.textContent = `전체 목록 보기 (${result.total})`;
   els.listBtn.hidden = result.total === 0;
-  els.listBtn.setAttribute('aria-expanded', 'false');
 
   els.moreBtn.hidden = !result.hasMore;
   els.moreBtn.disabled = !result.hasMore;
 
   if (result.total === 0) {
     els.moreHint.textContent = '';
-    showNotice('조건에 맞는 검증 식당이 없어요.', '조건을 조금 넓혀 보세요.', true);
+    showNotice('조건에 맞는 엄선 식당이 없어요.', '조건을 조금 넓혀 보세요.', true);
   } else if (result.isPartial) {
     els.moreHint.textContent = '';
     showNotice(
-      `조건에 맞는 검증 식당이 ${result.total}곳뿐이에요.`,
+      `조건에 맞는 엄선 식당이 ${result.total}곳뿐이에요.`,
       '조건을 완화하면 더 많은 선택지를 볼 수 있어요.',
       true,
     );
@@ -190,10 +280,6 @@ function renderResults({ scrollToTop = false } = {}) {
     const from = result.page * SELECTION_SIZE + 1;
     const to = from + result.items.length - 1;
     els.moreHint.textContent = `${result.total}곳 중 ${from}–${to}번째 · ‘다른 3곳 보기’는 직전 3곳과 겹치지 않아요`;
-  }
-
-  if (scrollToTop) {
-    els.results.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   }
 }
 
@@ -206,7 +292,7 @@ function showNotice(title, desc, withRelax) {
         `<button class="ghost" type="button" data-action="relax" data-index="${i}">${esc(opt.label)} · ${opt.count}곳</button>`,
     )
     .join('');
-  const canReset = Boolean(state.area || state.tag);
+  const canReset = Boolean(state.area || state.tag || state.filters.crossOnly || state.filters.hasHours || state.filters.cuisineGroup);
   const canGoSeoul = state.region !== '서울';
   const fallback =
     options.length === 0 && !canReset && canGoSeoul
@@ -223,20 +309,44 @@ function showNotice(title, desc, withRelax) {
   els.emptyNotice.hidden = false;
 }
 
+function menuPreview(r) {
+  const menus = r.signatureMenus ?? [];
+  if (menus.length === 0) return '';
+  const parts = menus.slice(0, 2).map((m) => (m.price ? `${m.name} ${m.price}` : m.name));
+  return `<span class="card-line card-menus"><span class="line-label">대표 메뉴</span> ${esc(parts.join(' · '))}</span>`;
+}
+
+function hoursPreview(r) {
+  if (!r.hours && !r.closedDays) return '';
+  const bits = [];
+  if (r.hours) bits.push(r.hours);
+  if (r.closedDays) bits.push(`휴무 ${r.closedDays}`);
+  return `<span class="card-line card-hours"><span class="line-label">영업</span> ${esc(bits.join(' · '))}</span>`;
+}
+
 function cardHTML(r, index) {
-  const badges = r.awards.slice(0, 2).map((a, i) => badgeHTML(a, i === 0)).join('');
-  const extra = r.awards.length - 2;
+  const awards = sortedAwards(r);
+  const badges = awards.slice(0, 2).map((a, i) => badgeHTML(a, i === 0)).join('');
+  const extra = awards.length - 2;
   const more = extra > 0 ? `<span class="badge more">+${extra}</span>` : '';
+  const meta = [r.region, r.area, r.cuisine].filter(Boolean).join(' · ');
+  const rating = ratingText(r);
+  const saved = isSaved(r.id);
   return `
     <li class="card">
-      <button class="card-main" type="button" data-action="open-detail" data-id="${esc(r.id)}" aria-label="${esc(r.name)} 상세 출처 보기">
+      <button class="card-main" type="button" data-action="open-detail" data-id="${esc(r.id)}" aria-label="${esc(r.name)} 상세 보기">
         <span class="card-rank">${String(index + 1).padStart(2, '0')} / 03</span>
         <span class="card-name" role="heading" aria-level="3">${esc(r.name)}</span>
-        <span class="card-summary">${esc(r.summary)}</span>
+        <span class="card-meta">${esc(meta)}${rating ? ` · <span class="card-rating">${esc(rating)}</span>` : ''}</span>
         <span class="badges">${badges}${more}</span>
+        <span class="card-summary">${esc(r.summary)}</span>
+        ${menuPreview(r)}
+        ${hoursPreview(r)}
       </button>
       <div class="card-foot">
-        <a class="map-btn" href="${esc(r.naverMapUrl)}" target="_blank" rel="noopener">네이버지도 열기 <span aria-hidden="true">↗</span></a>
+        <button class="ghost sm save-btn" type="button" data-action="toggle-save" data-id="${esc(r.id)}" aria-pressed="${saved}">${saved ? '저장됨' : '저장'}</button>
+        <button class="ghost sm detail-btn" type="button" data-action="open-detail" data-id="${esc(r.id)}">상세 보기</button>
+        <a class="map-btn" href="${esc(r.naverMapUrl)}" target="_blank" rel="noopener">네이버지도 <span aria-hidden="true">↗</span></a>
       </div>
     </li>`;
 }
@@ -247,94 +357,219 @@ function badgeHTML(award, strong) {
 
 /* ── 상세 시트 ───────────────────────────── */
 
-function openDetail(id) {
-  const r = state.restaurants.find((x) => x.id === id);
-  if (!r) return;
-  const awards = r.awards
-    .map(
-      (a) => `
+function awardItemsHTML(r) {
+  return sortedAwards(r)
+    .map((a) => {
+      const note = a.note ? `<span class="award-note">${esc(a.note)}</span>` : '';
+      const extra = Array.isArray(a.years) && a.years.length > 1 ? `<p class="award-allyears">${esc(a.years.join(' · '))}</p>` : '';
+      return `
       <li class="award-item">
         <div class="award-top">
           <span class="award-cat">${esc(a.category)}</span>
           <span class="award-year">${esc(a.year)}</span>
         </div>
-        <p class="award-source">${esc(a.source)}</p>
+        <p class="award-source">${esc(a.source)} ${note}</p>
+        ${extra}
         <div class="award-foot">
           <a class="award-link" href="${esc(a.sourceUrl)}" target="_blank" rel="noopener">출처 보기 <span aria-hidden="true">↗</span></a>
           <p class="award-checked">확인 ${esc(a.lastChecked)}</p>
         </div>
+      </li>`;
+    })
+    .join('');
+}
+
+function menusHTML(r) {
+  const menus = r.signatureMenus ?? [];
+  if (menus.length === 0) return '';
+  const items = menus
+    .map(
+      (m) => `
+      <li class="menu-item">
+        <span class="menu-name">${esc(m.name)}</span>
+        <span class="menu-price">${esc(m.price ?? '')}</span>
+        ${m.note ? `<span class="menu-note">${esc(m.note)}</span>` : ''}
       </li>`,
     )
     .join('');
+  return `
+    <div class="detail-block">
+      <p class="sheet-label">대표 메뉴${r.priceRange ? ` <span class="label-extra">가격대 ${esc(r.priceRange)}</span>` : ''}</p>
+      <ul class="menu-list">${items}</ul>
+    </div>`;
+}
 
-  const facts = [
-    r.address ? ['주소', esc(r.address)] : null,
-    r.hours ? ['영업시간', esc(r.hours)] : null,
-    r.closedDays ? ['휴무', esc(r.closedDays)] : null,
-    r.phone
-      ? ['전화', `<a href="tel:${esc(r.phone.replace(/[^0-9+]/g, ''))}">${esc(r.phone)}</a>`]
-      : null,
-  ].filter(Boolean);
+function factsHTML(r) {
+  const rows = [];
+  if (r.rating !== null && r.rating !== undefined) {
+    const src = [r.ratingSource, r.ratingCheckedAt ? `${r.ratingCheckedAt} 확인` : null].filter(Boolean).join(' · ');
+    rows.push(['평점', `<strong>★ ${esc(r.rating)}</strong>${r.reviewCount ? ` <span class="muted">리뷰 ${Number(r.reviewCount).toLocaleString('ko-KR')}개</span>` : ''}${src ? `<span class="fact-sub">${esc(src)}</span>` : ''}`]);
+  }
+  if (r.hours) rows.push(['영업시간', esc(r.hours)]);
+  if (r.breakTime) rows.push(['브레이크', esc(r.breakTime)]);
+  if (r.lastOrder) rows.push(['라스트오더', esc(r.lastOrder)]);
+  if (r.closedDays) rows.push(['휴무일', esc(r.closedDays)]);
+  if (r.parking) rows.push(['주차', esc(r.parking)]);
+  if (r.reservation) rows.push(['예약', esc(r.reservation)]);
+  if (r.address) {
+    rows.push([
+      '주소',
+      `<span class="addr-text">${esc(r.address)}</span> <button class="copy-btn" type="button" data-action="copy-address" data-id="${esc(r.id)}">주소 복사</button>`,
+    ]);
+  }
+  if (r.phone) {
+    rows.push(['전화', `<a class="tel-link" href="tel:${esc(String(r.phone).replace(/[^0-9+]/g, ''))}">${esc(r.phone)}</a>`]);
+  }
+  if (rows.length === 0) return '';
+  return `
+    <div class="detail-block">
+      <p class="sheet-label">확인된 정보</p>
+      <dl class="facts">
+        ${rows.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
+      </dl>
+    </div>`;
+}
 
-  const factsHTML = facts.length
-    ? `<div class="detail-block">
-        <p class="sheet-label">확인된 정보</p>
-        <dl class="facts">
-          ${facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
-        </dl>
-      </div>`
-    : '';
+function officialUrlsHTML(r) {
+  const list = r.officialUrls ?? [];
+  if (list.length === 0) return '';
+  return `
+    <div class="detail-block">
+      <p class="sheet-label">공식 출처</p>
+      <ul class="official-list">
+        ${list
+          .map(
+            (u) =>
+              `<li><a class="official-link" href="${esc(u.url)}" target="_blank" rel="noopener"><span>${esc(u.label)}</span><span aria-hidden="true">↗</span></a></li>`,
+          )
+          .join('')}
+      </ul>
+    </div>`;
+}
 
+function openDetail(id) {
+  const r = state.restaurants.find((x) => x.id === id);
+  if (!r) return;
+  const saved = isSaved(r.id);
+  const tel = r.phone ? `<a class="ghost sm detail-tel" href="tel:${esc(String(r.phone).replace(/[^0-9+]/g, ''))}">전화 걸기</a>` : '';
   const html = `
-    <p class="detail-meta">${esc(r.region)} · ${esc(r.area)} · ${esc(r.cuisine)}</p>
+    <p class="detail-meta">${esc([r.region, r.area, r.cuisine].filter(Boolean).join(' · '))}${r.qualityTier ? ` · 엄선 ${r.qualityTier}등급` : ''}</p>
     <h3 class="detail-name">${esc(r.name)}</h3>
     <p class="detail-summary">${esc(r.summary)}</p>
-    <div class="detail-block">
-      <p class="sheet-label">인증 출처 ${r.awards.length}건</p>
-      <ul class="award-list">${awards}</ul>
+    <div class="detail-actions">
+      <button class="cta secondary detail-save" type="button" data-action="toggle-save" data-id="${esc(r.id)}" aria-pressed="${saved}">${saved ? '저장됨 ♥' : '저장 ♡'}</button>
+      ${tel}
     </div>
-    ${factsHTML}
-    <a class="cta detail-map" href="${esc(r.naverMapUrl)}" target="_blank" rel="noopener">네이버지도 열기 <span aria-hidden="true">↗</span></a>`;
+    ${menusHTML(r)}
+    ${factsHTML(r)}
+    <div class="detail-block">
+      <p class="sheet-label">인증 출처 ${r.awards.length}건${r.crossVerifiedCount >= 2 ? ` · 교차 검증 ${r.crossVerifiedCount}개 출처` : ''}</p>
+      <ul class="award-list">${awardItemsHTML(r)}</ul>
+    </div>
+    ${officialUrlsHTML(r)}
+    <a class="cta detail-map" href="${esc(r.naverMapUrl)}" target="_blank" rel="noopener">네이버지도 열기 <span aria-hidden="true">↗</span></a>
+    <details class="criteria sheet-criteria">
+      <summary>엄선 기준</summary>
+      <div class="criteria-body">
+        <p>미쉐린 스타·빕 구르망·블루리본 3개, 또는 두 개 이상 출처의 교차 검증 식당을 우선 수록했습니다. 방송·유튜브 단독 소개 식당은 평점 4.2 이상·리뷰 20개 이상인 곳만 선별했습니다.</p>
+        <p>평점·영업시간·메뉴·가격은 네이버지도 공개 페이지(2026-12-25 확인)와 유튜버 맛집 원본(2026-12-20 확인)에서 실제로 확인된 값만 싣고, 확인되지 않은 값은 비워 둡니다(추측 금지).</p>
+      </div>
+    </details>`;
 
-  openSheet('상세 출처', html, 'detail');
+  openSheet('상세 정보', html, 'detail');
 }
 
-/* ── 전체 리스트 시트 ─────────────────────── */
+/* ── 전체 목록 · 저장함 ───────────────────── */
 
-function openListSheet() {
-  const items = filterRestaurants(state.restaurants, filters());
+function buildListFilters() {
+  const regions = listRegions(state.restaurants);
+  els.listRegion.innerHTML =
+    `<option value="all">지역 전체</option>` +
+    regions.map((r) => `<option value="${esc(r.region)}">${esc(r.region)} (${r.count})</option>`).join('');
+  const groups = listCuisineGroups(state.restaurants, {});
+  els.listCuisine.innerHTML =
+    `<option value="all">음식 전체</option>` +
+    groups.map((g) => `<option value="${esc(g.group)}">${esc(g.group)} (${g.count})</option>`).join('');
+  els.listRegion.value = state.list.region;
+  els.listCuisine.value = state.list.cuisine;
+  els.listAward.value = state.list.award;
+}
+
+function listFilters() {
+  return {
+    region: state.list.region === 'all' ? null : state.list.region,
+    cuisineGroup: state.list.cuisine === 'all' ? null : state.list.cuisine,
+    award: state.list.award,
+    q: state.list.q,
+  };
+}
+
+function listRowHTML(r, index) {
+  const awards = sortedAwards(r);
+  const first = awards[0] ? badgeLabel(awards[0]) : '';
+  const extra = awards.length > 1 ? `+${awards.length - 1}` : '';
+  const rating = ratingText(r);
+  const sub = [r.region, r.area, r.cuisine].filter(Boolean).join(' · ') + (rating ? ` · ${rating}` : '');
+  const saved = isSaved(r.id);
+  return `
+    <li class="list-item">
+      <button class="list-btn" type="button" data-action="open-detail" data-id="${esc(r.id)}" aria-label="${esc(r.name)} 상세 보기">
+        <span class="list-rank">${index}</span>
+        <span class="list-main">
+          <span class="list-name">${esc(r.name)}</span>
+          <span class="list-sub">${esc(sub)}</span>
+          <span class="list-badges"><span class="list-count${r.crossVerifiedCount >= 2 ? ' cross' : ''}">${esc(first)}${extra ? ` ${esc(extra)}` : ''}</span></span>
+        </span>
+      </button>
+      <button class="icon-btn save-icon" type="button" data-action="toggle-save" data-id="${esc(r.id)}" aria-pressed="${saved}" aria-label="${saved ? '저장 해제' : '저장'}">${saved ? '♥' : '♡'}</button>
+    </li>`;
+}
+
+function renderList() {
+  const all = filterRestaurants(state.restaurants, listFilters());
+  els.listCount.textContent = `${all.length}곳`;
+  const shown = all.slice(0, state.list.limit);
+  els.listItems.innerHTML = shown.map((r, i) => listRowHTML(r, i + 1)).join('');
+  els.listEmpty.hidden = all.length !== 0;
+  const remain = all.length - shown.length;
+  els.listMore.hidden = remain <= 0;
+  els.listMore.textContent = `더 보기 (${remain}곳 남음)`;
+}
+
+function renderSaved() {
+  const items = savedRestaurants(state.restaurants, state.saved);
+  els.savedTitleCount.textContent = `${items.length}곳`;
+  els.savedEmpty.hidden = items.length !== 0;
+  els.savedItems.hidden = items.length === 0;
+  els.savedItems.innerHTML = items.map((r, i) => listRowHTML(r, i + 1)).join('');
+}
+
+/* ── 음식 종류 · 지역 · 상황 시트 ────────── */
+
+function openCuisineSheet() {
+  const groups = listCuisineGroups(state.restaurants, filters());
+  const total = groups.reduce((s, g) => s + g.count, 0);
+  const chips =
+    `<button class="chip" type="button" data-action="pick-cuisine" data-cuisine="" aria-pressed="${!state.filters.cuisineGroup}">전체 <small>${total}</small></button>` +
+    groups
+      .map(
+        (g) =>
+          `<button class="chip" type="button" data-action="pick-cuisine" data-cuisine="${esc(g.group)}" aria-pressed="${state.filters.cuisineGroup === g.group}">${esc(g.group)} <small>${g.count}</small></button>`,
+      )
+      .join('');
   const html = `
-    <p class="detail-meta">${esc(scopeLabel())} · ${items.length}곳 · 교차 검증 우선</p>
-    <ol class="list">
-      ${items
-        .map((r, i) => {
-          const cross = r.awards.length >= 2;
-          return `
-          <li class="list-item">
-            <button class="list-btn" type="button" data-action="open-detail" data-id="${esc(r.id)}">
-              <span class="list-rank">${i + 1}</span>
-              <span class="list-main">
-                <span class="list-name">${esc(r.name)}</span>
-                <span class="list-sub">${esc(r.area)} · ${esc(r.cuisine)}</span>
-              </span>
-              <span class="list-count${cross ? ' cross' : ''}">${cross ? `교차 ${r.awards.length}` : '인증 1'}</span>
-            </button>
-          </li>`;
-        })
-        .join('')}
-    </ol>`;
-  openSheet('전체 리스트', html, 'list');
-  els.listBtn.setAttribute('aria-expanded', 'true');
+    <div class="sheet-section">
+      <p class="sheet-label">음식 종류 (하나 선택)</p>
+      <div class="chips">${chips}</div>
+    </div>`;
+  openSheet('음식 종류', html, 'cuisine');
 }
-
-/* ── 지역·상황 시트 ───────────────────────── */
 
 function openRegionSheet() {
   pendingRegion = state.region;
   pendingArea = state.area;
-  renderRegionSheet();
   openSheet('지역 선택', '', 'region');
-  els.sheetBody.innerHTML = regionSheetHTML();
+  renderRegionSheet();
 }
 
 function regionSheetHTML() {
@@ -372,7 +607,7 @@ function renderRegionSheet() {
 }
 
 function openTagSheet() {
-  const base = { region: state.region, area: state.area };
+  const base = filters();
   const countOf = (tag) => filterRestaurants(state.restaurants, { ...base, tag }).length;
   const chips =
     `<button class="chip" type="button" data-action="pick-tag" data-tag="" aria-pressed="${state.tag === null}">상관없음 <small>${countOf(null)}</small></button>` +
@@ -399,7 +634,6 @@ function openSheet(title, html, kind) {
   els.sheet.hidden = false;
   els.backdrop.hidden = false;
   document.body.classList.add('no-scroll');
-  // force reflow so the slide-up transition runs
   void els.sheet.offsetHeight;
   els.sheet.classList.add('open');
   els.backdrop.classList.add('open');
@@ -412,9 +646,7 @@ function closeSheet() {
   els.sheet.classList.remove('open');
   els.backdrop.classList.remove('open');
   document.body.classList.remove('no-scroll');
-  const closingKind = sheetKind;
   sheetKind = null;
-  if (closingKind === 'list') els.listBtn.setAttribute('aria-expanded', 'false');
   const finish = () => {
     els.sheet.hidden = true;
     els.backdrop.hidden = true;
@@ -427,7 +659,7 @@ function closeSheet() {
 
 function trapFocus(event) {
   const focusables = els.sheet.querySelectorAll(
-    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])',
   );
   if (focusables.length === 0) return;
   const first = focusables[0];
@@ -439,6 +671,95 @@ function trapFocus(event) {
     event.preventDefault();
     first.focus();
   }
+}
+
+/* ── 저장(북마크) · 토스트 ─────────────────── */
+
+function loadSaved() {
+  try {
+    state.saved = parseBookmarks(localStorage.getItem(SAVED_KEY));
+  } catch {
+    state.saved = [];
+  }
+}
+
+function persistSaved() {
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify(state.saved));
+  } catch {
+    // 저장이 막힌 환경(사파리 프라이빗 등)에서는 이번 세션에만 적용
+  }
+}
+
+function updateSavedBadge() {
+  const n = state.saved.length;
+  els.savedCount.hidden = n === 0;
+  els.savedCount.textContent = String(n);
+}
+
+function refreshSaveButtons() {
+  document.querySelectorAll('[data-action="toggle-save"]').forEach((btn) => {
+    const id = btn.dataset.id;
+    const on = isSaved(id);
+    btn.setAttribute('aria-pressed', String(on));
+    if (btn.classList.contains('detail-save')) btn.textContent = on ? '저장됨 ♥' : '저장 ♡';
+    else if (btn.classList.contains('save-icon')) {
+      btn.textContent = on ? '♥' : '♡';
+      btn.setAttribute('aria-label', on ? '저장 해제' : '저장');
+    } else btn.textContent = on ? '저장됨' : '저장';
+  });
+}
+
+function toggleSave(id) {
+  state.saved = toggleBookmarkIds(state.saved, id);
+  persistSaved();
+  updateSavedBadge();
+  refreshSaveButtons();
+  if (state.view === 'saved') renderSaved();
+}
+
+function showToast(message) {
+  window.clearTimeout(toastTimer);
+  els.toast.textContent = message;
+  els.toast.hidden = false;
+  els.toast.classList.add('show');
+  toastTimer = window.setTimeout(() => {
+    els.toast.classList.remove('show');
+    els.toast.hidden = true;
+  }, 1800);
+}
+
+function legacyCopy(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+async function copyAddress(id) {
+  const r = state.restaurants.find((x) => x.id === id);
+  if (!r || !r.address) return;
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(r.address);
+      ok = true;
+    }
+  } catch {
+    ok = false;
+  }
+  if (!ok) ok = legacyCopy(r.address);
+  showToast(ok ? '주소를 복사했어요' : '주소를 복사하지 못했어요');
 }
 
 /* ── 테마 ─────────────────────────────── */
@@ -463,23 +784,33 @@ function toggleTheme() {
   try {
     localStorage.setItem('top3-theme', next);
   } catch {
-    // 저장이 막힌 환경(사파리 프라이빗 등)에서는 이번 세션에만 적용
+    // 저장이 막힌 환경에서는 이번 세션에만 적용
   }
   syncThemeButton();
 }
 
-/* ── 이벤트 ─────────────────────────────── */
+/* ── 필터 반영 ───────────────────────────── */
 
 function applyFilters(next) {
-  state.region = next.region ?? state.region;
-  state.area = next.area ?? null;
-  state.tag = next.tag ?? null;
+  if (next.region !== undefined) state.region = next.region;
+  if ('area' in next) state.area = next.area;
+  if ('tag' in next) state.tag = next.tag;
+  if ('crossVerifiedOnly' in next) state.filters.crossOnly = Boolean(next.crossVerifiedOnly);
+  if ('hasHours' in next) state.filters.hasHours = Boolean(next.hasHours);
+  if ('cuisineGroup' in next) state.filters.cuisineGroup = next.cuisineGroup || null;
   state.page = 0;
   updateHome();
-  if (state.view === 'results' && !els.results.hidden) renderResults();
+  if (state.view === 'results') renderResults();
 }
 
+/* ── 이벤트 ─────────────────────────────── */
+
 function onClick(event) {
+  const tabBtn = event.target.closest('.tab');
+  if (tabBtn) {
+    switchTab(tabBtn.dataset.tab);
+    return;
+  }
   const target = event.target.closest('[data-action]');
   if (!target) return;
   const { action } = target.dataset;
@@ -499,16 +830,26 @@ function onClick(event) {
     state.page = 0;
     closeSheet();
     updateHome();
-    if (state.view === 'results' && !els.results.hidden) renderResults();
+    if (state.view === 'results') renderResults();
+  } else if (action === 'pick-cuisine') {
+    state.filters.cuisineGroup = target.dataset.cuisine || null;
+    state.page = 0;
+    closeSheet();
+    updateHome();
+    if (state.view === 'results') renderResults();
   } else if (action === 'open-detail') {
     openDetail(target.dataset.id);
+  } else if (action === 'toggle-save') {
+    toggleSave(target.dataset.id);
+  } else if (action === 'copy-address') {
+    copyAddress(target.dataset.id);
   } else if (action === 'relax') {
     const opt = lastRelaxOptions[Number(target.dataset.index)];
     if (opt) applyFilters(opt.filters);
   } else if (action === 'reset') {
-    applyFilters({ region: state.region, area: null, tag: null });
+    applyFilters({ region: state.region, area: null, tag: null, crossVerifiedOnly: false, hasHours: false, cuisineGroup: null });
   } else if (action === 'reset-all') {
-    applyFilters({ region: '서울', area: null, tag: null });
+    applyFilters({ region: '서울', area: null, tag: null, crossVerifiedOnly: false, hasHours: false, cuisineGroup: null });
   } else if (action === 'close') {
     closeSheet();
   }
@@ -525,21 +866,66 @@ function onKeydown(event) {
 }
 
 function init() {
+  loadSaved();
+  updateSavedBadge();
+
   els.regionBtn.addEventListener('click', openRegionSheet);
   els.tagBtn.addEventListener('click', openTagSheet);
   els.goBtn.addEventListener('click', enterResults);
+  els.cuisineChip.addEventListener('click', openCuisineSheet);
+  els.crossChip.addEventListener('click', () => {
+    state.filters.crossOnly = !state.filters.crossOnly;
+    state.page = 0;
+    updateHome();
+    if (state.view === 'results') renderResults();
+  });
+  els.hoursChip.addEventListener('click', () => {
+    state.filters.hasHours = !state.filters.hasHours;
+    state.page = 0;
+    updateHome();
+    if (state.view === 'results') renderResults();
+  });
   els.changeBtn.addEventListener('click', () => {
-    showHome();
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    setView('home');
+    updateHome();
   });
   els.moreBtn.addEventListener('click', () => {
     state.page += 1;
-    renderResults({ scrollToTop: true });
+    renderResults();
+    els.results.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   });
-  els.listBtn.addEventListener('click', openListSheet);
+  els.listBtn.addEventListener('click', () => switchTab('list'));
+  els.savedGoList.addEventListener('click', () => switchTab('list'));
   els.retryBtn.addEventListener('click', loadData);
   els.sheetClose.addEventListener('click', closeSheet);
   els.backdrop.addEventListener('click', closeSheet);
+
+  els.listSearch.addEventListener('input', () => {
+    state.list.q = els.listSearch.value;
+    state.list.limit = LIST_PAGE;
+    window.clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(renderList, 100);
+  });
+  els.listRegion.addEventListener('change', () => {
+    state.list.region = els.listRegion.value;
+    state.list.limit = LIST_PAGE;
+    renderList();
+  });
+  els.listCuisine.addEventListener('change', () => {
+    state.list.cuisine = els.listCuisine.value;
+    state.list.limit = LIST_PAGE;
+    renderList();
+  });
+  els.listAward.addEventListener('change', () => {
+    state.list.award = els.listAward.value;
+    state.list.limit = LIST_PAGE;
+    renderList();
+  });
+  els.listMore.addEventListener('click', () => {
+    state.list.limit += LIST_PAGE;
+    renderList();
+  });
+
   document.addEventListener('click', onClick);
   document.addEventListener('keydown', onKeydown);
   els.themeBtn.addEventListener('click', toggleTheme);
