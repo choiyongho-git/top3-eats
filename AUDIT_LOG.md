@@ -1,5 +1,52 @@
 # 거르삼 — 작업 감사 로그 (구 DIT · Top 3 Eats)
 
+---
+
+## 🛡️ polish-hub-and-fix-georeusam — 로딩 실패(`0곳`) 실측 점검 · 타임아웃·폴백 버튼·도메인 교정 (2026-12-26 · `polish-hub-and-fix-georeusam` 브랜치, `georeusam-final`·`main` 미변경)
+
+> 브랜치: `georeusam-final`(`4d9fa31`)에서 분기한 `polish-hub-and-fix-georeusam` (origin에 푸시) · 코드 변경 `f2c3747` · 이 AUDIT_LOG 커밋이 마지막
+> 테스트: `/workspace/.local/bin/node --test tests/*.test.js` **59/59 PASS** · `node --check` OK · 로컬 Playwright **84/84 PASS**
+
+### 1) `0곳` 버그 — 라이브 실측 결과와 정확한 원인
+
+**실측(2026-12-26 저녁, Playwright 390×844 · curl)**
+- `https://rjfm3.choiyongho.kr/` → HTTP 200, 콘솔 에러 0 · 홈 안내 `서울에서 엄선된 식당 354곳` · `3곳 추천받기`→카드 3장 · `전체 목록`→**`899곳`**, 목록 안 `0곳` 0건.
+- `https://choiyongho-git.github.io/top3-eats/` → **301 → `https://rjfm3.choiyongho.kr/`** → 같은 정상 화면(899곳).
+- `data/restaurants.json` HTTP 200 (1,721,281 B) · `src/fallback-data.js` 200 · `src/app.js` 200.
+- `fetch('data/restaurants.json')` **차단(abort)** → **폴백 150곳(서울 111곳)**·안내 배너·카드 3장·목록 150곳. **404 응답**도 동일 폴백. **데이터+폴백 모두 차단** → 에러 화면 + `원인: … 폴백 …` 문구, `0곳` 문구 없음, 목록 탭 가드 동작.
+- 폴백에서 `0곳` 문자열은 비활성 지역 `<option>`의 의도된 `(0곳 · 준비 중)` 12건에만 등장 — 화면에 `0곳` 오류 값은 없음.
+
+**결론**: 제보된 `0곳` 오류는 현재 라이브에서 **재현되지 않는다**. 2단계(`4bf9f23`) 수정이 이미 `georeusam-final`에 들어가 있다.
+**원인(기록 확정)**: ① `fetch('data/restaurants.json')`가 한 번이라도 실패하면 catch가 에러 화면만 띄우고 `state.restaurants=[]`로 남김 ② `#listCount` 초기값이 `0곳`이고 하단 탭은 눌리므로 `전체 목록` 탭 → `renderList()`가 `0곳`을 렌더 ③ v2 코드의 `cache:'no-store'`가 매 방문 1.9MB를 강제 재다운로드 ④ 실패 원인·재시도·폴백 없음. **Vite 등 빌드 도구 없음 → `base`/`public/` 이슈 아님**. 경로 점검: `index.html`의 `styles.css`·`favicon.svg`·`src/app.js`는 상대경로, `fetch('data/restaurants.json')`는 문서 URL 기준 상대경로, `import('./fallback-data.js')`는 모듈 URL 기준 → 루트(`/`)·서브패스(`/top3-eats/`) 모두 동작(로컬 서브패스 Playwright로도 확인).
+
+### 2) 이번 브랜치에서 추가로 막은 취약점
+
+| 발견 | 수정 |
+|---|---|
+| **타임아웃 없음** — 연결이 응답 헤더 없이 멈추면 `검증된 식당을 불러오는 중…`에서 영원히 못 빠져나옴 | `fetchRestaurants()`에 `AbortController` 타임아웃: **응답 헤더 7초**(`FETCH_HEADERS_TIMEOUT_MS`) · **본문 15초**(`FETCH_BODY_TIMEOUT_MS`) · 3회 재시도 후 폴백. 타임아웃 사유는 `응답 시간 초과`로 표시. Playwright 멈춘 연결 모의 → 약 22초 뒤 폴백 홈(서울 111곳) 전환 확인 |
+| **폴백 안내에 다시 불러오기 버튼이 없었음** — 문구는 `다시 불러오기를 누르면…`인데 그 버튼(`#retryBtn`)은 `#errorState` 안에 있어 폴백 상태에선 보이지 않음 | `#offlineNote` 안에 `#offlineNoteText` + **`#offlineRetry`(`다시 불러오기`, 44px↑)** 추가 → 누르면 `loadData()` → 차단 해제 후 **전체 899곳 복구** 확인. `loadData()` 시작 시 안내 배너 숨김 · `.offline-note[hidden]{display:none}` |
+| `sitemap.xml` `<loc>`가 옛 `https://choiyongho-git.github.io/top3-eats/` | **`https://rjfm3.choiyongho.kr/`** 로 교정 (`robots.txt` Sitemap과 일치). `tests/ui-static.test.js` 갱신 |
+| `index.html` `og:url`도 옛 github.io 주소 | **`https://rjfm3.choiyongho.kr/`** 로 교정 |
+
+### 3) 검증 기록
+- 단위·정적 테스트 59/59 PASS · `node --check src/app.js`·`src/select-top3.js` OK (ui-static에 타임아웃·offlineRetry·sitemap/og:url 검사 추가)
+- 로컬 Playwright 84/84 PASS: 정상 로드 `375/390/430 × light/dark` + `1280` · 서브패스 `/top3-eats/` · 가로 overflow 0 · 콘솔/페이지 에러 0 · 터치 44px↑ · **abort 폴백 → 재시도 복구** · **404 폴백** · **둘 다 차단 → 원인 표시 + 0곳 없음** · **멈춘 연결 타임아웃 폴백**
+- 스크린샷: `/workspace/screenshots/polish-hub-georeusam/georeusam-390-fallback.png`(abort 폴백 + 다시 불러오기 버튼) · `georeusam-390-light.png` · `georeusam-390-error.png`
+- 리포트: `/workspace/_scratch/polish/georeusam_local_report.json` · 라이브 실측 `/workspace/_scratch/polish/live_georeusam_report.json`
+- 라이브 사이트(`georeusam-final` 배포분)는 이번에도 정상(899곳) — 이 브랜치 변경은 **아직 라이브 미반영**(프리뷰/머지 대기).
+
+### 4) 커밋 · 복구
+- `f2c3747` 🛡️ 거르삼: 로딩 타임아웃(헤더 7s·본문 15s) + 폴백 안내 다시 불러오기 버튼 · sitemap/og:url rjfm3 도메인 교정 → `AUDIT_LOG` 기록 커밋(이 커밋)
+- `georeusam-final`·`main` 모두 그대로(변경/머지/푸시 없음).
+```bash
+cd /workspace/top3-eats
+git checkout georeusam-final            # 현재 라이브 브랜치로 복구 (그대로 유지됨)
+git checkout main                      # 초기 빈 커밋 앵커 (손대지 않음)
+git checkout polish-hub-and-fix-georeusam && git log --oneline -3
+```
+
+---
+
 > 저장소: `choiyongho-git/top3-eats` · **라이브 브랜치: `georeusam-final`** (GitHub Pages `/` + 커스텀 도메인 `rjfm3.choiyongho.kr`, HTTPS 강제) · 기반: `redesign-top3-v2` · `main`은 초기 빈 커밋만 유지(수정 금지)
 > 라이브: **https://rjfm3.choiyongho.kr/** · https://choiyongho-git.github.io/top3-eats/ (→ 커스텀 도메인으로 301) · 2026-12-26 제품명 **거르삼** 최종 전환.
 
