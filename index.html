@@ -111,7 +111,7 @@
           <p class="eyebrow">CURATED LIST</p>
           <h2 id="listTitle">전체 목록</h2>
         </div>
-        <p class="list-count" id="listCount" aria-live="polite">0곳</p>
+        <p class="list-count" id="listCount" aria-live="polite">—</p>
       </div>
 
       <label class="search-wrap" for="listSearch">
@@ -128,36 +128,43 @@
           <span class="sr-only">음식 종류</span>
           <select id="listCuisine" aria-label="음식 종류 필터"></select>
         </label>
-        <label class="select-wrap">
-          <span class="sr-only">인증</span>
-          <select id="listAward" aria-label="인증 필터">
-            <option value="all">인증 전체</option>
-            <option value="cross">교차검증 2+</option>
-            <option value="blueribbon">블루리본</option>
-            <option value="michelin">미쉐린·빕 구르망</option>
-            <option value="catchtable">캐치테이블</option>
-            <option value="siksin">식신</option>
-            <option value="diningcode">다이닝코드</option>
-            <option value="koreat">코릿</option>
-            <option value="naverreserve">네이버 예약</option>
-            <option value="asia50">아시아 50 베스트</option>
-            <option value="blackwhite">흑백요리사</option>
-            <option value="localgov">지자체 공인</option>
-            <option value="baeknyeon">백년가게</option>
-            <option value="media">방송·유튜브</option>
-          </select>
-        </label>
+      </div>
+      <div class="award-chips" id="listAwardChips" role="group" aria-label="인증 필터">
+        <button class="chip sm" type="button" data-action="list-award" data-award="all" aria-pressed="true">전체</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="cross" aria-pressed="false">교차검증 2+</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="guide" aria-pressed="false">미쉐린·블루리본</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="baeknyeon" aria-pressed="false">백년가게</button>
+        <button class="chip sm filter-more-btn" id="listFilterMoreBtn" type="button" aria-expanded="false" aria-controls="listAwardMore">필터 더보기 ▾</button>
+      </div>
+      <div class="award-chips award-chips-more" id="listAwardMore" role="group" aria-label="세부 출처 필터" hidden>
+        <button class="chip sm" type="button" data-action="list-award" data-award="michelin" aria-pressed="false">미쉐린·빕 구르망</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="blueribbon" aria-pressed="false">블루리본</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="catchtable" aria-pressed="false">캐치테이블</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="siksin" aria-pressed="false">식신</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="diningcode" aria-pressed="false">다이닝코드</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="koreat" aria-pressed="false">코릿</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="naverreserve" aria-pressed="false">네이버 예약</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="asia50" aria-pressed="false">아시아 50 베스트</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="blackwhite" aria-pressed="false">흑백요리사</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="localgov" aria-pressed="false">지자체 공인</button>
+        <button class="chip sm" type="button" data-action="list-award" data-award="media" aria-pressed="false">방송·유튜브</button>
+      </div>
       </div>
 
       <ol class="list" id="listItems" aria-live="polite"></ol>
       <p class="empty-inline" id="listEmpty" hidden>조건에 맞는 식당이 없어요. 검색어나 필터를 바꿔 보세요.</p>
       <button class="ghost wide" id="listMore" type="button" hidden>더 보기</button>
 
-      <details class="criteria">
+      <details class="criteria" id="criteriaDetails">
         <summary>엄선 기준 보기</summary>
         <div class="criteria-body">
-          <p><strong>포함</strong> — 미쉐린 스타(1·2·3★)·빕 구르망·그린 스타, 블루리본 3개, 그리고 두 개 이상 출처의 교차 검증 식당.</p>
-          <p><strong>선별 추가</strong> — 블루리본 공개 명단(2026 전국·2027 서울 3·2·새 맛집, 2025·2024·2023 공개 명단), 지자체 공식 명단(세종사랑맛집·서부내륙권맛집·광주미식주간), 캐치테이블 2025 미식 연말 결산, 식신 별 인증 맛집 2026, 다이닝코드 지역 맛집 Top 100 2026, 코릿(KOREAT) 2017, 아시아 50 베스트 2025·2026, Netflix 흑백요리사 시즌1·2, 백년가게, 방송·유튜브 단독 소개 식당.</p>
+          <div class="criteria-grid">
+            <div class="criteria-card"><strong>교차 검증 2+</strong><span>서로 다른 2개 이상 출처가 겹치는 식당</span></div>
+            <div class="criteria-card"><strong>전문가·가이드</strong><span>미쉐린 가이드 · 블루리본 서베이 · 아시아 50 베스트 · 코릿</span></div>
+            <div class="criteria-card"><strong>공공 인증</strong><span>백년가게 · 세종사랑맛집 · 서부내륙권맛집 · 광주미식주간</span></div>
+            <div class="criteria-card"><strong>방송·트렌드</strong><span>캐치테이블 · 식신 · 다이닝코드 · 네이버 예약 · 방송/유튜브 · 흑백요리사</span></div>
+          </div>
+          <p>미쉐린 스타(1·2·3★)·빕 구르망·그린 스타, 블루리본 3개, 또는 두 개 이상 출처의 교차 검증 식당을 우선 수록했습니다. 방송·유튜브 단독 소개 식당은 평점 4.2 이상·리뷰 20개 이상인 곳만 선별했습니다.</p>
           <p><strong>제외</strong> — 폐업 확인 식당, 근거가 약한 단발성 언급, 중복. 과거 명단은 네이버지도에서 현 영업이 확인된 곳만 남겼습니다.</p>
           <p><strong>공개 명단 기준</strong> — 블루리본 서베이 전체 1~3리본 DB(약 2만 곳)는 <a href="https://www.bluer.co.kr/search?searchMode=ribbonType" target="_blank" rel="noopener">블루리본 공식 사이트 <span aria-hidden="true">↗</span></a>에서 로그인 후 조회할 수 있습니다. 이 사이트는 무료 공개 기사·보도자료에 공개된 명단만 수록합니다.</p>
           <p>평점·영업시간·메뉴·가격은 블루리본 공식 매거진과 네이버지도 공개 페이지(2026-12-26 확인)에서 실제로 확인된 값만 싣고, 확인되지 않은 값은 비워 둡니다.</p>
@@ -209,6 +216,47 @@
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ═══ 리뷰 · 관리자 문의 (기본 닫힘 접이식) ═══ -->
+  <section class="extra-wrap" aria-label="리뷰와 관리자 문의">
+    <details class="extra" id="reviewDetails">
+      <summary>리뷰 남기기 · 보기 <span class="extra-badge" id="reviewCountBadge">0</span></summary>
+      <div class="extra-body">
+        <form id="reviewForm" class="review-form" novalidate>
+          <fieldset class="star-field">
+            <legend>별점</legend>
+            <div class="star-picker" role="radiogroup" aria-label="별점 1~5">
+              <label class="star"><input type="radio" name="stars" value="1"><span>★1</span></label>
+              <label class="star"><input type="radio" name="stars" value="2"><span>★2</span></label>
+              <label class="star"><input type="radio" name="stars" value="3"><span>★3</span></label>
+              <label class="star"><input type="radio" name="stars" value="4"><span>★4</span></label>
+              <label class="star"><input type="radio" name="stars" value="5" checked><span>★5</span></label>
+            </div>
+          </fieldset>
+          <input id="reviewNick" class="text-input" type="text" maxlength="20" placeholder="닉네임 (선택)" autocomplete="nickname" aria-label="닉네임 (선택)">
+          <input id="reviewText" class="text-input" type="text" maxlength="120" placeholder="한줄 리뷰 (최대 120자)" aria-label="한줄 리뷰" required>
+          <div class="extra-actions">
+            <button class="cta" id="reviewSubmit" type="submit">리뷰 저장</button>
+            <button class="ghost" id="reviewMailBtn" type="button">메일로 보내기</button>
+          </div>
+          <p class="hint">현재는 이 기기에 저장되며, 관리자에게 메일로도 보낼 수 있어요.</p>
+        </form>
+        <p class="review-summary" id="reviewSummary" aria-live="polite">아직 리뷰가 없어요.</p>
+        <ul class="review-list" id="reviewList"></ul>
+      </div>
+    </details>
+
+    <details class="extra" id="contactDetails">
+      <summary>관리자 문의</summary>
+      <div class="extra-body">
+        <p class="contact-mail">cyh050404@naver.com</p>
+        <div class="extra-actions">
+          <button class="ghost" id="copyEmailBtn" type="button">주소 복사</button>
+          <a class="ghost" id="mailAdminBtn" href="mailto:cyh050404@naver.com">메일 보내기</a>
+        </div>
+      </div>
+    </details>
+  </section>
 
   <footer class="foot">
     <p>인증 출처는 각 식당의 <strong>상세 보기</strong>와 ‘엄선 기준’에서 모두 확인할 수 있습니다. 방문 전 영업시간·휴무는 매장에 한 번 더 확인하세요.</p>

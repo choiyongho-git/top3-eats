@@ -17,7 +17,10 @@ import {
 
 const SITUATION_TAGS = ['혼밥', '데이트', '모임', '노포', '가성비', '특별한 날'];
 const SAVED_KEY = 'top3-saved';
-const LIST_PAGE = 60;
+const REVIEW_KEY = 'georeusam-reviews';
+const CONTACT_EMAIL = 'cyh050404@naver.com';
+const LIST_PAGE = 24;
+const ALL_SIDO = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
 
 const PROGRAM_SHORT = {
   '성시경의 먹을텐데': '먹을텐데',
@@ -73,7 +76,9 @@ const els = {
   listSearch: $('#listSearch'),
   listRegion: $('#listRegion'),
   listCuisine: $('#listCuisine'),
-  listAward: $('#listAward'),
+  listAwardChips: $('#listAwardChips'),
+  listAwardMore: $('#listAwardMore'),
+  listFilterMoreBtn: $('#listFilterMoreBtn'),
   listItems: $('#listItems'),
   listMore: $('#listMore'),
   listEmpty: $('#listEmpty'),
@@ -91,6 +96,14 @@ const els = {
   sheetTitle: $('#sheetTitle'),
   sheetClose: $('#sheetClose'),
   sheetBody: $('#sheetBody'),
+  reviewForm: $('#reviewForm'),
+  reviewNick: $('#reviewNick'),
+  reviewText: $('#reviewText'),
+  reviewSummary: $('#reviewSummary'),
+  reviewList: $('#reviewList'),
+  reviewCountBadge: $('#reviewCountBadge'),
+  reviewMailBtn: $('#reviewMailBtn'),
+  copyEmailBtn: $('#copyEmailBtn'),
   themeBtn: $('#themeBtn'),
   themeIcon: $('#themeIcon'),
   themeColorMeta: $('#themeColorMeta'),
@@ -107,6 +120,8 @@ const state = {
   filters: { crossOnly: false, blueRibbonOnly: false, cuisineGroup: null, hasHours: false },
   list: { q: '', region: 'all', cuisine: 'all', award: 'all', limit: LIST_PAGE },
   saved: [],
+  reviews: [],
+  rendered: { home: false, list: false, saved: false },
 };
 
 let pendingRegion = '서울';
@@ -547,9 +562,11 @@ function openDetail(id) {
     <details class="criteria sheet-criteria">
       <summary>엄선 기준</summary>
       <div class="criteria-body">
-        <p>미쉐린 스타·빕 구르망·블루리본 3개, 또는 두 개 이상 출처의 교차 검증 식당을 우선 수록했습니다. 방송·유튜브 단독 소개 식당은 평점 4.2 이상·리뷰 20개 이상인 곳만 선별했습니다.</p>
-        <p>출처 — 블루리본 서베이 공개 매거진(2026 전국·2027 서울 3·2·새 맛집, 2025·2024·2023 공개 명단), 미쉐린 가이드, 지자체 공식 명단(세종사랑맛집·서부내륙권맛집·광주미식주간), 캐치테이블·식신·다이닝코드·코릿·네이버 예약, 아시아 50 베스트, Netflix 흑백요리사, 백년가게, 방송·유튜브.</p>
-        <p>공개된 명단 기준으로 수록했습니다. 블루리본 전체 1~3리본 DB(약 2만 곳)는 블루리본 공식 사이트에서 직접 조회하세요. 평점·영업시간·메뉴·가격은 블루리본 공식 매거진이나 네이버지도 공개 페이지(2026-12-26 확인)에서 실제로 확인된 값만 싣고, 확인되지 않은 값은 비워 둡니다(추측 금지).</p>
+        <p><strong>교차 검증 2+</strong> — 서로 다른 2개 이상 출처가 겹치는 식당</p>
+        <p><strong>전문가·가이드</strong> — 미쉐린 가이드 · 블루리본 서베이 · 아시아 50 베스트 · 코릿</p>
+        <p><strong>공공 인증</strong> — 백년가게 · 세종사랑맛집 · 서부내륙권맛집 · 광주미식주간</p>
+        <p><strong>방송·트렌드</strong> — 캐치테이블 · 식신 · 다이닝코드 · 네이버 예약 · 방송/유튜브 · Netflix 흑백요리사</p>
+        <p>평점·영업시간·메뉴·가격은 블루리본 공식 매거진이나 네이버지도 공개 페이지(2026-12-26 확인)에서 실제로 확인된 값만 싣고, 확인되지 않은 값은 비워 둡니다(추측 금지).</p>
       </div>
     </details>`;
 
@@ -560,16 +577,30 @@ function openDetail(id) {
 
 function buildListFilters() {
   const regions = listRegions(state.restaurants);
+  const counts = new Map(regions.map((r) => [r.region, r.count]));
   els.listRegion.innerHTML =
     `<option value="all">지역 전체</option>` +
-    regions.map((r) => `<option value="${esc(r.region)}">${esc(r.region)} (${r.count})</option>`).join('');
+    ALL_SIDO.map((region) => {
+      const count = counts.get(region) ?? 0;
+      const label = count === 0 ? `${region} (0곳 · 준비 중)` : `${region} (${count})`;
+      return `<option value="${esc(region)}"${count === 0 ? ' disabled' : ''}>${esc(label)}</option>`;
+    }).join('');
   const groups = listCuisineGroups(state.restaurants, {});
   els.listCuisine.innerHTML =
     `<option value="all">음식 전체</option>` +
     groups.map((g) => `<option value="${esc(g.group)}">${esc(g.group)} (${g.count})</option>`).join('');
   els.listRegion.value = state.list.region;
   els.listCuisine.value = state.list.cuisine;
-  els.listAward.value = state.list.award;
+  syncListAwardChips();
+}
+
+function syncListAwardChips() {
+  els.listAwardChips.querySelectorAll('[data-action="list-award"]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.award === state.list.award));
+  });
+  els.listAwardMore.querySelectorAll('[data-action="list-award"]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.award === state.list.award));
+  });
 }
 
 function listFilters() {
@@ -651,12 +682,14 @@ function openRegionSheet() {
 
 function regionSheetHTML() {
   const regions = listRegions(state.restaurants);
-  const regionChips = regions
-    .map(
-      (r) =>
-        `<button class="chip" type="button" data-action="pick-region" data-region="${esc(r.region)}" aria-pressed="${r.region === pendingRegion}">${esc(r.region)} <small>${r.count}</small></button>`,
-    )
-    .join('');
+  const countByRegion = new Map(regions.map((r) => [r.region, r.count]));
+  const regionChips = ALL_SIDO.map((region) => {
+    const count = countByRegion.get(region) ?? 0;
+    if (count === 0) {
+      return `<button class="chip" type="button" disabled aria-disabled="true" title="아직 등록된 식당이 없어요">${esc(region)} <small>준비 중</small></button>`;
+    }
+    return `<button class="chip" type="button" data-action="pick-region" data-region="${esc(region)}" aria-pressed="${region === pendingRegion}">${esc(region)} <small>${count}</small></button>`;
+  }).join('');
   const areas = listAreas(state.restaurants, pendingRegion);
   const areaChips =
     `<button class="chip" type="button" data-action="pick-area" data-area="" aria-pressed="${pendingArea === null}">전체 <small>${areas.reduce((s, a) => s + a.count, 0)}</small></button>` +
@@ -839,6 +872,104 @@ async function copyAddress(id) {
   showToast(ok ? '주소를 복사했어요' : '주소를 복사하지 못했어요');
 }
 
+/* ── 리뷰(localStorage) · 관리자 문의 ─────── */
+
+function loadReviews() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(REVIEW_KEY) || '[]');
+    state.reviews = Array.isArray(raw) ? raw.filter((x) => x && typeof x.text === 'string') : [];
+  } catch {
+    state.reviews = [];
+  }
+}
+
+function persistReviews() {
+  try {
+    localStorage.setItem(REVIEW_KEY, JSON.stringify(state.reviews));
+  } catch {
+    // 저장이 막힌 환경(사파리 프라이빗 등)에서는 이번 세션에만 적용
+  }
+}
+
+function reviewRowHTML(r) {
+  const stars = Math.min(5, Math.max(1, Number(r.stars) || 5));
+  const nick = r.nick ? esc(r.nick) : '익명';
+  const when = r.ts ? new Date(r.ts).toLocaleDateString('ko-KR') : '';
+  return `
+    <li class="review-item">
+      <div class="review-top">
+        <span class="review-stars" aria-label="별점 ${stars}점">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</span>
+        <span class="review-meta">${nick}${when ? ` · ${esc(when)}` : ''}</span>
+        <button class="review-del" type="button" data-action="review-delete" data-id="${esc(r.id)}" aria-label="리뷰 삭제">삭제</button>
+      </div>
+      <p class="review-text">${esc(r.text)}</p>
+    </li>`;
+}
+
+function renderReviews() {
+  const sorted = state.reviews.slice().sort((a, b) => (b.ts ?? 0) - (a.ts ?? 0));
+  els.reviewCountBadge.textContent = String(sorted.length);
+  if (sorted.length === 0) {
+    els.reviewSummary.textContent = '아직 리뷰가 없어요.';
+    els.reviewList.innerHTML = '';
+    return;
+  }
+  const avg = sorted.reduce((sum, r) => sum + (Number(r.stars) || 0), 0) / sorted.length;
+  els.reviewSummary.textContent = `평균 ★ ${avg.toFixed(1)} · 리뷰 ${sorted.length}개 (최신순)`;
+  els.reviewList.innerHTML = sorted.map(reviewRowHTML).join('');
+}
+
+function selectedStars() {
+  const checked = els.reviewForm.querySelector('input[name="stars"]:checked');
+  return checked ? Number(checked.value) : 5;
+}
+
+function submitReview(event) {
+  event.preventDefault();
+  const text = els.reviewText.value.trim();
+  if (!text) {
+    showToast('한줄 리뷰를 입력해 주세요');
+    els.reviewText.focus();
+    return;
+  }
+  const review = {
+    id: `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+    stars: selectedStars(),
+    nick: els.reviewNick.value.trim().slice(0, 20),
+    text: text.slice(0, 120),
+    ts: Date.now(),
+  };
+  state.reviews.push(review);
+  persistReviews();
+  renderReviews();
+  els.reviewText.value = '';
+  showToast('리뷰를 저장했어요');
+}
+
+function mailReview() {
+  const text = els.reviewText.value.trim();
+  const stars = selectedStars();
+  const nick = els.reviewNick.value.trim() || '익명';
+  const body = text
+    ? `별점: ${stars}/5\n닉네임: ${nick}\n리뷰: ${text}`
+    : '별점: ' + stars + '/5\n리뷰: (내용 없음)';
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[거르삼] 리뷰')}&body=${encodeURIComponent(body)}`;
+}
+
+async function copyEmail() {
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      ok = true;
+    }
+  } catch {
+    ok = false;
+  }
+  if (!ok) ok = legacyCopy(CONTACT_EMAIL);
+  showToast(ok ? '관리자 이메일 주소를 복사했어요' : '이메일 주소를 복사하지 못했어요');
+}
+
 /* ── 테마 ─────────────────────────────── */
 
 function currentTheme() {
@@ -921,6 +1052,18 @@ function onClick(event) {
     toggleSave(target.dataset.id);
   } else if (action === 'copy-address') {
     copyAddress(target.dataset.id);
+  } else if (action === 'list-award') {
+    state.list.award = target.dataset.award || 'all';
+    state.list.limit = LIST_PAGE;
+    syncListAwardChips();
+    renderList();
+  } else if (action === 'review-delete') {
+    state.reviews = state.reviews.filter((r) => r.id !== target.dataset.id);
+    persistReviews();
+    renderReviews();
+    showToast('리뷰를 삭제했어요');
+  } else if (action === 'copy-email') {
+    copyEmail();
   } else if (action === 'relax') {
     const opt = lastRelaxOptions[Number(target.dataset.index)];
     if (opt) applyFilters(opt.filters);
@@ -946,6 +1089,8 @@ function onKeydown(event) {
 function init() {
   loadSaved();
   updateSavedBadge();
+  loadReviews();
+  renderReviews();
 
   els.regionBtn.addEventListener('click', openRegionSheet);
   els.tagBtn.addEventListener('click', openTagSheet);
@@ -1000,11 +1145,15 @@ function init() {
     state.list.limit = LIST_PAGE;
     renderList();
   });
-  els.listAward.addEventListener('change', () => {
-    state.list.award = els.listAward.value;
-    state.list.limit = LIST_PAGE;
-    renderList();
+  els.listFilterMoreBtn.addEventListener('click', () => {
+    const open = els.listAwardMore.hidden;
+    els.listAwardMore.hidden = !open;
+    els.listFilterMoreBtn.setAttribute('aria-expanded', String(open));
+    els.listFilterMoreBtn.textContent = open ? '필터 접기 ▴' : '필터 더보기 ▾';
   });
+  els.reviewForm.addEventListener('submit', submitReview);
+  els.reviewMailBtn.addEventListener('click', mailReview);
+  els.copyEmailBtn.addEventListener('click', copyEmail);
   els.listMore.addEventListener('click', () => {
     state.list.limit += LIST_PAGE;
     renderList();

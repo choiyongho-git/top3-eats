@@ -194,6 +194,11 @@ export function matchesAward(restaurant, award) {
       return isCrossVerified(restaurant);
     case 'michelin':
       return cats.some((c) => c.includes('미쉐린') || c === '빕 구르망') || srcs.some((s) => s.includes('미쉐린'));
+    case 'guide':
+      return (
+        cats.some((c) => c.includes('미쉐린') || c === '빕 구르망' || c.includes('블루리본')) ||
+        srcs.some((s) => s.includes('미쉐린') || s.includes('블루리본'))
+      );
     case 'blueribbon':
       return cats.some((c) => c.includes('블루리본'));
     case 'catchtable':

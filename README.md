@@ -47,7 +47,7 @@ src/fallback-data.js     네트워크 실패 시 폴백 — 상위 150곳 간편
 data/restaurants.json    식당 데이터 899곳 + meta (minify · 1.72MB)
 data/types.d.ts          데이터 타입 정의
 data/README.md           엄선 기준 · 3축 스키마 · 출처 기록 규칙
-tests/*.test.js          node:test 단위·정적 검증 (57개)
+tests/*.test.js          node:test 단위·정적 검증 (59개)
 AUDIT_LOG.md             단계별 작업 기록 (최신이 맨 위) — 최상단 요약 참고
 AGENTS.md / CLAUDE.md    다른 AI 코딩 도구용 인수인계 문서
 favicon.svg robots.txt sitemap.xml vercel.json   (메타·정적 배포 설정)

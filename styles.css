@@ -1,4 +1,4 @@
-/* DIT (Decision in Three) — monochrome editorial, mobile first */
+/* 거르삼 — monochrome editorial, mobile first */
 
 :root {
   color-scheme: light;
@@ -1538,4 +1538,234 @@ main {
   font-size: 12px;
   color: var(--muted, #6b6b6b);
   word-break: break-word;
+}
+
+/* ═══ 거르삼: 목록 인증 칩(기본 4 + 필터 더보기) ═══ */
+.award-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.award-chips-more {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+}
+.filter-more-btn {
+  border-style: dashed;
+  color: var(--ink-2);
+}
+
+/* 엄선 기준 4구분 그리드 */
+.criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.criteria-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.criteria-card strong {
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.criteria-card span {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+@media (max-width: 360px) {
+  .criteria-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══ 거르삼: 리뷰 · 관리자 문의 (기본 닫힘 접이식) ═══ */
+.extra-wrap {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px 12px;
+}
+.extra {
+  border-top: 1px solid var(--line);
+}
+.extra summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+  list-style: none;
+}
+.extra summary::-webkit-details-marker {
+  display: none;
+}
+.extra summary::after {
+  content: "＋";
+  margin-left: auto;
+  color: var(--ink-3);
+}
+.extra[open] summary::after {
+  content: "－";
+}
+.extra-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.extra-body {
+  padding: 4px 0 16px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.star-field {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.star-field legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.star-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.star {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.star input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.star:has(input:checked) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+.star:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.text-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+}
+.text-input::placeholder {
+  color: var(--ink-3);
+}
+.extra-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.review-summary {
+  margin: 14px 0 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.review-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.review-item {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.review-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.review-stars {
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.review-meta {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.review-del {
+  margin-left: auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.review-text {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: break-word;
+}
+.contact-mail {
+  margin: 4px 0 10px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  word-break: break-all;
+}
+@media (max-width: 768px) {
+  .extra-wrap {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+  .text-input {
+    font-size: 16px;
+  }
 }

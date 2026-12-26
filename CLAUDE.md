@@ -5,7 +5,7 @@
 ## 핵심 요약
 
 - **무엇**: **거르삼** ("광고 없이 거른 맛집 3곳", 구 DIT · Top 3 Eats) — 지역·상황을 고르면 공개 출처로 교차 검증된 맛집 3곳을 보여 주는 정적 사이트 (빌드 도구 없음, 의존성 없음). 저장소 이름·Pages URL은 `top3-eats` 그대로.
-- **파일**: `index.html` · `styles.css` · `src/app.js` · `src/select-top3.js` · `src/fallback-data.js` · `data/restaurants.json`(899곳, minify) · `tests/*.test.js`(57개) · `AUDIT_LOG.md` · `data/README.md`.
+- **파일**: `index.html` · `styles.css` · `src/app.js` · `src/select-top3.js` · `src/fallback-data.js` · `data/restaurants.json`(899곳, minify) · `tests/*.test.js`(59개) · `AUDIT_LOG.md` · `data/README.md`.
 - **브랜치**: `main`(수정 금지) / **`georeusam-final`**(현재 GitHub Pages 라이브 · `rjfm3.choiyongho.kr` 커스텀 도메인) / `redesign-top3-v2`(3축·초간결 카드 + 세부지역 교정).
 - **3축 스키마**: 각 식당 `sources[]`에 `{axis, name, year, verified, sourceUrl}`. axis = `guide`(미쉐린·블루리본·아시아50·코릿) / `public`(백년가게·지자체) / `trend`(캐치테이블·식신·다이닝코드·네이버예약·방송/유튜브·흑백요리사). `awards[]`도 유지.
 - **절대 금지**: 할루시네이션·추정 금지, 유료·로그인 DB 우회 금지, 출처 URL 없는 인증 금지, `main`·다른 저장소 수정 금지, 첫 화면 복잡화 금지, 외부 스크립트 금지.

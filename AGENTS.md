@@ -131,7 +131,7 @@ status, statusCheckedAt, lastChecked, naverMapUrl, provenance
 # 작업 위치
 cd /workspace/top3-eats
 
-# 단위·정적 테스트 (전원 통과 필수 · 57개)
+# 단위·정적 테스트 (전원 통과 필수 · 59개)
 /workspace/.local/bin/node --test tests/*.test.js        # 또는: npm test (node가 PATH에 있으면)
 
 # 로컬 미리보기 (정적 서버)

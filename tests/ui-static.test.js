@@ -82,12 +82,18 @@ test('상세 시트: 대표 메뉴·영업시간·브레이크·라스트오더�
 });
 
 test('전체 목록: 검색 입력 + 지역·음식·인증 필터 + 더 보기 + 엄선 기준 안내', () => {
-  for (const id of ['listSearch', 'listRegion', 'listCuisine', 'listAward', 'listItems', 'listMore', 'listEmpty', 'listCount']) {
+  for (const id of ['listSearch', 'listRegion', 'listCuisine', 'listAwardChips', 'listAwardMore', 'listFilterMoreBtn', 'listItems', 'listMore', 'listEmpty', 'listCount']) {
     assert.match(html, new RegExp(`id="${id}"`), `#${id} 없음`);
   }
-  for (const opt of ['cross', 'michelin', 'blueribbon', 'catchtable', 'siksin', 'diningcode', 'koreat', 'naverreserve', 'asia50', 'blackwhite', 'localgov', 'baeknyeon', 'media']) {
-    assert.match(html, new RegExp(`<option value="${opt}"`), `인증 필터 옵션 ${opt}`);
+  for (const opt of ['all', 'cross', 'guide', 'baeknyeon']) {
+    assert.match(html, new RegExp(`data-action="list-award" data-award="${opt}"`), `핵심 인증 필터칩 ${opt}`);
   }
+  for (const opt of ['michelin', 'blueribbon', 'catchtable', 'siksin', 'diningcode', 'koreat', 'naverreserve', 'asia50', 'blackwhite', 'localgov', 'media']) {
+    assert.match(html, new RegExp(`data-action="list-award" data-award="${opt}"`), `상세 인증 필터칩 ${opt}`);
+  }
+  assert.match(html, /id="listAwardMore"[^>]*hidden/);
+  assert.match(html, /필터 더보기/);
+  assert.match(app, /els\.listFilterMoreBtn\.addEventListener\('click'/);
   assert.match(html, /블루리본 공식 사이트/);
   assert.match(html, /bluer\.co\.kr\/search\?searchMode=ribbonType/);
   assert.match(html, /공개 명단 기준/);
@@ -96,7 +102,6 @@ test('전체 목록: 검색 입력 + 지역·음식·인증 필터 + 더 보기 
   assert.match(app, /els\.listSearch\.addEventListener\('input'/);
   assert.match(app, /els\.listRegion\.addEventListener\('change'/);
   assert.match(app, /els\.listCuisine\.addEventListener\('change'/);
-  assert.match(app, /els\.listAward\.addEventListener\('change'/);
   assert.match(app, /els\.listMore\.addEventListener\('click'/);
   assert.match(select, /export function listCuisineGroups/);
   assert.match(select, /export function matchesQuery/);
@@ -142,7 +147,7 @@ test('터치 타깃은 44px 이상이다', () => {
     const re = new RegExp(`${selector}\\s*\\{[^}]*\\}`, 'g');
     return [...css.matchAll(re)].map((m) => m[0]).join('\n');
   };
-  for (const sel of ['\\.field', '\\.cta', '\\.ghost', '\\.chip', '\\.map-btn', '\\.list-btn', '\\.award-link', '\\.tab', '\\.official-link', '\\.copy-btn', '\\.wordmark']) {
+  for (const sel of ['\\.field', '\\.cta', '\\.ghost', '\\.chip', '\\.map-btn', '\\.list-btn', '\\.award-link', '\\.tab', '\\.official-link', '\\.copy-btn', '\\.wordmark', '\\.star', '\\.review-del', '\\.extra summary']) {
     const block = blockFor(sel);
     assert.ok(block.length > 0, `${sel} 규칙 없음`);
     const mins = [...block.matchAll(/min-height:\s*(\d+)px/g)].map((m) => Number(m[1]));
@@ -225,4 +230,57 @@ test('로딩 실패 대비: 재시도 3회 · 정적 폴백 번들 · 실패 원
   assert.match(fb, /export const FALLBACK_RESTAURANTS = \[/);
   const n = JSON.parse(fb.slice(fb.indexOf('['), fb.lastIndexOf(']') + 1)).length;
   assert.ok(n >= 100, `폴백 식당 ${n}곳 — 100곳 이상`);
+});
+
+
+test('전체 목록 간소화: 핵심 인증칩 4개 + 필터 더보기 토글, 24곳씩 더 보기', () => {
+  assert.match(app, /const LIST_PAGE = 24;/);
+  assert.match(app, /function syncListAwardChips\(\)/);
+  assert.match(app, /els\.listAwardMore\.hidden = !open/);
+  assert.match(app, /aria-expanded/);
+  assert.match(select, /case 'guide':/);
+  // 0곳 지역은 드롭다운에서 disabled · 지역 시트에서도 비활성
+  assert.match(app, /const ALL_SIDO = \[/);
+  assert.match(app, /count === 0 \? ' disabled' : ''/);
+  assert.match(app, /count === 0\) \{\n\s+return `<button class="chip" type="button" disabled/);
+  // 엄선 기준 4구분
+  for (const k of ['교차 검증 2+', '전문가·가이드', '공공 인증', '방송·트렌드']) {
+    assert.ok(html.includes(`<strong>${k}</strong>`), `엄선 기준 4구분: ${k}`);
+  }
+});
+
+test('거르삼 브랜딩: 헤더·타이틀·og·히어로 카피', () => {
+  assert.match(html, /<title>거르삼 — 광고 없이 거른 맛집 3곳<\/title>/);
+  assert.match(html, /property="og:title" content="거르삼 — 광고 없이 거른 맛집 3곳"/);
+  assert.match(html, /property="og:description" content="로그인·광고 없이 지역만 고르세요\. 미쉐린·블루리본·백년가게·주요 방송이 겹치는 검증된 식당 3곳만 10초 만에 뽑아드립니다\."/);
+  assert.match(html, /광고·체험단 다 거르고,<br>실패 없는 3곳만\./);
+  assert.match(html, /class="wordmark"[^>]*>거르삼/);
+  assert.doesNotMatch(html, /Decision in Three/);
+  assert.doesNotMatch(html, /TOP 3 EATS/);
+});
+
+test('리뷰(localStorage georeusam-reviews) · 관리자 문의 섹션', () => {
+  assert.match(app, /REVIEW_KEY = 'georeusam-reviews'/);
+  assert.match(app, /CONTACT_EMAIL = 'cyh050404@naver\.com'/);
+  for (const id of ['reviewDetails', 'reviewForm', 'reviewNick', 'reviewText', 'reviewSummary', 'reviewList', 'reviewCountBadge', 'reviewMailBtn', 'contactDetails', 'copyEmailBtn', 'mailAdminBtn']) {
+    assert.match(html, new RegExp(`id="${id}"`), `#${id} 없음`);
+  }
+  assert.match(html, /<details class="extra" id="reviewDetails">/);
+  assert.match(html, /<details class="extra" id="contactDetails">/);
+  assert.match(html, /name="stars" value="5"/);
+  assert.match(html, /cyh050404@naver\.com/);
+  assert.match(html, /mailto:cyh050404@naver\.com/);
+  assert.match(html, /현재는 이 기기에 저장되며, 관리자에게 메일로도 보낼 수 있어요/);
+  assert.match(html, /주소 복사/);
+  assert.match(html, /메일 보내기/);
+  assert.match(app, /function renderReviews\(\)/);
+  assert.match(app, /function submitReview\(event\)/);
+  assert.match(app, /action === 'review-delete'/);
+  assert.match(app, /localStorage\.setItem\(REVIEW_KEY/);
+  assert.match(app, /mailto:\$\{CONTACT_EMAIL\}/);
+  assert.match(app, /관리자 이메일 주소를 복사했어요/);
+  // 기본 닫힘 접이식 + 입력 16px/터치 44px
+  assert.match(css, /\.text-input\s*\{[^}]*min-height: 44px;/);
+  assert.match(css, /\.text-input \{\s*font-size: 16px;\s*\}/);
+  assert.match(css, /\.extra summary\s*\{[^}]*min-height: 44px;/);
 });
