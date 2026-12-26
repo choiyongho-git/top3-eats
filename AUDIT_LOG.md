@@ -20,6 +20,7 @@
   - 미사용 `.wordmark .wordmark-sub` 규칙 제거
 - `tests/ui-static.test.js` 거르삼 브랜딩 테스트를 새 위계에 맞게 갱신(h1=`거르삼` · 풀이 1줄 · 서브 카피 13px · h1 ≥ 50px · h1 > 풀이 > 서브 크기) — **59개 전원 통과**
 - 로컬 Playwright(375·390·430 × light/dark + 820 데스크톱): h1 60/62.4/68.8/76px · 풀이 18.75~21.5px · 서브 13px 위계 확인, CTA(`3곳 추천받기`) 첫 화면 안(390: y 437~493 < 844), 가로 오버플로 0, 콘솔/페이지 에러 0, `3곳 추천` 카드 3장 · 목록 탭 · 리뷰/문의 섹션 정상. 스크린샷 `/workspace/screenshots/georeusam-hero/local-*.png`
+- **라이브 검증** (`https://rjfm3.choiyongho.kr/`, 커밋 `efba1c9` 배포 후 · 375·390·430 × light/dark + 820 데스크톱, 모두 PASS): 라이브 `index.html`에 `<h1 id="heroTitle">거르삼</h1>` · `.hero-tagline` · `.hero-sub` · `styles.css` `.hero h1 clamp(56px, 16vw, 76px)` 반영 확인 · `CNAME` = `rjfm3.choiyongho.kr` 그대로 · h1 62.4px(390) / 풀이 19.5px / 서브 13px · CTA 첫 화면 안(390: bottom 493 < 844) · 가로 오버플로 0 · 콘솔/페이지 에러 0 · 카드 3장·목록 탭·리뷰/문의 정상. 스크린샷 `/workspace/screenshots/georeusam-hero/live-390-light.png` · `live-390-dark.png` (등 live-*.png), 리포트 `/workspace/_scratch/georeusam_hero/live_report.json`
 
 ---
 
