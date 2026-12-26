@@ -317,9 +317,6 @@ main {
   border-color: var(--ink);
 }
 
-.cta.danger-free {
-  background: var(--surface);
-}
 
 .ghost {
   min-height: 44px;

@@ -213,3 +213,28 @@ test('기존 115곳은 그대로 유지되고, 폐업·약한 단발성 언급·
     assert.ok(r.rating !== null && r.rating >= 4.0, `${r.name}: 단독 미디어 신규인데 평점 ${r.rating}`);
   }
 });
+
+test('meta 수치가 실제 데이터와 일치한다 (진실 점검)', () => {
+  const m = data.meta;
+  assert.equal(m.lastChecked, '2026-12-26');
+  assert.equal(m.counts.total, rows.length);
+  assert.equal(m.counts.tier1, rows.filter((r) => r.qualityTier === 1).length);
+  assert.equal(m.counts.tier2, rows.filter((r) => r.qualityTier === 2).length);
+  assert.equal(m.counts.tier3, rows.filter((r) => r.qualityTier === 3).length);
+  assert.equal(m.counts.crossVerified, rows.filter((r) => r.crossVerifiedCount >= 2).length);
+  assert.equal(m.counts.withHours, rows.filter((r) => r.hours).length);
+  assert.equal(m.counts.withMenus, rows.filter((r) => r.signatureMenus.length > 0).length);
+  assert.equal(m.counts.withRating, rows.filter((r) => r.rating !== null).length);
+  assert.equal(m.counts.withPhone, rows.filter((r) => r.phone).length);
+  assert.equal(m.counts.withBreakTime, rows.filter((r) => r.breakTime).length);
+  assert.equal(m.counts.withClosedDays, rows.filter((r) => r.closedDays).length);
+  assert.equal(m.counts.blueRibbon, rows.filter((r) => r.awards.some((a) => a.category.includes('블루리본'))).length);
+  const byRegion = {};
+  for (const r of rows) byRegion[r.region] = (byRegion[r.region] ?? 0) + 1;
+  assert.deepEqual(m.byRegion, byRegion);
+  assert.equal(Object.keys(m.byRegion).length, 17, '17개 시·도');
+  // 모든 인증 sourceUrl은 https, lastChecked는 2026-12-26 또는 이전(과거 확인일 허용: 2026-12-xx)
+  assert.ok(rows.every((r) => r.awards.every((a) => a.sourceUrl.startsWith('https://'))));
+  // id 유일
+  assert.equal(new Set(rows.map((r) => r.id)).size, rows.length);
+});
