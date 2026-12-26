@@ -208,3 +208,21 @@ test('정적 파일과 배포 설정이 갖춰져 있다', () => {
   assert.match(read('sitemap.xml'), /choiyongho-git\.github\.io\/top3-eats/);
   assert.equal(read('index.html').match(/<h1/g)?.length, 1, 'h1은 하나');
 });
+
+test('로딩 실패 대비: 재시도 3회 · 정적 폴백 번들 · 실패 원인 표시(0곳 방지)', () => {
+  assert.match(html, /id="errorDetail"/);
+  assert.match(html, /id="offlineNote"/);
+  assert.match(app, /async function fetchRestaurants\(/);
+  assert.match(app, /attempt < 3/);
+  assert.match(app, /async function loadFallbackRestaurants\(/);
+  assert.match(app, /import\('\.\/fallback-data\.js'\)/);
+  assert.match(app, /FALLBACK_RESTAURANTS/);
+  assert.match(app, /원인: \$\{netErr/);
+  assert.match(app, /state\.restaurants\.length === 0/);
+  assert.doesNotMatch(app, /cache: 'no-store'/);
+  assert.ok(existsSync(join(root, 'src/fallback-data.js')), 'src/fallback-data.js 없음');
+  const fb = read('src/fallback-data.js');
+  assert.match(fb, /export const FALLBACK_RESTAURANTS = \[/);
+  const n = JSON.parse(fb.slice(fb.indexOf('['), fb.lastIndexOf(']') + 1)).length;
+  assert.ok(n >= 100, `폴백 식당 ${n}곳 — 100곳 이상`);
+});

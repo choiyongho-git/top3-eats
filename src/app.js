@@ -46,6 +46,8 @@ const els = {
   results: $('#results'),
   loading: $('#loadingState'),
   error: $('#errorState'),
+  errorDetail: $('#errorDetail'),
+  offlineNote: $('#offlineNote'),
   retryBtn: $('#retryBtn'),
   regionBtn: $('#regionBtn'),
   tagBtn: $('#tagBtn'),
@@ -180,34 +182,76 @@ function ratingText(r) {
 
 /* ── 데이터 로드 ─────────────────────────── */
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** 상대경로 data/restaurants.json을 가져온다 — 실패 시 3회 재시도(서브패스·커스텀 도메인 모두 ./ 기준 상대경로) */
+async function fetchRestaurants() {
+  let lastError = null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const res = await fetch('data/restaurants.json', { cache: attempt === 0 ? 'default' : 'reload' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (!Array.isArray(json.restaurants) || json.restaurants.length === 0) {
+        throw new Error('빈 데이터(restaurants[])');
+      }
+      return json.restaurants;
+    } catch (err) {
+      lastError = err;
+      if (attempt < 2) await sleep(250 * (attempt + 1));
+    }
+  }
+  throw lastError;
+}
+
+/** 네트워크 실패 시 정적 번들(상위 150곳) 폴백 — 화면이 0곳으로 죽지 않게 */
+async function loadFallbackRestaurants() {
+  const mod = await import('./fallback-data.js');
+  if (!Array.isArray(mod.FALLBACK_RESTAURANTS) || mod.FALLBACK_RESTAURANTS.length === 0) {
+    throw new Error('폴백 데이터 없음');
+  }
+  return mod.FALLBACK_RESTAURANTS;
+}
+
+function applyRestaurants(list, source) {
+  state.restaurants = list;
+  const regions = listRegions(state.restaurants);
+  if (!regions.some((r) => r.region === state.region)) {
+    state.region = regions[0].region;
+    state.area = null;
+  }
+  buildListFilters();
+  els.offlineNote.hidden = source !== 'fallback';
+  if (source === 'fallback') {
+    els.offlineNote.textContent = `네트워크 연결이 원활하지 않아 간편 데이터(상위 ${list.length}곳)로 보여드리고 있어요. 다시 불러오기를 누르면 전체 목록을 다시 불러옵니다.`;
+  }
+  els.loading.hidden = true;
+  setView('home');
+  updateHome();
+}
+
 async function loadData() {
   els.home.hidden = true;
   els.results.hidden = true;
   els.listView.hidden = true;
   els.savedView.hidden = true;
   els.error.hidden = true;
+  els.errorDetail.hidden = true;
   els.loading.hidden = false;
 
   try {
-    const res = await fetch('data/restaurants.json', { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const json = await res.json();
-    if (!Array.isArray(json.restaurants) || json.restaurants.length === 0) {
-      throw new Error('empty data');
+    const list = await fetchRestaurants();
+    applyRestaurants(list, 'network');
+  } catch (netErr) {
+    try {
+      const list = await loadFallbackRestaurants();
+      applyRestaurants(list, 'fallback');
+    } catch (fallbackErr) {
+      els.loading.hidden = true;
+      els.error.hidden = false;
+      els.errorDetail.hidden = false;
+      els.errorDetail.textContent = `원인: ${netErr?.message || '네트워크 오류'} · 폴백 ${fallbackErr?.message || '실패'}`;
     }
-    state.restaurants = json.restaurants;
-    const regions = listRegions(state.restaurants);
-    if (!regions.some((r) => r.region === state.region)) {
-      state.region = regions[0].region;
-      state.area = null;
-    }
-    buildListFilters();
-    els.loading.hidden = true;
-    setView('home');
-    updateHome();
-  } catch {
-    els.loading.hidden = true;
-    els.error.hidden = false;
   }
 }
 
@@ -229,6 +273,11 @@ function setView(view) {
 }
 
 function switchTab(tab) {
+  if (state.restaurants.length === 0) {
+    // 데이터 로드 실패 상태에서 목록 탭을 눌러 '0곳'으로 보이는 것을 막는다
+    if (!els.error.hidden) els.error.scrollIntoView({ behavior: 'auto', block: 'center' });
+    return;
+  }
   if (tab === 'list') {
     setView('list');
     renderList();

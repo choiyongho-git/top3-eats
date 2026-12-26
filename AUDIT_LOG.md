@@ -5,6 +5,30 @@
 
 ---
 
+## 🚑 2단계 — `0곳` 로딩 실패 완전 해결 & 데이터 경량화 (georeusam-final, 2026-12-26)
+
+### 실측 진단
+- 라이브 `https://choiyongho-git.github.io/top3-eats/` (당시 `redesign-top3` 서빙): HTML **200**, `data/restaurants.json` **200** · raw 1,889,166 B · **gzip 249,650 B**. Playwright로 열면 콘솔 에러 0건, `서울에서 엄선된 식당 355곳` 정상 표시 → **현재 라이브에서 지속 재현되는 서버·경로 오류는 없었다**(Pages build `built`, commit `b970f55`).
+- 그러나 `0곳`이 나오는 경로는 재현됐다:
+  1. `fetch('data/restaurants.json')`가 한 번이라도 실패하면 `loadData()` catch가 에러 화면만 띄우고 `state.restaurants = []`로 남는다.
+  2. `index.html`의 `#listCount` 초기값이 **`0곳`** 이고 하단 탭바는 그대로 눌린다 → `전체 목록` 탭을 누르면 `renderList()`가 `state.restaurants`(빈 배열)로 **`0곳`** 을 렌더한다. (실패 원인 문구도 없었고, 폴백도 없었다.)
+  3. v2 `app.js`는 `fetch(..., { cache: 'no-store' })`라 매 방문 1.9MB 원본을 강제로 다시 받았다 — 모바일에서 느리거나 끊기면 실패 확률이 커진다.
+  4. 빌드 도구(Vite 등) 없음 → `base` 설정·`public/` 이슈는 해당 없음. `fetch` 경로 `data/restaurants.json`은 루트(`/`)와 서브패스(`/top3-eats/`) 모두에서 상대경로로 동작한다.
+- 즉 **정확한 원인** = 네트워크 fetch 실패 시 (a) 원인 표시·자동 재시도·폴백이 없고 (b) 빈 상태에서도 목록 탭이 `0곳`을 렌더하는 결함.
+
+### 수정 내역
+- `fetchRestaurants()`: `fetch('data/restaurants.json')` **3회 재시도**(250ms·500ms 백오프) → `cache:'no-store'` 제거(기본 캐시 → `max-age=600` 활용).
+- `loadFallbackRestaurants()`: 그래도 실패하면 정적 번들 **`src/fallback-data.js`(상위 150곳, 368KB, 동적 import — 정상 로드 때는 받지 않음)** 로 폴백. 상단에 “간편 데이터로 보여드리고 있어요” 안내(`#offlineNote`).
+- 둘 다 실패하면 `#errorDetail`에 실제 원인(`원인: HTTP 503 · 폴백 …`)을 표시.
+- `switchTab()`: 데이터가 비어 있으면 목록 탭을 눌러도 에러 화면을 유지 → **`0곳` 화면 원천 차단**.
+- 데이터 경량화: `data/restaurants.json` **pretty(1-space) → minify**. 2,177,685 B → **1,721,295 B (−20.9%)**, gzip 249,631 → **233,354 B (−6.5%)**.
+
+### 검증 (로컬 Playwright 390×844)
+- 정상: `서울에서 엄선된 식당 354곳` · Top 3 카드 3장 · 콘솔 에러 0
+- `restaurants.json` 요청 차단: 폴백 모듈 로드 → `서울에서 엄선된 식당 111곳`(150곳 중 서울), Top 3 카드 3장, 오프라인 안내 표시, 에러 0
+- 데이터·폴백 모두 차단: 에러 화면 + 원인 문구 표시, 목록 탭 눌러도 `0곳` 안 나옴
+- 테스트 **56개 전원 통과** (로딩 안전망 테스트 1개 추가)
+
 ## 📏 1단계 — 기준선 측정 (georeusam-final, 2026-12-26)
 
 정적 사이트(빌드 도구 없음, Vite/`npm run build` 없음 → `python3 -m http.server` 프리뷰) — `georeusam-final` 분기 직후(= v2 + 0단계 교정 커밋 `adbc3c7`) 기준.
