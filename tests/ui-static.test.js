@@ -142,7 +142,7 @@ test('터치 타깃은 44px 이상이다', () => {
     const re = new RegExp(`${selector}\\s*\\{[^}]*\\}`, 'g');
     return [...css.matchAll(re)].map((m) => m[0]).join('\n');
   };
-  for (const sel of ['\\.field', '\\.cta', '\\.ghost', '\\.chip', '\\.map-btn', '\\.list-btn', '\\.award-link', '\\.tab', '\\.official-link', '\\.copy-btn']) {
+  for (const sel of ['\\.field', '\\.cta', '\\.ghost', '\\.chip', '\\.map-btn', '\\.list-btn', '\\.award-link', '\\.tab', '\\.official-link', '\\.copy-btn', '\\.wordmark']) {
     const block = blockFor(sel);
     assert.ok(block.length > 0, `${sel} 규칙 없음`);
     const mins = [...block.matchAll(/min-height:\s*(\d+)px/g)].map((m) => Number(m[1]));
@@ -180,6 +180,15 @@ test('빈 결과·조건 완화·초기화 버튼이 있다', () => {
   assert.match(app, /data-action="reset"/);
   assert.match(app, /조건 초기화/);
   assert.match(app, /isPartial/);
+  // 3곳 미만 결과 알림(2곳뿐이에요 / 없어요) + 조건 초기화 버튼
+  assert.match(app, /곳뿐이에요/);
+  assert.match(app, /조건에 맞는 엄선 식당이 없어요/);
+  assert.match(app, /canReset \? '<button class="ghost" type="button" data-action="reset">조건 초기화<\/button>'/);
+  // 카드 축 배지·출처 칩 스타일
+  assert.match(css, /\.axis-badge\s*\{/);
+  assert.match(css, /\.axis-badge\.axis-1\s*\{/);
+  assert.match(css, /\.src-chip\s*\{/);
+  assert.match(css, /\.card-axis\s*\{/);
 });
 
 test('프로덕션 코드에 console.log와 외부 스크립트가 없다', () => {
