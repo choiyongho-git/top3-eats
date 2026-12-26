@@ -91,7 +91,7 @@ python3 -m http.server 4173        # → http://localhost:4173
 
 ## 변경 이력 (요약)
 
-- **거르삼 (georeusam-final, 2026-12-26)** — `거르삼` 브랜드 · `0곳` 로딩 실패 수정(재시도·폴백 번들·원인 표시) · `restaurants.json` minify · 탭 Lazy Render · 목록 필터칩 4개+`필터 더보기` · 24곳씩 `더 보기` · 리뷰(localStorage `georeusam-reviews`) · 관리자 문의(`cyh050404@naver.com`).
+- **거르삼 (georeusam-final, 2026-12-26)** — `거르삼` 브랜드 · `0곳` 로딩 실패 수정(재시도·폴백 번들·원인 표시) · `restaurants.json` minify · 탭 Lazy Render · 목록 필터칩 4개+`필터 더보기` · 24곳씩 `더 보기` · 리뷰(localStorage `georeusam-reviews`, 3개 미만이면 평균·개수 숨기고 `소중한 피드백을 기다리고 있어요.` + 목록만) · 관리자 문의(`관리자 문의` 라벨 + `이메일 복사`/`메일 보내기` 버튼만, 이메일은 클릭 시에만 `['cyh050404', 'naver.com'].join('@')`로 조합).
 - **v4 (redesign-top3-v2)** — DIT 리팩터 · 3축 스키마 · 초간결 카드 · 17개 시·도 세부지역 전수 교정(30건).
 - **v3 (redesign-top3)** — 899곳(17개 시·도) · 블루리본 381곳 · 세부 지역 선택.
 - **v2 (2026-12-25)** — 458곳 엄선 · 전체 목록·저장함·상세 시트.

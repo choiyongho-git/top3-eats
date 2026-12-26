@@ -18,7 +18,10 @@ import {
 const SITUATION_TAGS = ['혼밥', '데이트', '모임', '노포', '가성비', '특별한 날'];
 const SAVED_KEY = 'top3-saved';
 const REVIEW_KEY = 'georeusam-reviews';
-const CONTACT_EMAIL = 'cyh050404@naver.com';
+const REVIEW_SUMMARY_MIN = 3; // 리뷰 3개 이상일 때만 평균 별점·개수 노출
+const REVIEW_LOW_TEXT = '소중한 피드백을 기다리고 있어요.';
+/* 관리자 이메일은 HTML·소스에 평문으로 두지 않고, 버튼 클릭 시에만 조합해요 */
+const adminEmail = () => ['cyh050404', 'naver.com'].join('@');
 const LIST_PAGE = 24;
 const ALL_SIDO = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
 
@@ -106,6 +109,7 @@ const els = {
   reviewCountBadge: $('#reviewCountBadge'),
   reviewMailBtn: $('#reviewMailBtn'),
   copyEmailBtn: $('#copyEmailBtn'),
+  mailAdminBtn: $('#mailAdminBtn'),
   themeBtn: $('#themeBtn'),
   themeIcon: $('#themeIcon'),
   themeColorMeta: $('#themeColorMeta'),
@@ -927,14 +931,17 @@ function reviewRowHTML(r) {
 
 function renderReviews() {
   const sorted = state.reviews.slice().sort((a, b) => (b.ts ?? 0) - (a.ts ?? 0));
-  els.reviewCountBadge.textContent = String(sorted.length);
-  if (sorted.length === 0) {
-    els.reviewSummary.textContent = '아직 리뷰가 없어요.';
-    els.reviewList.innerHTML = '';
-    return;
+  if (sorted.length >= REVIEW_SUMMARY_MIN) {
+    const avg = sorted.reduce((sum, r) => sum + (Number(r.stars) || 0), 0) / sorted.length;
+    els.reviewCountBadge.textContent = String(sorted.length);
+    els.reviewCountBadge.hidden = false;
+    els.reviewSummary.textContent = `평균 ★ ${avg.toFixed(1)} · 리뷰 ${sorted.length}개 (최신순)`;
+  } else {
+    /* 리뷰 3개 미만: 평균 별점·개수는 숨기고 안내 문구 + 등록된 리뷰 목록만 */
+    els.reviewCountBadge.textContent = '';
+    els.reviewCountBadge.hidden = true;
+    els.reviewSummary.textContent = REVIEW_LOW_TEXT;
   }
-  const avg = sorted.reduce((sum, r) => sum + (Number(r.stars) || 0), 0) / sorted.length;
-  els.reviewSummary.textContent = `평균 ★ ${avg.toFixed(1)} · 리뷰 ${sorted.length}개 (최신순)`;
   els.reviewList.innerHTML = sorted.map(reviewRowHTML).join('');
 }
 
@@ -972,21 +979,26 @@ function mailReview() {
   const body = text
     ? `별점: ${stars}/5\n닉네임: ${nick}\n리뷰: ${text}`
     : '별점: ' + stars + '/5\n리뷰: (내용 없음)';
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[거르삼] 리뷰')}&body=${encodeURIComponent(body)}`;
+  window.location.href = `mailto:${adminEmail()}?subject=${encodeURIComponent('[거르삼] 리뷰')}&body=${encodeURIComponent(body)}`;
+}
+
+function mailAdmin() {
+  window.location.href = 'mailto:' + adminEmail();
 }
 
 async function copyEmail() {
+  const addr = adminEmail();
   let ok = false;
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      await navigator.clipboard.writeText(addr);
       ok = true;
     }
   } catch {
     ok = false;
   }
-  if (!ok) ok = legacyCopy(CONTACT_EMAIL);
-  showToast(ok ? '관리자 이메일 주소를 복사했어요' : '이메일 주소를 복사하지 못했어요');
+  if (!ok) ok = legacyCopy(addr);
+  showToast(ok ? '복사했어요' : '이메일 주소를 복사하지 못했어요');
 }
 
 /* ── 테마 ─────────────────────────────── */
@@ -1174,6 +1186,7 @@ function init() {
   els.reviewForm.addEventListener('submit', submitReview);
   els.reviewMailBtn.addEventListener('click', mailReview);
   els.copyEmailBtn.addEventListener('click', copyEmail);
+  if (els.mailAdminBtn) els.mailAdminBtn.addEventListener('click', mailAdmin);
   els.listMore.addEventListener('click', () => {
     state.list.limit += LIST_PAGE;
     renderList();

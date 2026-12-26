@@ -224,7 +224,7 @@
   <!-- ═══ 리뷰 · 관리자 문의 (기본 닫힘 접이식) ═══ -->
   <section class="extra-wrap" aria-label="리뷰와 관리자 문의">
     <details class="extra" id="reviewDetails">
-      <summary>리뷰 남기기 · 보기 <span class="extra-badge" id="reviewCountBadge">0</span></summary>
+      <summary>리뷰 남기기 · 보기 <span class="extra-badge" id="reviewCountBadge" hidden></span></summary>
       <div class="extra-body">
         <form id="reviewForm" class="review-form" novalidate>
           <fieldset class="star-field">
@@ -245,7 +245,7 @@
           </div>
           <p class="hint">현재는 이 기기에 저장되며, 관리자에게 메일로도 보낼 수 있어요.</p>
         </form>
-        <p class="review-summary" id="reviewSummary" aria-live="polite">아직 리뷰가 없어요.</p>
+        <p class="review-summary" id="reviewSummary" aria-live="polite">소중한 피드백을 기다리고 있어요.</p>
         <ul class="review-list" id="reviewList"></ul>
       </div>
     </details>
@@ -253,10 +253,9 @@
     <details class="extra" id="contactDetails">
       <summary>관리자 문의</summary>
       <div class="extra-body">
-        <p class="contact-mail">cyh050404@naver.com</p>
         <div class="extra-actions">
-          <button class="ghost" id="copyEmailBtn" type="button">주소 복사</button>
-          <a class="ghost" id="mailAdminBtn" href="mailto:cyh050404@naver.com">메일 보내기</a>
+          <button class="ghost" id="copyEmailBtn" type="button">이메일 복사</button>
+          <button class="ghost" id="mailAdminBtn" type="button">메일 보내기</button>
         </div>
       </div>
     </details>

@@ -282,24 +282,30 @@ test('거르삼 브랜딩: 헤더·타이틀·og·히어로 위계(거르삼 크
 
 test('리뷰(localStorage georeusam-reviews) · 관리자 문의 섹션', () => {
   assert.match(app, /REVIEW_KEY = 'georeusam-reviews'/);
-  assert.match(app, /CONTACT_EMAIL = 'cyh050404@naver\.com'/);
+  // 이메일 평문 0건 — 클릭 시에만 배열 조합
+  assert.doesNotMatch(html, /cyh050404@naver\.com/);
+  assert.doesNotMatch(app, /cyh050404@naver\.com/);
+  assert.match(app, /\['cyh050404', 'naver\.com'\]\.join\('@'\)/);
   for (const id of ['reviewDetails', 'reviewForm', 'reviewNick', 'reviewText', 'reviewSummary', 'reviewList', 'reviewCountBadge', 'reviewMailBtn', 'contactDetails', 'copyEmailBtn', 'mailAdminBtn']) {
     assert.match(html, new RegExp(`id="${id}"`), `#${id} 없음`);
   }
   assert.match(html, /<details class="extra" id="reviewDetails">/);
   assert.match(html, /<details class="extra" id="contactDetails">/);
   assert.match(html, /name="stars" value="5"/);
-  assert.match(html, /cyh050404@naver\.com/);
-  assert.match(html, /mailto:cyh050404@naver\.com/);
   assert.match(html, /현재는 이 기기에 저장되며, 관리자에게 메일로도 보낼 수 있어요/);
-  assert.match(html, /주소 복사/);
+  assert.match(html, /이메일 복사/);
   assert.match(html, /메일 보내기/);
+  // 리뷰 3개 미만 → 평균·개수 숨김 + 안내 문구
+  assert.match(app, /REVIEW_SUMMARY_MIN = 3/);
+  assert.match(app, /소중한 피드백을 기다리고 있어요\./);
+  assert.match(app, /els\.reviewCountBadge\.hidden = true/);
   assert.match(app, /function renderReviews\(\)/);
   assert.match(app, /function submitReview\(event\)/);
   assert.match(app, /action === 'review-delete'/);
   assert.match(app, /localStorage\.setItem\(REVIEW_KEY/);
-  assert.match(app, /mailto:\$\{CONTACT_EMAIL\}/);
-  assert.match(app, /관리자 이메일 주소를 복사했어요/);
+  assert.match(app, /mailto:\$\{adminEmail\(\)\}/);
+  assert.match(app, /복사했어요/);
+  assert.match(app, /function mailAdmin\(\)/);
   // 기본 닫힘 접이식 + 입력 16px/터치 44px
   assert.match(css, /\.text-input\s*\{[^}]*min-height: 44px;/);
   assert.match(css, /\.text-input \{\s*font-size: 16px;\s*\}/);

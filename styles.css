@@ -1635,6 +1635,9 @@ main {
 .extra[open] summary::after {
   content: "－";
 }
+.extra-badge[hidden] {
+  display: none;
+}
 .extra-badge {
   display: inline-flex;
   align-items: center;
