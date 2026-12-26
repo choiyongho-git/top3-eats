@@ -210,7 +210,10 @@ test('정적 파일과 배포 설정이 갖춰져 있다', () => {
   }
   const vercel = JSON.parse(read('vercel.json'));
   assert.ok(Array.isArray(vercel.headers) && vercel.headers.length >= 2);
-  assert.match(read('sitemap.xml'), /choiyongho-git\.github\.io\/top3-eats/);
+  // 2026-12-26: 커스텀 도메인으로 이전 — sitemap.xml·og:url 모두 rjfm3.choiyongho.kr 기준
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/rjfm3\.choiyongho\.kr\/<\/loc>/);
+  assert.doesNotMatch(read('sitemap.xml'), /choiyongho-git\.github\.io/);
+  assert.match(html, /property="og:url" content="https:\/\/rjfm3\.choiyongho\.kr\/"/);
   assert.equal(read('index.html').match(/<h1/g)?.length, 1, 'h1은 하나');
 });
 
@@ -225,6 +228,15 @@ test('로딩 실패 대비: 재시도 3회 · 정적 폴백 번들 · 실패 원
   assert.match(app, /원인: \$\{netErr/);
   assert.match(app, /state\.restaurants\.length === 0/);
   assert.doesNotMatch(app, /cache: 'no-store'/);
+  // 연결이 멈춰도 영원히 로딩에 머물지 않도록 타임아웃(AbortController) + 폴백 안내의 다시 불러오기 버튼
+  assert.match(app, /FETCH_HEADERS_TIMEOUT_MS/);
+  assert.match(app, /FETCH_BODY_TIMEOUT_MS/);
+  assert.match(app, /new AbortController\(\)/);
+  assert.match(app, /응답 시간 초과/);
+  assert.match(html, /id="offlineNoteText"/);
+  assert.match(html, /id="offlineRetry"/);
+  assert.match(app, /els\.offlineRetry\.addEventListener\('click', loadData\)/);
+  assert.match(css, /\.offline-note\[hidden\]\s*\{\s*display: none;\s*\}/);
   assert.ok(existsSync(join(root, 'src/fallback-data.js')), 'src/fallback-data.js 없음');
   const fb = read('src/fallback-data.js');
   assert.match(fb, /export const FALLBACK_RESTAURANTS = \[/);
