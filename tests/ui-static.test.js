@@ -249,12 +249,21 @@ test('전체 목록 간소화: 핵심 인증칩 4개 + 필터 더보기 토글, 
   }
 });
 
-test('거르삼 브랜딩: 헤더·타이틀·og·히어로 카피', () => {
+test('거르삼 브랜딩: 헤더·타이틀·og·히어로 위계(거르삼 크게 · 풀이 1줄 · 서브 카피 작게)', () => {
   assert.match(html, /<title>거르삼 — 광고 없이 거른 맛집 3곳<\/title>/);
   assert.match(html, /property="og:title" content="거르삼 — 광고 없이 거른 맛집 3곳"/);
   assert.match(html, /property="og:description" content="로그인·광고 없이 지역만 고르세요\. 미쉐린·블루리본·백년가게·주요 방송이 겹치는 검증된 식당 3곳만 10초 만에 뽑아드립니다\."/);
-  assert.match(html, /광고·체험단 다 거르고,<br>실패 없는 3곳만\./);
-  assert.match(html, /class="wordmark"[^>]*>거르삼/);
+  // 히어로: h1 = 거르삼 · 바로 아래 뜻풀이 1줄 · 기존 문구는 작은 서브 카피(삭제 금지)
+  assert.match(html, /<h1 id="heroTitle">거르삼<\/h1>/);
+  assert.match(html, /<p class="hero-tagline">거르고, 또 거른 세 곳<\/p>/);
+  assert.match(html, /<p class="hero-sub">광고·체험단 다 거르고, 실패 없는 3곳만\.<\/p>/);
+  assert.doesNotMatch(html, /<h1[^>]*>광고·체험단/);
+  // 크기 위계: h1(브랜드) > 풀이(18px+) > 서브 카피(13px)
+  const h1Size = css.match(/\.hero h1\s*\{[^}]*font-size:\s*clamp\((\d+)px/);
+  assert.ok(h1Size && Number(h1Size[1]) >= 50, 'hero h1은 50px 이상');
+  assert.match(css, /\.hero-tagline\s*\{[^}]*font-size:\s*clamp\(18px/);
+  assert.match(css, /\.hero-sub\s*\{[^}]*font-size:\s*13px;/);
+  assert.match(html, /class="wordmark"[^>]*>거르삼<\/a>/);
   assert.doesNotMatch(html, /Decision in Three/);
   assert.doesNotMatch(html, /TOP 3 EATS/);
 });
