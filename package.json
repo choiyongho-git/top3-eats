@@ -2,7 +2,7 @@
   "name": "top3-eats",
   "version": "1.0.0",
   "private": true,
-  "description": "DIT (Decision in Three) — 교차 검증 맛집 3곳 추천 정적 사이트 (가입·광고 없음)",
+  "description": "거르삼 — 광고 없이 거른 맛집 3곳 추천 정적 사이트 (가입·광고 없음)",
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",

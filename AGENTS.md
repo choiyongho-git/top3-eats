@@ -1,4 +1,4 @@
-# AGENTS.md — DIT (Decision in Three) 인수인계 문서 (AI 코딩 도구 공통)
+# AGENTS.md — 거르삼 인수인계 문서 (AI 코딩 도구 공통)
 
 > 이 문서는 **Codex / Claude Code / Gemini / Cursor 등 어떤 AI 코딩 도구**가 이 저장소를 맥락 없이 열어도
 > 안전하게 수정·검증·배포할 수 있도록 쓴 인수인계 문서입니다. 작업을 시작하기 전에 끝까지 읽어 주세요.
@@ -8,13 +8,13 @@
 
 ## 1. 프로젝트 한 줄 설명
 
-**DIT — Decision in Three** ("실패 없는 맛집 3곳") — 지역(시·도 + 시·군·구)과 상황(혼밥·데이트·모임·노포·가성비·특별한 날)만 고르면,
+**거르삼** ("광고 없이 거른 맛집 3곳", 구 DIT · Top 3 Eats) — 지역(시·도 + 시·군·구)과 상황(혼밥·데이트·모임·노포·가성비·특별한 날)만 고르면,
 공개 출처로 **교차 검증된 실패 없는 맛집 3곳**을 보여 주는 정적 웹사이트.
 가입 없음 · 광고 없음 · 추적 없음 · 빌드 도구 없음(순수 HTML/CSS/ESM JS).
 
-- 라이브: https://choiyongho-git.github.io/top3-eats/ (GitHub Pages, `redesign-top3` 브랜치 루트에서 서빙)
+- 라이브: https://choiyongho-git.github.io/top3-eats/ · https://rjfm3.choiyongho.kr/ (GitHub Pages, **`georeusam-final`** 브랜치 루트 + 커스텀 도메인. 모든 경로는 상대경로 `./data/...` 로 두 주소 모두 동작)
 - 저장소: https://github.com/choiyongho-git/top3-eats
-- 제품명: **DIT (Decision in Three)** — 2026-12-26에 Top 3 Eats에서 개명. 저장소 이름(`top3-eats`)과 Pages URL은 기존 링크 보호를 위해 바꾸지 않는다. `localStorage` 키(`top3-saved`·`top3-theme`)도 호환을 위해 그대로 둔다.
+- 제품명: **거르삼** — 2026-12-26 최종 전환(구 DIT · Top 3 Eats). 저장소 이름(`top3-eats`)과 Pages URL은 기존 링크 보호를 위해 바꾸지 않는다. `localStorage` 키(`top3-saved`·`top3-theme`)도 호환을 위해 그대로 둔다.
 - 사용자: **용호** (용호가 직접 폰으로 써 보고 피드백을 준다. 한국어로 소통한다.)
 
 ---
@@ -44,8 +44,9 @@ vercel.json              (대비용) Vercel 정적 배포 헤더 설정 — 현�
 | 브랜치 | 역할 | 규칙 |
 | --- | --- | --- |
 | `main` | 초기 빈 커밋만 있는 기준 브랜치 | **절대 직접 수정·커밋·푸시하지 않는다.** 복구용 앵커일 뿐이다. |
-| `redesign-top3` | **현재 GitHub Pages가 서빙하는 라이브 브랜치** (v3: 899곳 · 블루리본 381 · 세부지역 · 블루리본 필터 · 흑백요리사) | 라이브에 바로 반영된다. 검증·테스트 통과 후에만 커밋·푸시. |
-| `redesign-top3-v2` | 3축 스키마·초간결 카드 리팩터 브랜치 (redesign-top3 이후 5단계 리팩터). **현재 Pages 미연결** | 실험·다음 배포 후보. Pages가 이 브랜치를 서빙하지 않으므로 푸시해도 라이브는 바뀌지 않는다. |
+| `redesign-top3` | 구 v3 라이브 (Pages가 더 이상 바라보지 않음) | 참고용. 수정하지 않는다. |
+| `redesign-top3-v2` | 3축 스키마·초간결 카드 리팩터 + 17개 시·도 세부지역 전수 교정(`adbc3c7`) | `georeusam-final`의 기반 브랜치. |
+| `georeusam-final` | **현재 GitHub Pages 라이브 브랜치** — 거르삼 브랜드 · 로딩 안전망 · 경량화 · UI 단순화 · 리뷰/관리자 문의 | 라이브에 바로 반영. 검증·테스트 통과 후에만 커밋·푸시. |
 
 - 작업은 하고 싶은 브랜치에서 한다. `redesign-top3`에서 하면 라이브에 반영되고, `redesign-top3-v2`에서 하면 아직 라이브에 안 나간다.
 - Pages 브랜치를 바꾸는 것은 **사용자 결정**이다. 임의로 Pages 설정을 바꾸지 말고, 바꿔야 하면 사용자에게 먼저 확인한다.
@@ -130,7 +131,7 @@ status, statusCheckedAt, lastChecked, naverMapUrl, provenance
 # 작업 위치
 cd /workspace/top3-eats
 
-# 단위·정적 테스트 (전원 통과 필수)
+# 단위·정적 테스트 (전원 통과 필수 · 57개)
 /workspace/.local/bin/node --test tests/*.test.js        # 또는: npm test (node가 PATH에 있으면)
 
 # 로컬 미리보기 (정적 서버)
@@ -161,9 +162,7 @@ LD_LIBRARY_PATH=/workspace/_scratch/shlibs:/workspace/.local/sysroot/usr/lib/x86
 
 1. 테스트 50개 전원 통과 + 로컬 Playwright 통과.
 2. `AUDIT_LOG.md`에 결과 기록(전/후 수치, 출처, 한계).
-3. 커밋 → 푸시:
-   - 라이브 반영: `git push origin redesign-top3` → GitHub Pages 자동 재배포(1~2분).
-   - 실험 브랜치: `git push origin redesign-top3-v2` → Pages 미연결이라 라이브는 안 바뀜.
+3. 커밋 → 푸시: `git push origin georeusam-final` → GitHub Pages 자동 재배포(1~2분).
 4. 배포 확인: `curl -s https://choiyongho-git.github.io/top3-eats/data/restaurants.json` 의 `meta.count`·`index.html`의 새 id 존재 확인 → `MODE=live`로 Playwright 재검증.
 5. 푸시가 막히면(권한·훅) `git log origin/redesign-top3..redesign-top3` 로 미반영 여부를 확인한다. 실패한 푸시가 실제로는 반영됐을 수 있으니 다시 밀기 전에 원격 상태를 읽어 본다.
 
@@ -171,7 +170,7 @@ LD_LIBRARY_PATH=/workspace/_scratch/shlibs:/workspace/.local/sysroot/usr/lib/x86
 
 ## 9. 커밋 전 체크리스트
 
-- [ ] `/workspace/.local/bin/node --test tests/*.test.js` → 50/50 통과
+- [ ] `/workspace/.local/bin/node --test tests/*.test.js` → 전원 통과
 - [ ] `node --check` 문법 OK · `console.log` 없음 · 외부 스크립트 없음
 - [ ] 데이터 수치(`meta.counts`·`byRegion`)가 실제와 일치하고 `data/README.md`·`README.md` 수치도 맞음
 - [ ] 새 인증 모두 `sourceUrl`(https)·`year`·`verified:true`·`lastChecked` 있음, 폐업·미확인 과거 명단 없음

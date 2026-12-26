@@ -5,6 +5,17 @@
 
 ---
 
+## 🏷️ 3단계 — `거르삼` 브랜딩 통일 (georeusam-final, 2026-12-26)
+
+- 헤더/로고: **`거르삼`** (`wordmark` + 보조 문구 `거른 맛집 3곳`)
+- `<title>` · `og:title`: **`거르삼 — 광고 없이 거른 맛집 3곳`**
+- 히어로 카피: **`광고·체험단 다 거르고, 실패 없는 3곳만.`** (eyebrow `광고 없이, 거른 3곳`)
+- `og:description`: **`로그인·광고 없이 지역만 고르세요. 미쉐린·블루리본·백년가게·주요 방송이 겹치는 검증된 식당 3곳만 10초 만에 뽑아드립니다.`**
+- `meta description` · `lede`: 4개 검증 구분(전문가 가이드 / 공공 인증 / 방송·트렌드)이 드러나게 정리
+- `favicon.svg`: `DIT` → **`거`** (모노크롬 다크 배지)
+- `package.json` description · `data/restaurants.json` `meta.title` · `data/README.md` · `README.md` · `AGENTS.md` · `CLAUDE.md` · `src/select-top3.js` 헤더 주석 → **거르삼** 기준으로 정리
+- 저장소 이름 `top3-eats` · GitHub Pages URL `https://choiyongho-git.github.io/top3-eats/` 는 유지(변경 금지 규칙).
+
 ## 🚑 2단계 — `0곳` 로딩 실패 완전 해결 & 데이터 경량화 (georeusam-final, 2026-12-26)
 
 ### 실측 진단
