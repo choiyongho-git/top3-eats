@@ -5,6 +5,24 @@
 
 ---
 
+## 📏 1단계 — 기준선 측정 (georeusam-final, 2026-12-26)
+
+정적 사이트(빌드 도구 없음, Vite/`npm run build` 없음 → `python3 -m http.server` 프리뷰) — `georeusam-final` 분기 직후(= v2 + 0단계 교정 커밋 `adbc3c7`) 기준.
+
+| 항목 | 크기 |
+| --- | --- |
+| 사이트 전체(`.git` 제외) | **2,425,166 B (2.42 MB)** |
+| `data/restaurants.json` | **2,177,685 B (2.18 MB)** · pretty 1-space · gzip 249,631 B |
+| `src/app.js` | 37,523 B (gzip 10,570 B) |
+| `src/select-top3.js` | 16,497 B |
+| `styles.css` | 26,070 B |
+| `index.html` | 12,112 B |
+| `favicon.svg` | 269 B |
+
+- 데이터 필드별 원시 크기: `signatureMenus` 321KB · `awards` 238KB · `sources` 169KB · `officialUrls` 117KB · `summary` 76KB · `naverMapUrl` 57KB · `provenance` 45KB · `address` 45KB · `hours` 34KB … (899곳)
+- minify만 해도 1,721,295 B(-20.9%)로 줄어든다.
+- 라이브 응답 실측: GitHub Pages는 `restaurants.json`을 **gzip(249,650 B)** 으로 내려주지만, `app.js`가 `fetch(..., { cache: 'no-store' })`로 매 방문 전체를 다시 받고 있었다.
+
 ## 🧹 0단계 — 전국 17개 시·도 세부지역(region ↔ area) 오분류 전수 교정 (2026-12-26 · redesign-top3-v2)
 
 용호님이 서울 선택 시 세부지역에 `남해군·대구·제주시·유성구·동구·통영시`가 섞여 나온다고 짚어 준 것을 시작으로, 899곳 전체의 `region ↔ address ↔ area`를 전수 검사해 교정했다.
