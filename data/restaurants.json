@@ -1,9 +1,9 @@
 {
  "meta": {
-  "title": "Top 3 Eats — 엄선 검증 맛집 데이터",
+  "title": "DIT (Decision in Three) — 엄선 검증 맛집 데이터",
   "generatedAt": "2026-12-26T17:30:00+09:00",
   "lastChecked": "2026-12-26",
-  "count": 900,
+  "count": 899,
   "criteria": "미쉐린 가이드(스타·빕 구르망·그린 스타) · 블루리본 서베이(2026 전국 3·2·새 맛집, 2027 서울 3·2·새 맛집, 2025·2024·2023 공개 명단) · 지자체 공식 맛집(세종사랑맛집·서부내륙권맛집·광주미식주간) · 캐치테이블 2025 미식 연말 결산 · 식신 별 인증 맛집 2026 · 다이닝코드 지역 맛집 Top 100 2026 · 코릿(KOREAT) 2017 · 아시아 50 베스트 레스토랑 2025·2026 · Netflix 흑백요리사 시즌1·2 · 백년가게 · 방송·유튜브 교차 검증 식당을 엄선. 영업시간·메뉴·평점은 블루리본 공식 매거진(2026-12-26 확인) 또는 네이버지도 공개 페이지(2026-12-26 확인)에서 확인된 값만 입력. 네이버지도에서 상호 확인이 안 된 과거 명단 항목은 제외.",
   "tags": [
    "혼밥",
@@ -14,9 +14,9 @@
    "특별한 날"
   ],
   "counts": {
-   "total": 900,
+   "total": 899,
    "tier1": 259,
-   "tier2": 606,
+   "tier2": 605,
    "tier3": 35,
    "crossVerified": 121,
    "withHours": 591,
@@ -28,7 +28,7 @@
    "blueRibbon": 381,
    "axis3": 1,
    "axis2": 68,
-   "axis1": 831
+   "axis1": 830
   },
   "sources": {
    "블루리본 서베이 (리본·수록)": 381,
@@ -38,7 +38,7 @@
    "네이버 예약": 7,
    "식신": 23,
    "다이닝코드": 36,
-   "코릿": 38,
+   "코릿": 37,
    "아시아 50 베스트": 10,
    "흑백요리사": 49,
    "백년가게": 16,
@@ -48,7 +48,7 @@
    "서울": 355,
    "부산": 139,
    "전북": 63,
-   "제주": 56,
+   "제주": 55,
    "충남": 42,
    "세종": 41,
    "강원": 37,
@@ -180,7 +180,7 @@
    },
    "제주": {
     "제주시": 34,
-    "서귀포시": 22
+    "서귀포시": 21
    },
    "충남": {
     "천안시": 7,
@@ -78209,70 +78209,6 @@
    "statusCheckedAt": "2026-12-26",
    "lastChecked": "2026-12-26",
    "naverMapUrl": "https://map.naver.com/p/entry/place/16830846",
-   "provenance": {
-    "origin": "v3-koreat2017-jeju30",
-    "basis": [
-     "koreat2017-jeju30"
-    ]
-   }
-  },
-  {
-   "id": "tr-919c110c",
-   "name": "섬모라",
-   "region": "제주",
-   "area": "서귀포시",
-   "subRegion": "서귀포시",
-   "cuisine": "주택",
-   "cuisineGroup": "기타",
-   "summary": "제주 서귀포시 주택 · 코릿 제주 TOP 30 선정",
-   "tags": [
-    "혼밥"
-   ],
-   "address": "제주 서귀포시 대정읍 하모항구로10번길 16",
-   "hours": null,
-   "breakTime": null,
-   "lastOrder": null,
-   "closedDays": null,
-   "phone": null,
-   "priceRange": null,
-   "signatureMenus": [],
-   "parking": null,
-   "reservation": null,
-   "rating": null,
-   "reviewCount": null,
-   "ratingSource": null,
-   "ratingCheckedAt": null,
-   "awards": [
-    {
-     "source": "코릿(KOREAT) 2017",
-     "category": "코릿 제주 TOP 30",
-     "year": 2017,
-     "verified": true,
-     "sourceUrl": "https://www.foodnews.co.kr/news/articleView.html?idxno=64190",
-     "lastChecked": "2026-12-26"
-    }
-   ],
-   "sources": [
-    {
-     "axis": "guide",
-     "name": "코릿(KOREAT) 2017",
-     "year": 2017,
-     "verified": true,
-     "sourceUrl": "https://www.foodnews.co.kr/news/articleView.html?idxno=64190"
-    }
-   ],
-   "officialUrls": [
-    {
-     "label": "코릿(KOREAT)",
-     "url": "https://www.foodnews.co.kr/news/articleView.html?idxno=64190"
-    }
-   ],
-   "qualityTier": 2,
-   "crossVerifiedCount": 1,
-   "status": "영업 중",
-   "statusCheckedAt": "2026-12-26",
-   "lastChecked": "2026-12-26",
-   "naverMapUrl": "https://map.naver.com/p/entry/place/671907249",
    "provenance": {
     "origin": "v3-koreat2017-jeju30",
     "basis": [

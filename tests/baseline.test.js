@@ -25,7 +25,8 @@ test('index.html은 한국어 문서이고 모바일 뷰포트를 선언한다',
   const html = read('index.html');
   assert.match(html, /<html lang="ko">/);
   assert.match(html, /name="viewport"[^>]*width=device-width/);
-  assert.match(html, /<title>[^<]*Top 3 Eats/);
+  assert.match(html, /<title>[^<]*DIT/);
+  assert.match(html, /Decision in Three/);
 });
 
 test('프로덕션 코드에 console.log가 없다', () => {
