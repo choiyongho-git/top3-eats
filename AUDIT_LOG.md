@@ -5,6 +5,12 @@
 
 ---
 
+## 🤖 robots.txt — Google-Extended 허용 · Sitemap 도메인 교정 (georeusam-final, 2026-12-26)
+
+- `robots.txt`에 `User-agent: Google-Extended` / `Allow: /` 블록 추가, `Sitemap` URL을 `https://choiyongho-git.github.io/top3-eats/sitemap.xml` → **`https://rjfm3.choiyongho.kr/sitemap.xml`**로 교정(용호님 승인 · 다른 코드·`sitemap.xml`은 그대로) — 라이브 `https://rjfm3.choiyongho.kr/robots.txt` HTTP 200 · `Google-Extended` 포함 확인.
+
+---
+
 ## ✨ 6단계 — 히어로 위계 개편: `거르삼` 크게 · 뜻풀이 1줄 · 기존 문구는 작은 서브 카피 (georeusam-final, 2026-12-26)
 
 - 요청: “광고 체험단 없이 저거 문구는 크기 줄이고 거르삼을 크게 만들어 그 풀이를 써”
