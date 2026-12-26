@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "DIT (Decision in Three) — 엄선 검증 맛집 데이터",
-  "generatedAt": "2026-12-26T17:30:00+09:00",
+  "generatedAt": "2026-12-26T18:50:00+09:00",
   "lastChecked": "2026-12-26",
   "count": 899,
   "criteria": "미쉐린 가이드(스타·빕 구르망·그린 스타) · 블루리본 서베이(2026 전국 3·2·새 맛집, 2027 서울 3·2·새 맛집, 2025·2024·2023 공개 명단) · 지자체 공식 맛집(세종사랑맛집·서부내륙권맛집·광주미식주간) · 캐치테이블 2025 미식 연말 결산 · 식신 별 인증 맛집 2026 · 다이닝코드 지역 맛집 Top 100 2026 · 코릿(KOREAT) 2017 · 아시아 50 베스트 레스토랑 2025·2026 · Netflix 흑백요리사 시즌1·2 · 백년가게 · 방송·유튜브 교차 검증 식당을 엄선. 영업시간·메뉴·평점은 블루리본 공식 매거진(2026-12-26 확인) 또는 네이버지도 공개 페이지(2026-12-26 확인)에서 확인된 값만 입력. 네이버지도에서 상호 확인이 안 된 과거 명단 항목은 제외.",
@@ -19,12 +19,12 @@
    "tier2": 605,
    "tier3": 35,
    "crossVerified": 121,
-   "withHours": 591,
-   "withMenus": 615,
-   "withRating": 426,
-   "withPhone": 816,
-   "withBreakTime": 232,
-   "withClosedDays": 385,
+   "withHours": 587,
+   "withMenus": 608,
+   "withRating": 425,
+   "withPhone": 831,
+   "withBreakTime": 230,
+   "withClosedDays": 382,
    "blueRibbon": 381,
    "axis3": 1,
    "axis2": 68,
@@ -45,82 +45,121 @@
    "방송·유튜브 출연": 186
   },
   "byRegion": {
-   "서울": 355,
-   "부산": 139,
+   "서울": 354,
+   "부산": 140,
    "전북": 63,
    "제주": 55,
    "충남": 42,
    "세종": 41,
    "강원": 37,
    "경기": 37,
-   "전남": 33,
+   "전남": 31,
    "경북": 20,
+   "충북": 14,
    "대전": 13,
    "대구": 13,
-   "충북": 13,
    "인천": 12,
    "경남": 12,
-   "광주": 8,
+   "광주": 9,
    "울산": 6
   },
   "subRegions": {
    "서울": {
-    "강남구": 106,
-    "중구": 48,
-    "종로구": 41,
+    "강남구": 112,
+    "중구": 49,
+    "종로구": 45,
     "마포구": 34,
-    "용산구": 31,
-    "서초구": 20,
+    "용산구": 33,
+    "서초구": 21,
     "영등포구": 15,
     "송파구": 12,
-    "성동구": 9,
-    "서대문구": 4,
+    "성동구": 11,
+    "서대문구": 5,
     "강서구": 3,
     "광진구": 3,
+    "도봉구": 2,
     "성북구": 2,
     "중랑구": 2,
-    "도봉구": 2,
-    "양천구": 1,
-    "남해군": 1,
     "강동구": 1,
-    "대구": 1,
-    "제주시": 1,
-    "유성구": 1,
-    "동구": 1,
     "동대문구": 1,
-    "통영시": 1,
-    "은평구": 1,
-    "동작구": 1
+    "동작구": 1,
+    "양천구": 1,
+    "은평구": 1
    },
    "부산": {
     "해운대구": 45,
     "수영구": 26,
     "부산진구": 19,
-    "중구": 8,
-    "동구": 7,
+    "중구": 9,
     "기장군": 7,
+    "동구": 7,
     "동래구": 6,
     "강서구": 3,
     "금정구": 3,
-    "영도구": 3,
-    "서구": 3,
     "남구": 3,
+    "서구": 3,
+    "영도구": 3,
     "북구": 2,
     "사상구": 2,
-    "연제구": 1,
-    "사하구": 1
+    "사하구": 1,
+    "연제구": 1
+   },
+   "전북": {
+    "전주시": 22,
+    "익산시": 9,
+    "남원시": 6,
+    "무주군": 6,
+    "군산시": 5,
+    "순창군": 5,
+    "정읍시": 5,
+    "진안군": 3,
+    "완주군": 1,
+    "장수군": 1
+   },
+   "제주": {
+    "제주시": 34,
+    "서귀포시": 21
+   },
+   "충남": {
+    "예산군": 7,
+    "천안시": 7,
+    "공주시": 6,
+    "논산시": 4,
+    "금산군": 3,
+    "보령시": 3,
+    "청양군": 3,
+    "계룡시": 2,
+    "당진시": 2,
+    "부여군": 2,
+    "아산시": 2,
+    "태안군": 1
+   },
+   "세종": {
+    "세종시": 11,
+    "연서면": 5,
+    "조치원읍": 5,
+    "금남면": 4,
+    "부강면": 3,
+    "연동면": 3,
+    "고운동": 2,
+    "나성동": 2,
+    "장군면": 2,
+    "새롬동": 1,
+    "소정면": 1,
+    "연기면": 1,
+    "전동면": 1
    },
    "강원": {
     "춘천시": 7,
     "평창군": 5,
-    "철원군": 4,
-    "속초시": 4,
     "강릉시": 4,
+    "속초시": 4,
+    "철원군": 4,
     "영월군": 3,
-    "홍천군": 3,
     "정선군": 3,
-    "동해시": 1,
+    "홍천군": 3,
     "고성군": 1,
+    "동해시": 1,
     "양양군": 1,
     "원주시": 1
    },
@@ -128,28 +167,56 @@
     "수원시": 6,
     "광주시": 5,
     "성남시": 4,
-    "이천시": 4,
     "양평군": 4,
-    "파주시": 2,
+    "이천시": 4,
     "고양시": 2,
+    "파주시": 2,
     "구리시": 1,
-    "양주시": 1,
-    "화성시": 1,
     "김포시": 1,
-    "하남시": 1,
+    "남양주시": 1,
     "안산시": 1,
+    "안양시": 1,
+    "양주시": 1,
     "여주시": 1,
     "용인시": 1,
-    "남양주시": 1,
-    "안양시": 1
+    "하남시": 1,
+    "화성시": 1
    },
-   "인천": {
-    "영종구": 6,
-    "남동구": 2,
-    "연수구": 1,
-    "검단구": 1,
-    "미추홀구": 1,
-    "제물포구": 1
+   "전남": {
+    "여수시": 7,
+    "목포시": 6,
+    "광양시": 3,
+    "강진군": 2,
+    "나주시": 2,
+    "담양군": 2,
+    "순천시": 2,
+    "구례군": 1,
+    "무안군": 1,
+    "보성군": 1,
+    "영암군": 1,
+    "진도군": 1,
+    "함평군": 1,
+    "화순군": 1
+   },
+   "경북": {
+    "경주시": 4,
+    "영주시": 3,
+    "포항시": 3,
+    "구미시": 2,
+    "칠곡군": 2,
+    "문경시": 1,
+    "상주시": 1,
+    "안동시": 1,
+    "영덕군": 1,
+    "영양군": 1,
+    "청송군": 1
+   },
+   "충북": {
+    "청주시": 6,
+    "괴산군": 2,
+    "보은군": 2,
+    "제천시": 2,
+    "충주시": 2
    },
    "대전": {
     "서구": 4,
@@ -162,114 +229,39 @@
     "중구": 5,
     "달서구": 2,
     "수성구": 2,
-    "달성군": 1,
     "남구": 1,
+    "달성군": 1,
     "북구": 1,
     "서구": 1
    },
+   "인천": {
+    "영종구": 6,
+    "남동구": 2,
+    "검단구": 1,
+    "미추홀구": 1,
+    "연수구": 1,
+    "제물포구": 1
+   },
+   "경남": {
+    "진주시": 3,
+    "김해시": 2,
+    "통영시": 2,
+    "남해군": 1,
+    "밀양시": 1,
+    "양산시": 1,
+    "창원시": 1,
+    "함양군": 1
+   },
    "광주": {
-    "광산구": 3,
-    "북구": 2,
+    "광산구": 4,
     "동구": 2,
+    "북구": 2,
     "서구": 1
    },
    "울산": {
     "남구": 3,
     "울주군": 2,
     "중구": 1
-   },
-   "제주": {
-    "제주시": 34,
-    "서귀포시": 21
-   },
-   "충남": {
-    "천안시": 7,
-    "예산군": 7,
-    "공주시": 6,
-    "논산시": 4,
-    "보령시": 3,
-    "금산군": 3,
-    "청양군": 3,
-    "아산시": 2,
-    "당진시": 2,
-    "부여군": 2,
-    "계룡시": 2,
-    "태안군": 1
-   },
-   "세종": {
-    "세종시": 11,
-    "연서면": 5,
-    "조치원읍": 5,
-    "금남면": 4,
-    "연동면": 3,
-    "부강면": 3,
-    "고운동": 2,
-    "장군면": 2,
-    "603동": 1,
-    "소정면": 1,
-    "연기면": 1,
-    "전동면": 1,
-    "1419동": 1,
-    "601동": 1
-   },
-   "전북": {
-    "전주시": 22,
-    "익산시": 9,
-    "무주군": 6,
-    "남원시": 6,
-    "군산시": 5,
-    "정읍시": 5,
-    "순창군": 5,
-    "진안군": 3,
-    "장수군": 1,
-    "완주군": 1
-   },
-   "전남": {
-    "여수시": 7,
-    "목포시": 7,
-    "광양시": 3,
-    "강진군": 2,
-    "순천시": 2,
-    "나주시": 2,
-    "담양군": 2,
-    "광산구": 1,
-    "함평군": 1,
-    "보성군": 1,
-    "무안군": 1,
-    "영암군": 1,
-    "구례군": 1,
-    "화순군": 1,
-    "진도군": 1
-   },
-   "경남": {
-    "진주시": 3,
-    "통영시": 2,
-    "김해시": 2,
-    "양산시": 1,
-    "창원시": 1,
-    "함양군": 1,
-    "남해군": 1,
-    "밀양시": 1
-   },
-   "경북": {
-    "경주시": 4,
-    "영주시": 3,
-    "포항시": 3,
-    "구미시": 2,
-    "칠곡군": 2,
-    "상주시": 1,
-    "영덕군": 1,
-    "청송군": 1,
-    "안동시": 1,
-    "문경시": 1,
-    "영양군": 1
-   },
-   "충북": {
-    "청주시": 6,
-    "충주시": 2,
-    "괴산군": 2,
-    "제천시": 2,
-    "보은군": 1
    }
   },
   "axes": {
@@ -322,7 +314,7 @@
    ],
    "parking": "발렛파킹",
    "reservation": "예약 가능",
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 10,
    "ratingSource": "카카오맵",
    "ratingCheckedAt": "2026-12-20",
@@ -2710,7 +2702,7 @@
    ],
    "parking": "발렛파킹",
    "reservation": "예약 가능",
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 70,
    "ratingSource": "네이버지도",
    "ratingCheckedAt": "2026-12-25",
@@ -7631,50 +7623,18 @@
     "노포",
     "가성비"
    ],
-   "address": "경북 영주시 번영로 154 태극당",
-   "hours": "월~토 08:00~20:00 / 일 휴무",
+   "address": "서울 중구 동호로24길 7",
+   "hours": "매일 08:00~21:00",
    "breakTime": null,
    "lastOrder": null,
-   "closedDays": "매주 일요일 휴무",
-   "phone": "054-633-8800",
-   "priceRange": "2,200원~34,000원",
-   "signatureMenus": [
-    {
-     "name": "카스테라인절미 한박스 (140조각)",
-     "price": "34,000원",
-     "note": "예약판매"
-    },
-    {
-     "name": "카스테라인절미 반박스 (70조각)",
-     "price": "18,000원"
-    },
-    {
-     "name": "카스테라인절미 봉지 (8조각)",
-     "price": "2,500원"
-    },
-    {
-     "name": "소보로크림빵",
-     "price": "2,200원"
-    },
-    {
-     "name": "밀크쉐이크",
-     "price": "3,000원"
-    },
-    {
-     "name": "카스테라 인절미",
-     "price": null,
-     "note": "유튜브 영상 소개 메뉴"
-    },
-    {
-     "name": "밀크셰이크",
-     "price": null,
-     "note": "유튜브 영상 소개 메뉴"
-    }
-   ],
+   "closedDays": "연중무휴",
+   "phone": "02-2279-3152",
+   "priceRange": null,
+   "signatureMenus": [],
    "parking": null,
    "reservation": null,
    "rating": null,
-   "reviewCount": 2334,
+   "reviewCount": null,
    "ratingSource": null,
    "ratingCheckedAt": null,
    "awards": [
@@ -7750,7 +7710,7 @@
    "crossVerifiedCount": 3,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "naverMapUrl": "https://map.naver.com/p/search/%ED%83%9C%EA%B7%B9%EB%8B%B9%20%EC%A4%91%EA%B5%AC",
    "provenance": {
     "origin": "existing-115",
@@ -11609,7 +11569,7 @@
    ],
    "parking": null,
    "reservation": null,
-   "rating": 4.0,
+   "rating": 4,
    "reviewCount": 11,
    "ratingSource": "카카오맵",
    "ratingCheckedAt": "2026-12-20",
@@ -12464,7 +12424,7 @@
    ],
    "parking": "주차 가능",
    "reservation": null,
-   "rating": 3.0,
+   "rating": 3,
    "reviewCount": 331,
    "ratingSource": "카카오맵",
    "ratingCheckedAt": "2026-12-20",
@@ -12636,7 +12596,7 @@
     "모임",
     "데이트"
    ],
-   "address": "전남광주 북구 저불로69번길 15 1층",
+   "address": "광주 북구 저불로69번길 15 1층",
    "hours": "16:00~23:50",
    "breakTime": null,
    "lastOrder": "23:00",
@@ -13560,7 +13520,7 @@
     "모임",
     "가성비"
    ],
-   "address": "전남광주 여수시 교동남1길 5-8",
+   "address": "전남 여수시 교동남1길 5-8",
    "hours": "09:00~21:00",
    "breakTime": "15:00~17:00",
    "lastOrder": "20:00",
@@ -14538,7 +14498,7 @@
    ],
    "parking": null,
    "reservation": "예약 가능",
-   "rating": 3.0,
+   "rating": 3,
    "reviewCount": 12,
    "ratingSource": "카카오맵",
    "ratingCheckedAt": "2026-12-20",
@@ -14873,7 +14833,7 @@
    ],
    "parking": null,
    "reservation": "예약 가능",
-   "rating": 4.0,
+   "rating": 4,
    "reviewCount": 5,
    "ratingSource": "카카오맵",
    "ratingCheckedAt": "2026-12-20",
@@ -14987,7 +14947,7 @@
    ],
    "parking": "주차 가능",
    "reservation": "예약 가능",
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 6,
    "ratingSource": "카카오맵",
    "ratingCheckedAt": "2026-12-20",
@@ -16330,7 +16290,7 @@
    ],
    "parking": "주차 가능",
    "reservation": "예약 가능",
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 46,
    "ratingSource": "네이버지도",
    "ratingCheckedAt": "2026-12-25",
@@ -17372,12 +17332,12 @@
    "tags": [
     "모임"
    ],
-   "address": null,
+   "address": "서울 강남구 압구정로46길 4",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "02-511-4641",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -17753,7 +17713,7 @@
    ],
    "parking": null,
    "reservation": null,
-   "rating": 4.0,
+   "rating": 4,
    "reviewCount": 532,
    "ratingSource": "카카오맵",
    "ratingCheckedAt": "2026-12-20",
@@ -19088,20 +19048,20 @@
    "id": "aw-c730c3d1",
    "name": "프레드므아청담",
    "region": "서울",
-   "area": "",
-   "subRegion": "",
+   "area": "강남구",
+   "subRegion": "강남구",
    "cuisine": "샌드위치",
    "cuisineGroup": "기타",
-   "summary": "서울의 샌드위치. 블루리본 2개.",
+   "summary": "강남구의 샌드위치. 블루리본 2개.",
    "tags": [
     "모임"
    ],
-   "address": null,
+   "address": "서울 강남구 언주로133길 27",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "0507-1466-1919",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -19713,35 +19673,26 @@
    "subRegion": "중구",
    "cuisine": "뉴코리안",
    "cuisineGroup": "주점",
-   "summary": "중구의 뉴코리안. 미쉐린 2스타·블루리본 3개. 네이버 평점 5.0(리뷰 192).",
+   "summary": "중구의 뉴코리안. 미쉐린 2스타·블루리본 3개.",
    "tags": [
     "데이트",
     "모임",
     "특별한 날"
    ],
-   "address": "대구 중구 동성로4길 9 1층",
-   "hours": "월~화 18:30~03:00 (다음날) / 목 18:30~03:00 (다음날) / 금~토 18:30~04:00 (다음날) / 일 18:30~03:00 (다음날) / 수 휴무",
+   "address": "서울 중구 소공로 119 더 플라자 3층",
+   "hours": null,
    "breakTime": null,
    "lastOrder": null,
-   "closedDays": "매주 수요일 휴무",
-   "phone": "0507-1330-7210",
+   "closedDays": null,
+   "phone": "02-518-9393",
    "priceRange": null,
-   "signatureMenus": [
-    {
-     "name": "SIGNATURE COCKTAILS",
-     "price": "가격 변동"
-    },
-    {
-     "name": "SEASONAL COCKTAILS",
-     "price": "가격 변동"
-    }
-   ],
+   "signatureMenus": [],
    "parking": null,
-   "reservation": "예약 가능",
-   "rating": 5.0,
-   "reviewCount": 192,
-   "ratingSource": "네이버지도",
-   "ratingCheckedAt": "2026-12-25",
+   "reservation": null,
+   "rating": null,
+   "reviewCount": null,
+   "ratingSource": null,
+   "ratingCheckedAt": null,
    "awards": [
     {
      "source": "미쉐린 가이드 서울 2023",
@@ -19803,8 +19754,8 @@
    "crossVerifiedCount": 2,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
-   "naverMapUrl": "https://map.naver.com/p/entry/place/1445539995",
+   "lastChecked": "2026-12-26",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A3%BC%EC%98%A5%20%EC%A4%91%EA%B5%AC",
    "provenance": {
     "origin": "verified-awards",
     "basis": [
@@ -19825,23 +19776,18 @@
     "데이트",
     "특별한 날"
    ],
-   "address": "인천 연수구 아트센터대로 203 120-1, 120-2, 116-2호",
-   "hours": "월~목 05:00~19:00 (브레이크 09:00~11:00, 15:30~16:30) / 금~토 05:00~14:00 (브레이크 09:00~11:00) / 일 휴무",
-   "breakTime": "금~토 09:00~11:00 / 월~목 09:00~11:00, 15:30~16:30",
+   "address": "서울 종로구 율곡로 83 4층",
+   "hours": null,
+   "breakTime": null,
    "lastOrder": null,
-   "closedDays": "매주 일요일 휴무",
-   "phone": "032-212-0123",
-   "priceRange": "8,000원",
-   "signatureMenus": [
-    {
-     "name": "한식뷔페",
-     "price": "8,000원"
-    }
-   ],
-   "parking": "주차 가능",
+   "closedDays": null,
+   "phone": "02-747-8104",
+   "priceRange": null,
+   "signatureMenus": [],
+   "parking": null,
    "reservation": null,
    "rating": null,
-   "reviewCount": 183,
+   "reviewCount": null,
    "ratingSource": null,
    "ratingCheckedAt": null,
    "awards": [
@@ -19899,8 +19845,8 @@
    "crossVerifiedCount": 2,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
-   "naverMapUrl": "https://map.naver.com/p/entry/place/1609022030",
+   "lastChecked": "2026-12-26",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%9C%EC%8B%9D%EA%B3%B5%EA%B0%84%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
    "provenance": {
     "origin": "verified-awards",
     "basis": [
@@ -20274,7 +20220,7 @@
    ],
    "parking": null,
    "reservation": "예약 가능",
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 120,
    "ratingSource": "네이버지도",
    "ratingCheckedAt": "2026-12-25",
@@ -20856,68 +20802,36 @@
    "id": "aw-313a6b22",
    "name": "소울다이닝",
    "region": "서울",
-   "area": "남해군",
-   "subRegion": "남해군",
+   "area": "용산구",
+   "subRegion": "용산구",
    "cuisine": "모던한식",
    "cuisineGroup": "한식",
-   "summary": "남해군의 모던한식. 블루리본 3개.",
+   "summary": "용산구의 모던한식. 블루리본 3개.",
    "tags": [
     "데이트",
     "특별한 날"
    ],
-   "address": "경남 남해군 미조면 쏠비치길 21 쏠비치 남해 호텔 3F",
-   "hours": "매일 11:30~21:00 (브레이크 15:00~18:00) (라스트오더 20:30)",
+   "address": "서울 용산구 신흥로26길 35 지하 1층",
+   "hours": "12:00~22:00 (브레이크 15:00~18:00) (라스트오더 13:00, 19:00)",
    "breakTime": "15:00~18:00",
-   "lastOrder": "20:30",
-   "closedDays": null,
-   "phone": "055-812-2030",
-   "priceRange": "1.2만원~5.9만원",
+   "lastOrder": "13:00 / 19:00",
+   "closedDays": "매주 화·수요일 휴무",
+   "phone": "02-318-7685",
+   "priceRange": "17만원~27만원",
    "signatureMenus": [
     {
-     "name": "버섯 소불고기 정찬",
-     "price": "29,000원"
+     "name": "런치코스",
+     "price": "170,000원"
     },
     {
-     "name": "수제 딤섬 플래터",
-     "price": "15,000원"
-    },
-    {
-     "name": "얼큰 대구탕",
-     "price": "29,000원"
-    },
-    {
-     "name": "유자 향연 전복 궁중 갈비찜과 솥밥",
-     "price": "59,000원"
-    },
-    {
-     "name": "민물 장어 솥밥",
-     "price": "35,000원"
-    },
-    {
-     "name": "남해 바래 전복 솥밥",
-     "price": "35,000원"
-    },
-    {
-     "name": "남해 전복 해산물 짬뽕",
-     "price": "29,000원"
-    },
-    {
-     "name": "그릴드 치킨 스테이크 플레이트",
-     "price": "25,000원"
-    },
-    {
-     "name": "시저 샐러드",
-     "price": "20,000원"
-    },
-    {
-     "name": "오늘의 수프",
-     "price": "12,000원"
+     "name": "디너코스",
+     "price": "270,000원"
     }
    ],
-   "parking": "발렛파킹",
-   "reservation": "예약 가능",
+   "parking": null,
+   "reservation": null,
    "rating": null,
-   "reviewCount": 1259,
+   "reviewCount": null,
    "ratingSource": null,
    "ratingCheckedAt": null,
    "awards": [
@@ -20953,8 +20867,8 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
-   "naverMapUrl": "https://map.naver.com/p/entry/place/2089241161",
+   "lastChecked": "2026-12-26",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EC%9A%B8%EB%8B%A4%EC%9D%B4%EB%8B%9D%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
    "provenance": {
     "origin": "verified-awards",
     "basis": [
@@ -21174,20 +21088,20 @@
    "id": "aw-b2179a81",
    "name": "JL디저트바",
    "region": "서울",
-   "area": "",
-   "subRegion": "",
+   "area": "용산구",
+   "subRegion": "용산구",
    "cuisine": "카페·디저트",
    "cuisineGroup": "카페·디저트",
-   "summary": "서울의 카페·디저트. 블루리본 2개.",
+   "summary": "용산구의 카페·디저트. 블루리본 2개.",
    "tags": [
     "데이트"
    ],
-   "address": null,
+   "address": "서울 용산구 대사관로31길 7-2 3층",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "02-543-6140",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -21587,20 +21501,20 @@
    "id": "aw-b6b40fbf",
    "name": "경인미술관전통다원",
    "region": "서울",
-   "area": "",
-   "subRegion": "",
+   "area": "종로구",
+   "subRegion": "종로구",
    "cuisine": "카페·디저트",
    "cuisineGroup": "카페·디저트",
-   "summary": "서울의 카페·디저트. 블루리본 2개.",
+   "summary": "종로구의 카페·디저트. 블루리본 2개.",
    "tags": [
     "데이트"
    ],
-   "address": null,
+   "address": "서울 종로구 인사동10길 11-4 경인미술관",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "0507-1339-6305",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -21888,21 +21802,21 @@
    "id": "aw-9e43f8b9",
    "name": "곰탕랩",
    "region": "서울",
-   "area": "",
-   "subRegion": "",
+   "area": "강남구",
+   "subRegion": "강남구",
    "cuisine": "곰탕",
    "cuisineGroup": "면·국밥",
-   "summary": "서울의 곰탕. 미쉐린 빕 구르망.",
+   "summary": "강남구의 곰탕. 미쉐린 빕 구르망.",
    "tags": [
     "혼밥",
     "가성비"
    ],
-   "address": null,
+   "address": "서울 강남구 테헤란로 517 현대백화점 무역센터점 10층",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "02-517-4656",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -21947,7 +21861,7 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": null,
-   "lastChecked": "2026-12-24",
+   "lastChecked": "2026-12-26",
    "naverMapUrl": "https://map.naver.com/p/search/%EA%B3%B0%ED%83%95%EB%9E%A9%20%EC%84%9C%EC%9A%B8",
    "provenance": {
     "origin": "verified-awards",
@@ -23228,20 +23142,20 @@
    "id": "aw-65a26f65",
    "name": "다만프레르",
    "region": "서울",
-   "area": "",
-   "subRegion": "",
+   "area": "중구",
+   "subRegion": "중구",
    "cuisine": "카페·디저트",
    "cuisineGroup": "카페·디저트",
-   "summary": "서울의 카페·디저트. 블루리본 2개.",
+   "summary": "중구의 카페·디저트. 블루리본 2개.",
    "tags": [
     "데이트"
    ],
-   "address": null,
+   "address": "서울 중구 세종대로 136 파이낸스빌딩 지하 1층",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "02-6730-1323",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -24141,23 +24055,23 @@
   },
   {
    "id": "aw-28324dfc",
-   "name": "뚜뚜아멍",
+   "name": "뛰뚜아멍",
    "region": "서울",
-   "area": "",
-   "subRegion": "",
+   "area": "성동구",
+   "subRegion": "성동구",
    "cuisine": "프렌치",
    "cuisineGroup": "양식",
-   "summary": "서울의 프렌치. 미쉐린 1스타.",
+   "summary": "성동구의 프렌치. 미쉐린 1스타.",
    "tags": [
     "데이트",
     "특별한 날"
    ],
-   "address": null,
+   "address": "서울 성동구 광나루로11길 20 1층 101호",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "02-499-9056",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -24203,7 +24117,7 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": null,
-   "lastChecked": "2026-12-24",
+   "lastChecked": "2026-12-26",
    "naverMapUrl": "https://map.naver.com/p/search/%EB%9A%9C%EB%9A%9C%EC%95%84%EB%A9%8D%20%EC%84%9C%EC%9A%B8",
    "provenance": {
     "origin": "verified-awards",
@@ -26284,20 +26198,20 @@
    "id": "aw-ec3fa330",
    "name": "밀갸또",
    "region": "서울",
-   "area": "",
-   "subRegion": "",
+   "area": "서초구",
+   "subRegion": "서초구",
    "cuisine": "카페·디저트",
    "cuisineGroup": "카페·디저트",
-   "summary": "서울의 카페·디저트. 블루리본 2개.",
+   "summary": "서초구의 카페·디저트. 블루리본 2개.",
    "tags": [
     "데이트"
    ],
-   "address": null,
+   "address": "서울 서초구 서초대로58길 37",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "02-585-9997",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -27481,20 +27395,20 @@
    "id": "aw-5cc03b32",
    "name": "삐아프",
    "region": "서울",
-   "area": "",
-   "subRegion": "",
+   "area": "강남구",
+   "subRegion": "강남구",
    "cuisine": "카페·디저트",
    "cuisineGroup": "카페·디저트",
-   "summary": "서울의 카페·디저트. 블루리본 2개.",
+   "summary": "강남구의 카페·디저트. 블루리본 2개.",
    "tags": [
     "데이트"
    ],
-   "address": null,
+   "address": "서울 강남구 논현로175길 109",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "02-545-0317",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -28521,20 +28435,20 @@
    "id": "aw-6b01cf5c",
    "name": "스몰배치서울",
    "region": "서울",
-   "area": "",
-   "subRegion": "",
+   "area": "강남구",
+   "subRegion": "강남구",
    "cuisine": "카페·디저트",
    "cuisineGroup": "카페·디저트",
-   "summary": "서울의 카페·디저트. 블루리본 2개.",
+   "summary": "강남구의 카페·디저트. 블루리본 2개.",
    "tags": [
     "데이트"
    ],
-   "address": null,
+   "address": "서울 강남구 언주로168길 6-7",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "070-4323-4355",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -28768,20 +28682,20 @@
    "id": "aw-7401c7ef",
    "name": "스위트에삐",
    "region": "서울",
-   "area": "",
-   "subRegion": "",
+   "area": "강남구",
+   "subRegion": "강남구",
    "cuisine": "카페·디저트",
    "cuisineGroup": "카페·디저트",
-   "summary": "서울의 카페·디저트. 블루리본 2개.",
+   "summary": "강남구의 카페·디저트. 블루리본 2개.",
    "tags": [
     "데이트"
    ],
-   "address": null,
+   "address": "서울 강남구 선릉로64길 23",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "02-419-3276",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -29980,20 +29894,20 @@
    "id": "aw-37333481",
    "name": "어니언(안국점)",
    "region": "서울",
-   "area": "",
-   "subRegion": "",
+   "area": "종로구",
+   "subRegion": "종로구",
    "cuisine": "카페·디저트",
    "cuisineGroup": "카페·디저트",
-   "summary": "서울의 카페·디저트. 블루리본 2개.",
+   "summary": "종로구의 카페·디저트. 블루리본 2개.",
    "tags": [
     "데이트"
    ],
-   "address": null,
+   "address": "서울 종로구 계동길 5",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "070-7543-2123",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -33209,73 +33123,35 @@
    "region": "대구",
    "area": "수성구",
    "subRegion": "수성구",
-   "cuisine": "푸드코트",
-   "cuisineGroup": "기타",
-   "summary": "대구 수성구의 푸드코트. 블루리본 2개.",
+   "cuisine": "이탈리안",
+   "cuisineGroup": "양식",
+   "summary": "대구 수성구의 이탈리안 파인다이닝. 블루리본 2개.",
    "tags": [
     "모임"
    ],
-   "address": "서울 강남구 도산대로 442 지하1층",
-   "hours": "매일 10:30~22:00",
-   "breakTime": "브레이크 타임 15:00~17:00",
-   "lastOrder": null,
+   "address": "대구 수성구 무학로11길 10 1층",
+   "hours": "11:30~22:00 (브레이크 15:00~17:00) (라스트오더 21:30)",
+   "breakTime": "15:00~17:00",
+   "lastOrder": "21:30",
    "closedDays": "명절 당일 휴무",
-   "phone": "02-6947-1251",
-   "priceRange": "1.5만원~3.3만원",
+   "phone": "0507-1430-8035",
+   "priceRange": "5.5만원~11만원",
    "signatureMenus": [
     {
-     "name": "SIGNATURE COMBO",
-     "price": "33,000원",
-     "note": "시그니처 메인메뉴 1종과 사이드메뉴 2가지를 즐길 수 있는 콤보"
+     "name": "점심코스",
+     "price": "55,000원"
     },
     {
-     "name": "TWELVE COMBO",
-     "price": "28,000원",
-     "note": "트웰브 메인메뉴 1종과 사이드메뉴 2종을 같이 즐길 수 있는 콤보"
+     "name": "저녁코스",
+     "price": "95,000원"
     },
     {
-     "name": "SALAD COMBO",
-     "price": "26,000원",
-     "note": "트웰브 샐러드 3종을 함께 즐길 수 있는 콤보"
-    },
-    {
-     "name": "SANDWICH COMBO",
-     "price": "19,000원",
-     "note": "트웰브 화덕브레드와 사이드 2종을 나만의 샌드위치로 즐길 수 있는 콤보"
-    },
-    {
-     "name": "UNAGIROLL",
-     "price": "23,000원",
-     "note": "부드러운 장어와 신선한 재료가 어우러진 여름시즌 스페셜 롤"
-    },
-    {
-     "name": "MARGHERITA",
-     "price": "15,000원",
-     "note": "바질, 토마토 소스, 모짜렐라, 그라나 파다노"
-    },
-    {
-     "name": "DIAVOLA",
-     "price": "17,000원",
-     "note": "닭가슴살, 스파이시 소스, 쪽파, 모짜렐라"
-    },
-    {
-     "name": "QUATTRO FORMAGGI",
-     "price": "17,000원",
-     "note": "모짜렐라, 탈레지오, 크림치즈, 그라나 파다노"
-    },
-    {
-     "name": "ARUGULA PROSCIUTTO",
-     "price": "21,000원",
-     "note": "루꼴라, 프로슈토, 토마토소스, 모짜렐라, 그라나 파다노"
-    },
-    {
-     "name": "ITALIAN PANOUZZO",
-     "price": "17,000원",
-     "note": "이탈리안 화덕샌드위치\n터키햄, 토마토, 오렌지마멀레이드, 피스타치오, 리코타, 그라나파다노"
+     "name": "비건코스",
+     "price": "110,000원"
     }
    ],
-   "parking": "발렛파킹",
-   "reservation": "예약 가능",
+   "parking": null,
+   "reservation": null,
    "rating": null,
    "reviewCount": null,
    "ratingSource": null,
@@ -33312,8 +33188,8 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
-   "naverMapUrl": "https://map.naver.com/p/entry/place/2061599158",
+   "lastChecked": "2026-12-26",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8A%B8%EC%9B%B0%EB%B8%8C%ED%82%A4%EC%B9%9C%20%EC%88%98%EC%84%B1%EA%B5%AC",
    "provenance": {
     "origin": "verified-awards",
     "basis": [
@@ -33553,20 +33429,20 @@
    "id": "aw-6883f15b",
    "name": "펠트커피(청계천점)",
    "region": "서울",
-   "area": "",
-   "subRegion": "",
+   "area": "중구",
+   "subRegion": "중구",
    "cuisine": "카페·디저트",
    "cuisineGroup": "카페·디저트",
-   "summary": "서울의 카페·디저트. 블루리본 2개.",
+   "summary": "중구의 카페·디저트. 블루리본 2개.",
    "tags": [
     "데이트"
    ],
-   "address": null,
+   "address": "서울 중구 청계천로 14 한국정보화진흥원 1층",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
+   "phone": "02-3789-5946",
    "priceRange": null,
    "signatureMenus": [],
    "parking": null,
@@ -35343,23 +35219,47 @@
     "데이트",
     "특별한 날"
    ],
-   "address": "부산 중구 충장대로5번길 46 1층",
-   "hours": "월~목 11:30~21:30 (브레이크 14:30~16:30) (라스트오더 20:30) / 금 11:30~19:30 / 토 11:00~19:00 (라스트오더 18:00) / 일 휴무",
-   "breakTime": "14:30~16:30",
-   "lastOrder": "토 18:00 / 월~목 20:30",
-   "closedDays": "매주 일요일 휴무",
-   "phone": "051-463-2277",
-   "priceRange": "3.3만원",
+   "address": "서울 중구 을지로 30 롯데호텔 서울 본관 38층",
+   "hours": "11:30~14:30 / 18:00~22:00 (라스트오더 13:30, 20:30)",
+   "breakTime": null,
+   "lastOrder": "13:30 / 20:30",
+   "closedDays": "연중무휴",
+   "phone": "02-317-7061",
+   "priceRange": "16만원~33만원",
    "signatureMenus": [
     {
-     "name": "샤브샤브",
-     "price": "33,000원"
+     "name": "점심코스 무궁화",
+     "price": "160,000원"
+    },
+    {
+     "name": "점심코스 금강",
+     "price": "170,000원"
+    },
+    {
+     "name": "점심코스 태백",
+     "price": "195,000원"
+    },
+    {
+     "name": "점심코스 백록",
+     "price": "240,000원"
+    },
+    {
+     "name": "저녁코스 태백",
+     "price": "195,000원"
+    },
+    {
+     "name": "저녁코스 백록",
+     "price": "240,000원"
+    },
+    {
+     "name": "저녁코스 무궁화",
+     "price": "330,000원"
     }
    ],
-   "parking": null,
+   "parking": "발렛파킹",
    "reservation": null,
    "rating": null,
-   "reviewCount": 83,
+   "reviewCount": null,
    "ratingSource": null,
    "ratingCheckedAt": null,
    "awards": [
@@ -35398,8 +35298,8 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
-   "naverMapUrl": "https://map.naver.com/p/entry/place/1734945564",
+   "lastChecked": "2026-12-26",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AC%B4%EA%B6%81%ED%99%94%20%EC%A4%91%EA%B5%AC",
    "provenance": {
     "origin": "verified-awards",
     "basis": [
@@ -35411,41 +35311,37 @@
    "id": "aw-3628441b",
    "name": "계월곰탕",
    "region": "서울",
-   "area": "대구",
-   "subRegion": "대구",
-   "cuisine": "닭요리",
-   "cuisineGroup": "기타",
-   "summary": "대구의 닭요리. 미쉐린 빕 구르망.",
+   "area": "성동구",
+   "subRegion": "성동구",
+   "cuisine": "닭곰탕",
+   "cuisineGroup": "면·국밥",
+   "summary": "성동구의 닭곰탕. 미쉐린 빕 구르망.",
    "tags": [
     "가성비"
    ],
-   "address": "대구 중구 달구벌대로 2077 B1",
-   "hours": null,
-   "breakTime": null,
+   "address": "서울 성동구 성덕정3길 8 1층",
+   "hours": "11:00~21:00 (브레이크 15:00~17:00)",
+   "breakTime": "15:00~17:00",
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
-   "priceRange": "1.1만원~1.4만원",
+   "phone": "0507-1362-0327",
+   "priceRange": null,
    "signatureMenus": [
     {
      "name": "백곰탕",
-     "price": "11,000원"
+     "price": null
     },
     {
-     "name": "백칼국수",
-     "price": "11,000원"
+     "name": "홍곰탕",
+     "price": null
     },
     {
-     "name": "닭만둣국",
-     "price": "14,000원"
+     "name": "닭무침",
+     "price": null
     },
     {
-     "name": "들기름막국수",
-     "price": "12,000원"
-    },
-    {
-     "name": "비빔막국수",
-     "price": "12,000원"
+     "name": "닭수육",
+     "price": null
     }
    ],
    "parking": null,
@@ -35486,8 +35382,8 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
-   "naverMapUrl": "https://map.naver.com/p/entry/place/1392901045",
+   "lastChecked": "2026-12-26",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B3%84%EC%9B%94%EA%B3%B0%ED%83%95%20%EC%84%B1%EB%8F%99%EA%B5%AC",
    "provenance": {
     "origin": "verified-awards",
     "basis": [
@@ -35895,12 +35791,12 @@
   {
    "id": "aw-751cd3ac",
    "name": "담미옥",
-   "region": "서울",
+   "region": "부산",
    "area": "중구",
    "subRegion": "중구",
    "cuisine": "냉면",
    "cuisineGroup": "면·국밥",
-   "summary": "중구의 냉면. 미쉐린 빕 구르망.",
+   "summary": "부산 중구의 냉면. 미쉐린 빕 구르망.",
    "tags": [
     "혼밥",
     "가성비"
@@ -36002,7 +35898,7 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "naverMapUrl": "https://map.naver.com/p/entry/place/1320602526",
    "provenance": {
     "origin": "verified-awards",
@@ -37146,67 +37042,26 @@
    "id": "aw-2757a46e",
    "name": "정육면체",
    "region": "서울",
-   "area": "제주시",
-   "subRegion": "제주시",
-   "cuisine": "아시아음식",
-   "cuisineGroup": "기타",
-   "summary": "제주시의 아시아음식. 미쉐린 빕 구르망.",
+   "area": "서대문구",
+   "subRegion": "서대문구",
+   "cuisine": "중식",
+   "cuisineGroup": "중식·아시안",
+   "summary": "서대문구의 중식. 미쉐린 빕 구르망.",
    "tags": [
     "가성비"
    ],
-   "address": "제주 제주시 구좌읍 동복로 68-1 1층",
-   "hours": "월 10:00~22:00 / 화~일 휴무",
+   "address": "서울 서대문구 연세로5다길 22-8 1층",
+   "hours": null,
    "breakTime": null,
    "lastOrder": null,
-   "closedDays": "화~일요일 휴무",
-   "phone": "0507-1308-3819",
-   "priceRange": "4,500원~13,000원",
-   "signatureMenus": [
-    {
-     "name": "홍탕육면",
-     "price": "12,500원",
-     "note": "양지와 사태, 스지를 푹 고아 낸 육수에 두툼한 고기를 듬뿍 올린 얼큰한 국물의 면 요리"
-    },
-    {
-     "name": "백탕육면",
-     "price": "12,000원",
-     "note": "양지와 사태, 스지를 푹 고아 낸 육수에 두툼한 고기를 듬뿍 올린 담백한 국물의 면 요리"
-    },
-    {
-     "name": "탄탄면",
-     "price": "13,000원",
-     "note": "향신료와 특제 소스, 라유를 비벼 먹는 고소하고 매콤한 국물 없는 비빔면"
-    },
-    {
-     "name": "청아한면",
-     "price": "13,000원",
-     "note": "고수 소스와 수란, 삼겹살 튀김, 각종 채소와 함께 비벼 먹는 향긋한 풍미의 차가운 비빔면"
-    },
-    {
-     "name": "마라새우면",
-     "price": "13,000원",
-     "note": "특제 마라 소스에 새우, 버섯, 연두부를 함께 비벼 먹는 얼얼한 중독성 있는 비빔면"
-    },
-    {
-     "name": "초유린기(大)",
-     "price": "12,000원",
-     "note": "부드럽고 촉촉한 새콤단짠 닭가슴살 유린기\n(사이드, 1인 1메뉴 이상 주문 시 주문)"
-    },
-    {
-     "name": "초유린기(小)",
-     "price": "4,500원",
-     "note": "부드럽고 촉촉한 새콤단짠 닭가슴살 유린기\n(사이드, 1인 1메뉴 이상 주문 시 주문 가능)"
-    },
-    {
-     "name": "미니덮밥",
-     "price": "4,500원",
-     "note": "다진 고기와 라유를 섞어 만든 민찌를 올린 덮밥\n(1인 1메뉴 이상 주문 시 주문 가능)"
-    }
-   ],
-   "parking": "주차 가능",
-   "reservation": "예약 가능",
+   "closedDays": null,
+   "phone": "070-4179-3819",
+   "priceRange": null,
+   "signatureMenus": [],
+   "parking": null,
+   "reservation": null,
    "rating": null,
-   "reviewCount": 235,
+   "reviewCount": null,
    "ratingSource": null,
    "ratingCheckedAt": null,
    "awards": [
@@ -37242,8 +37097,8 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
-   "naverMapUrl": "https://map.naver.com/p/entry/place/2023914344",
+   "lastChecked": "2026-12-26",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%95%EC%9C%A1%EB%A9%B4%EC%B2%B4%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC",
    "provenance": {
     "origin": "verified-awards",
     "basis": [
@@ -37646,7 +37501,7 @@
    ],
    "parking": null,
    "reservation": null,
-   "rating": 4.0,
+   "rating": 4,
    "reviewCount": 4352,
    "ratingSource": "네이버지도",
    "ratingCheckedAt": "2026-12-25",
@@ -37921,76 +37776,25 @@
    "id": "aw-032af69b",
    "name": "묘미",
    "region": "서울",
-   "area": "유성구",
-   "subRegion": "유성구",
-   "cuisine": "일식당",
-   "cuisineGroup": "일식",
-   "summary": "유성구의 일식당. 미쉐린 1스타.",
+   "area": "종로구",
+   "subRegion": "종로구",
+   "cuisine": "이노베이티브 한식",
+   "cuisineGroup": "한식",
+   "summary": "종로구의 이노베이티브 한식. 미쉐린 1스타.",
    "tags": [
     "데이트",
     "특별한 날"
    ],
-   "address": "대전 유성구 학하서로121번길 45-17 1층 102호",
-   "hours": "월~목 11:00~19:00(브레이크 14:00~16:30) / 금~일 휴무",
-   "breakTime": "14:00~16:30",
+   "address": "서울 종로구 율곡로 83 아라리오 스페이스 5층",
+   "hours": null,
+   "breakTime": null,
    "lastOrder": null,
-   "closedDays": "금~일요일 휴무",
-   "phone": "0507-1489-8939",
-   "priceRange": "8,500원~9,900원",
-   "signatureMenus": [
-    {
-     "name": "육쌈 비빔모밀",
-     "price": "9,500원",
-     "note": "매콤달콤한 특제 양념으로 100% 들기름을 사용하고, 김가루.상추.반숙란.숯불고기로 토핑"
-    },
-    {
-     "name": "살얼음 냉소바",
-     "price": "8,500원",
-     "note": "담백하고 깔끔한 육수에 김가루.레몬.무즙.반숙란.와사비로 토핑"
-    },
-    {
-     "name": "육회덮밥",
-     "price": "9,500원",
-     "note": "수제 고추장 양념으로 버무린 육회와 상추.김가루.날계란으로 토핑"
-    },
-    {
-     "name": "치킨카츠덮밥",
-     "price": "9,500원",
-     "note": "순살닭다리살을 바삭하게 튀긴 치킨카츠(에그스크램블,어니언소스,치킨양념소스)"
-    },
-    {
-     "name": "불닭에그덮밥",
-     "price": "8,900원",
-     "note": "순살닭다리살을 불닭소스에 매콤하게 볶아 체다치즈,에그스크램블,김가루로 토핑"
-    },
-    {
-     "name": "스테이크덮밥",
-     "price": "9,900원",
-     "note": "스테이크 솔트를 뿌려 구워낸 부채살로 양파절임슬라이스,숙주로 토핑"
-    },
-    {
-     "name": "생연어덮밥",
-     "price": "9,900원",
-     "note": "생연어,양파절임슬라이스로 토핑"
-    },
-    {
-     "name": "직화대창곱창덮밥",
-     "price": "8,900원",
-     "note": "불맛을 더한 매콤한 고추장 양념에 손질 대창/곱창을 볶아 양파절임슬라이스,숙주,날계란 토핑"
-    },
-    {
-     "name": "포크갈비덮밥",
-     "price": "8,500원",
-     "note": "단짠 갈비소스로 볶아낸 돼지 목살로 양파절임슬라이스,숙주로 토핑"
-    },
-    {
-     "name": "우삼겹덮밥",
-     "price": "8,500원",
-     "note": "단짠 소스로 볶아낸 쫄깃야들 우삼겹으로 양파절임슬라이스,숙주,날계란으로 토핑"
-    }
-   ],
-   "parking": "주차 가능",
-   "reservation": "예약 가능",
+   "closedDays": null,
+   "phone": "02-515-8088",
+   "priceRange": null,
+   "signatureMenus": [],
+   "parking": null,
+   "reservation": null,
    "rating": null,
    "reviewCount": null,
    "ratingSource": null,
@@ -38030,8 +37834,8 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
-   "naverMapUrl": "https://map.naver.com/p/entry/place/1322562933",
+   "lastChecked": "2026-12-26",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AC%98%EB%AF%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
    "provenance": {
     "origin": "verified-awards",
     "basis": [
@@ -38404,68 +38208,27 @@
    "id": "aw-c4dfdc63",
    "name": "떼레노",
    "region": "서울",
-   "area": "동구",
-   "subRegion": "동구",
+   "area": "종로구",
+   "subRegion": "종로구",
    "cuisine": "스페인음식",
    "cuisineGroup": "양식",
-   "summary": "동구의 스페인음식. 미쉐린 1스타.",
+   "summary": "종로구의 스페인음식. 미쉐린 1스타.",
    "tags": [
     "데이트",
     "특별한 날"
    ],
-   "address": "대전 동구 대동천좌안5길 31",
-   "hours": "매일 11:30~21:30 (브레이크 15:00~17:00)",
-   "breakTime": "15:00~17:00",
+   "address": "서울 종로구 북촌로 69 1층",
+   "hours": null,
+   "breakTime": null,
    "lastOrder": null,
    "closedDays": null,
-   "phone": null,
-   "priceRange": "1.2만원~2.3만원",
-   "signatureMenus": [
-    {
-     "name": "하몽 크로켓",
-     "price": "12,000원"
-    },
-    {
-     "name": "토마토스튜",
-     "price": "13,000원"
-    },
-    {
-     "name": "숯에 구운 홍합",
-     "price": "13,000원"
-    },
-    {
-     "name": "숯에 구운 방울다다기, 머스터드크림",
-     "price": "15,000원"
-    },
-    {
-     "name": "엠파나다와 우유 에멀젼",
-     "price": "16,000원"
-    },
-    {
-     "name": "포트와인에 큐어링한 연어",
-     "price": "18,000원"
-    },
-    {
-     "name": "굴, 마늘콩피",
-     "price": "19,000원"
-    },
-    {
-     "name": "숯에 구운 닭과 채소",
-     "price": "19,000원"
-    },
-    {
-     "name": "브레이징항 소 볼살",
-     "price": "20,000원"
-    },
-    {
-     "name": "갈리시아식 문어",
-     "price": "23,000원"
-    }
-   ],
-   "parking": "주차 가능",
-   "reservation": "예약 가능",
+   "phone": "02-332-5525",
+   "priceRange": null,
+   "signatureMenus": [],
+   "parking": null,
+   "reservation": null,
    "rating": null,
-   "reviewCount": 32,
+   "reviewCount": null,
    "ratingSource": null,
    "ratingCheckedAt": null,
    "awards": [
@@ -38502,8 +38265,8 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
-   "naverMapUrl": "https://map.naver.com/p/entry/place/2005843612",
+   "lastChecked": "2026-12-26",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%96%BC%EB%A0%88%EB%85%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
    "provenance": {
     "origin": "verified-awards",
     "basis": [
@@ -39524,59 +39287,22 @@
    "id": "aw-3ac8a205",
    "name": "오통영",
    "region": "서울",
-   "area": "통영시",
-   "subRegion": "통영시",
+   "area": "강남구",
+   "subRegion": "강남구",
    "cuisine": "한식",
    "cuisineGroup": "한식",
-   "summary": "통영시의 한식. 미쉐린 빕 구르망.",
+   "summary": "강남구의 한식. 미쉐린 빕 구르망.",
    "tags": [
     "가성비"
    ],
-   "address": "경남 통영시 항남2길 15-12 1층",
-   "hours": "매일 16:30~02:00 (다음날) (라스트오더 01:30)",
-   "breakTime": null,
-   "lastOrder": "01:30",
+   "address": "서울 강남구 선릉로158길 10 지하2층",
+   "hours": "월~토 11:30~23:00 / 일 11:30~22:00 (브레이크 15:00~17:00)",
+   "breakTime": "15:00~17:00",
+   "lastOrder": null,
    "closedDays": null,
-   "phone": "0507-1316-7723",
-   "priceRange": "1만원~7만원",
-   "signatureMenus": [
-    {
-     "name": "닭발",
-     "price": "20,000원"
-    },
-    {
-     "name": "산낙지",
-     "price": "가격 변동"
-    },
-    {
-     "name": "곰장어 특대",
-     "price": "70,000원"
-    },
-    {
-     "name": "곰장어 대",
-     "price": "60,000원"
-    },
-    {
-     "name": "곰장어 중",
-     "price": "50,000원"
-    },
-    {
-     "name": "감자탕 대",
-     "price": "42,000원"
-    },
-    {
-     "name": "부대찌개 대",
-     "price": "40,000원"
-    },
-    {
-     "name": "뼈추가",
-     "price": "15,000원"
-    },
-    {
-     "name": "햄소시지",
-     "price": "10,000원"
-    }
-   ],
+   "phone": "02-544-2377",
+   "priceRange": null,
+   "signatureMenus": [],
    "parking": null,
    "reservation": null,
    "rating": null,
@@ -39615,8 +39341,8 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
-   "naverMapUrl": "https://map.naver.com/p/entry/place/1219890277",
+   "lastChecked": "2026-12-26",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A4%ED%86%B5%EC%98%81%20%EA%B0%95%EB%82%A8%EA%B5%AC",
    "provenance": {
     "origin": "verified-awards",
     "basis": [
@@ -40499,7 +40225,7 @@
    ],
    "parking": "주차 가능",
    "reservation": null,
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 271,
    "ratingSource": "네이버지도",
    "ratingCheckedAt": "2026-12-25",
@@ -42697,7 +42423,7 @@
    ],
    "parking": "주차 가능",
    "reservation": "예약 가능",
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 23,
    "ratingSource": "네이버지도",
    "ratingCheckedAt": "2026-12-25",
@@ -45252,7 +44978,7 @@
    "tags": [
     "데이트"
    ],
-   "address": "전남광주 여수시 돌산읍 무술목길 12-8 1층",
+   "address": "전남 여수시 돌산읍 무술목길 12-8 1층",
    "hours": "매일 10:00~18:00 (라스트오더 17:30)",
    "breakTime": null,
    "lastOrder": "17:30",
@@ -45368,7 +45094,7 @@
    "tags": [
     "혼밥"
    ],
-   "address": "전남광주 여수시 통제영5길 10-4 1층 바다김밥 중앙본점",
+   "address": "전남 여수시 통제영5길 10-4 1층 바다김밥 중앙본점",
    "hours": "매일 08:00~20:00 (라스트오더 19:00)",
    "breakTime": null,
    "lastOrder": "19:00",
@@ -45477,7 +45203,7 @@
    "tags": [
     "혼밥"
    ],
-   "address": "전남광주 여수시 중앙로 77",
+   "address": "전남 여수시 중앙로 77",
    "hours": "매일 10:00~21:00 (라스트오더 20:50)",
    "breakTime": null,
    "lastOrder": "20:50",
@@ -45561,7 +45287,7 @@
   {
    "id": "aw-97292c2d",
    "name": "영읍식광",
-   "region": "전남",
+   "region": "광주",
    "area": "광산구",
    "subRegion": "광산구",
    "cuisine": "중식당",
@@ -45570,7 +45296,7 @@
    "tags": [
     "모임"
    ],
-   "address": "전남광주 광산구 어등대로 420-1 1층",
+   "address": "광주 광산구 어등대로 420-1 1층",
    "hours": "매일 11:00~15:00",
    "breakTime": null,
    "lastOrder": null,
@@ -45640,7 +45366,7 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "naverMapUrl": "https://map.naver.com/p/entry/place/2003135717",
    "provenance": {
     "origin": "verified-awards",
@@ -45652,12 +45378,12 @@
   {
    "id": "aw-8811b9ee",
    "name": "종가집식당",
-   "region": "전남",
-   "area": "목포시",
-   "subRegion": "목포시",
+   "region": "충북",
+   "area": "보은군",
+   "subRegion": "보은군",
    "cuisine": "한식",
    "cuisineGroup": "한식",
-   "summary": "목포시의 한식. 맛있겠다 Yummy 소개. 네이버 평점 4.7(리뷰 343).",
+   "summary": "보은군의 한식. 맛있겠다 Yummy 소개. 네이버 평점 4.7(리뷰 343).",
    "tags": [
     "모임"
    ],
@@ -45753,7 +45479,7 @@
    "crossVerifiedCount": 1,
    "status": "영업 중",
    "statusCheckedAt": "2026-12-25",
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "naverMapUrl": "https://map.naver.com/p/entry/place/1207851578",
    "provenance": {
     "origin": "verified-awards",
@@ -45774,7 +45500,7 @@
    "tags": [
     "모임"
    ],
-   "address": "전남광주 여수시 동문로 129-1",
+   "address": "전남 여수시 동문로 129-1",
    "hours": "월~목 07:00~20:00 (라스트오더 19:30) / 금 07:00~20:00 / 토~일 07:00~20:00 (라스트오더 19:30)",
    "breakTime": null,
    "lastOrder": "19:30",
@@ -45891,7 +45617,7 @@
    "tags": [
     "모임"
    ],
-   "address": "전남광주 강진군 병영면 병영성로 92",
+   "address": "전남 강진군 병영면 병영성로 92",
    "hours": "화~일 11:00~19:00 (브레이크 15:00~17:00) / 월 휴무",
    "breakTime": "15:00~17:00",
    "lastOrder": null,
@@ -46013,7 +45739,7 @@
    "tags": [
     "모임"
    ],
-   "address": "전남광주 여수시 봉산남3길 23-17",
+   "address": "전남 여수시 봉산남3길 23-17",
    "hours": "매일 10:00~20:30 (라스트오더 19:30)",
    "breakTime": null,
    "lastOrder": "19:30",
@@ -46116,7 +45842,7 @@
    "tags": [
     "모임"
    ],
-   "address": "전남광주 광양시 광양읍 서천1길 57 연화랑",
+   "address": "전남 광양시 광양읍 서천1길 57 연화랑",
    "hours": "화~목 11:30~15:00 (라스트오더 14:30) / 토~일 11:30~15:00 (라스트오더 14:30) / 월 휴무",
    "breakTime": null,
    "lastOrder": "14:30",
@@ -46204,7 +45930,7 @@
    "tags": [
     "모임"
    ],
-   "address": "전남광주 함평군 함평읍 시장길 96",
+   "address": "전남 함평군 함평읍 시장길 96",
    "hours": "월~목 10:00~20:00 (라스트오더 19:20) / 금 10:00~19:20 / 토~일 10:00~20:00 (라스트오더 19:20)",
    "breakTime": null,
    "lastOrder": "19:20",
@@ -46328,7 +46054,7 @@
    "tags": [
     "모임"
    ],
-   "address": "전남광주 목포시 하당로30번길 9",
+   "address": "전남 목포시 하당로30번길 9",
    "hours": "월 11:00~21:00 (브레이크 15:00~17:00) (라스트오더 20:00) / 수~일 11:00~21:00 (브레이크 15:00~17:00) (라스트오더 20:00) / 화 휴무",
    "breakTime": "15:00~17:00",
    "lastOrder": "20:00",
@@ -47254,7 +46980,7 @@
    ],
    "parking": null,
    "reservation": null,
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 498,
    "ratingSource": "네이버지도",
    "ratingCheckedAt": "2026-12-25",
@@ -49541,7 +49267,7 @@
    ],
    "parking": null,
    "reservation": "예약 가능",
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 6144,
    "ratingSource": "네이버지도",
    "ratingCheckedAt": "2026-12-25",
@@ -49664,7 +49390,7 @@
    ],
    "parking": "발렛파킹",
    "reservation": null,
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 1033,
    "ratingSource": "네이버지도",
    "ratingCheckedAt": "2026-12-25",
@@ -62066,7 +61792,7 @@
    "signatureMenus": [],
    "parking": null,
    "reservation": null,
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 145,
    "ratingSource": "네이버지도",
    "ratingCheckedAt": "2026-12-26",
@@ -62120,7 +61846,7 @@
    "tags": [
     "혼밥"
    ],
-   "address": "전남광주 목포시 영산로73번길 1-1",
+   "address": "전남 목포시 영산로73번길 1-1",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
@@ -66786,11 +66512,11 @@
    "id": "br-ccc03178",
    "name": "뇨끼 온 떨스데이",
    "region": "세종",
-   "area": "603동",
-   "subRegion": "603동",
+   "area": "나성동",
+   "subRegion": "나성동",
    "cuisine": "이탈리아음식",
    "cuisineGroup": "양식",
-   "summary": "세종 603동 이탈리아음식 · 세종사랑맛집 선정",
+   "summary": "세종 나성동 이탈리아음식 · 세종사랑맛집 선정",
    "tags": [
     "데이트"
    ],
@@ -69262,11 +68988,11 @@
    "id": "br-901ee6b9",
    "name": "힛유어텅",
    "region": "세종",
-   "area": "1419동",
-   "subRegion": "1419동",
+   "area": "새롬동",
+   "subRegion": "새롬동",
    "cuisine": "양식",
    "cuisineGroup": "양식",
-   "summary": "세종 1419동 양식 · 세종사랑맛집 선정",
+   "summary": "세종 새롬동 양식 · 세종사랑맛집 선정",
    "tags": [
     "데이트"
    ],
@@ -72296,11 +72022,11 @@
    "id": "br-cd2f4eaa",
    "name": "라운지 46",
    "region": "세종",
-   "area": "601동",
-   "subRegion": "601동",
+   "area": "나성동",
+   "subRegion": "나성동",
    "cuisine": "칵테일바",
    "cuisineGroup": "주점",
-   "summary": "세종 601동 칵테일바 · 서부내륙권 맛집 선정",
+   "summary": "세종 나성동 칵테일바 · 서부내륙권 맛집 선정",
    "tags": [
     "모임"
    ],
@@ -73520,7 +73246,7 @@
    "tags": [
     "데이트"
    ],
-   "address": "전남광주 동구 백서로153번길 6",
+   "address": "광주 동구 백서로153번길 6",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
@@ -73584,7 +73310,7 @@
    "tags": [
     "데이트"
    ],
-   "address": "전남광주 동구 구성로194번길 15-4 1층",
+   "address": "광주 동구 구성로194번길 15-4 1층",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
@@ -73648,7 +73374,7 @@
    "tags": [
     "노포"
    ],
-   "address": "전남광주 서구 상무자유로 174 2층",
+   "address": "광주 서구 상무자유로 174 2층",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
@@ -73712,7 +73438,7 @@
    "tags": [
     "데이트"
    ],
-   "address": "전남광주 북구 우치로64번길 55",
+   "address": "광주 북구 우치로64번길 55",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
@@ -73722,7 +73448,7 @@
    "signatureMenus": [],
    "parking": null,
    "reservation": null,
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 372,
    "ratingSource": "네이버지도",
    "ratingCheckedAt": "2026-12-26",
@@ -73776,7 +73502,7 @@
    "tags": [
     "노포"
    ],
-   "address": "전남광주 광산구 광산로29번길 6 화정떡갈비",
+   "address": "광주 광산구 광산로29번길 6 화정떡갈비",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
@@ -73840,7 +73566,7 @@
    "tags": [
     "노포"
    ],
-   "address": "전남광주 광산구 목련로394번길 9-13",
+   "address": "광주 광산구 목련로394번길 9-13",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
@@ -73904,7 +73630,7 @@
    "tags": [
     "데이트"
    ],
-   "address": "전남광주 광산구 임방울대로 360",
+   "address": "광주 광산구 임방울대로 360",
    "hours": null,
    "breakTime": null,
    "lastOrder": null,
@@ -76170,7 +75896,7 @@
    "signatureMenus": [],
    "parking": null,
    "reservation": null,
-   "rating": 5.0,
+   "rating": 5,
    "reviewCount": 60,
    "ratingSource": "네이버지도",
    "ratingCheckedAt": "2026-12-26",

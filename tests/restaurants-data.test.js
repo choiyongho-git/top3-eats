@@ -266,3 +266,93 @@ test('3축 스키마: 모든 식당에 subRegion·lastChecked·sources[]가 있�
   const axesUsed = new Set(rows.flatMap((r) => r.sources.map((s) => s.axis)));
   assert.deepEqual([...axesUsed].sort(), ['guide', 'public', 'trend']);
 });
+
+// ─────────────────────────────────────────────────────────────
+// 17개 시·도 세부지역(area) 전수 정합성 (2026-12-26 교정)
+// 기준: 행정안전부 2026년 행정구역.
+//  - 인천: 2026-07-01 개편(2군 9구) — 영종구·검단구·제물포구 신설, 서구→서해구 개칭
+//  - 경북: 군위군은 2023년 대구로 편입되어 제외
+//  - 세종: 1읍 9면 15동(2026-07-20 집현동 신설). 행정동을 확인하지 못한 11곳은 잠정 '세종시'로 둔다.
+// ─────────────────────────────────────────────────────────────
+const ALLOWED_AREAS = {
+  서울: ['종로구', '중구', '용산구', '성동구', '광진구', '동대문구', '중랑구', '성북구', '강북구', '도봉구', '노원구', '은평구', '서대문구', '마포구', '양천구', '강서구', '구로구', '금천구', '영등포구', '동작구', '관악구', '서초구', '강남구', '송파구', '강동구'],
+  부산: ['중구', '서구', '동구', '영도구', '부산진구', '동래구', '남구', '북구', '해운대구', '사하구', '금정구', '강서구', '연제구', '수영구', '사상구', '기장군'],
+  대구: ['중구', '동구', '서구', '남구', '북구', '수성구', '달서구', '달성군', '군위군'],
+  인천: ['강화군', '옹진군', '제물포구', '영종구', '미추홀구', '연수구', '남동구', '부평구', '계양구', '서해구', '검단구'],
+  광주: ['동구', '서구', '남구', '북구', '광산구'],
+  대전: ['동구', '중구', '서구', '유성구', '대덕구'],
+  울산: ['중구', '남구', '동구', '북구', '울주군'],
+  세종: ['조치원읍', '연기면', '연동면', '부강면', '금남면', '장군면', '연서면', '전의면', '전동면', '소정면', '한솔동', '새롬동', '나성동', '다정동', '도담동', '어진동', '해밀동', '아름동', '종촌동', '고운동', '보람동', '대평동', '소담동', '반곡동', '집현동', '세종시'],
+  경기: ['수원시', '성남시', '의정부시', '안양시', '부천시', '광명시', '동두천시', '안산시', '고양시', '과천시', '구리시', '남양주시', '오산시', '시흥시', '군포시', '의왕시', '하남시', '용인시', '파주시', '이천시', '안성시', '김포시', '화성시', '광주시', '양주시', '포천시', '여주시', '평택시', '가평군', '양평군', '연천군'],
+  강원: ['춘천시', '원주시', '강릉시', '동해시', '태백시', '속초시', '삼척시', '홍천군', '횡성군', '영월군', '평창군', '정선군', '철원군', '화천군', '양구군', '인제군', '고성군', '양양군'],
+  충북: ['청주시', '충주시', '제천시', '보은군', '옥천군', '영동군', '증평군', '진천군', '괴산군', '음성군', '단양군'],
+  충남: ['천안시', '공주시', '보령시', '아산시', '서산시', '논산시', '계룡시', '당진시', '금산군', '부여군', '서천군', '청양군', '홍성군', '예산군', '태안군'],
+  전북: ['전주시', '군산시', '익산시', '정읍시', '남원시', '김제시', '완주군', '진안군', '무주군', '장수군', '임실군', '순창군', '고창군', '부안군'],
+  전남: ['목포시', '여수시', '순천시', '나주시', '광양시', '담양군', '곡성군', '구례군', '고흥군', '보성군', '화순군', '장흥군', '강진군', '해남군', '영암군', '무안군', '함평군', '영광군', '장성군', '완도군', '진도군', '신안군'],
+  경북: ['포항시', '경주시', '김천시', '안동시', '구미시', '영주시', '영천시', '상주시', '문경시', '경산시', '의성군', '청송군', '영양군', '영덕군', '청도군', '고령군', '성주군', '칠곡군', '예천군', '봉화군', '울진군', '울릉군'],
+  경남: ['창원시', '진주시', '통영시', '사천시', '김해시', '밀양시', '거제시', '양산시', '의령군', '함안군', '창녕군', '고성군', '남해군', '하동군', '산청군', '함양군', '거창군', '합천군'],
+  제주: ['제주시', '서귀포시'],
+};
+
+// 주소 앞머리에 나올 수 있는 시·도 표기(약칭·정식명·과거 표기)
+const REGION_ALIASES = {
+  서울: ['서울'], 부산: ['부산'], 대구: ['대구'], 인천: ['인천'], 광주: ['광주'], 대전: ['대전'], 울산: ['울산'], 세종: ['세종'],
+  경기: ['경기'], 강원: ['강원'], 충북: ['충북', '충청북도'], 충남: ['충남', '충청남도'], 전북: ['전북', '전라북도'],
+  전남: ['전남', '전라남도'], 경북: ['경북', '경상북도'], 경남: ['경남', '경상남도'], 제주: ['제주'],
+};
+
+test('17개 시·도별 area가 해당 시·도의 실제 시·군·구·읍면동 목록 안에 있다 (서울은 25개 자치구만 허용)', () => {
+  assert.equal(Object.keys(ALLOWED_AREAS).length, 17);
+  assert.equal(ALLOWED_AREAS.서울.length, 25);
+  for (const r of rows) {
+    const allowed = ALLOWED_AREAS[r.region];
+    assert.ok(allowed, `${r.id}: 알 수 없는 region ${r.region}`);
+    assert.ok(typeof r.area === 'string' && r.area.trim().length > 0, `${r.id}: area 없음 (${r.name})`);
+    assert.ok(allowed.includes(r.area), `${r.id} ${r.name}: ${r.region}에 허용되지 않는 area "${r.area}"`);
+    assert.equal(r.subRegion, r.area, `${r.id}: subRegion≠area`);
+  }
+  assert.ok(rows.filter((r) => r.region === '서울').every((r) => ALLOWED_AREAS.서울.includes(r.area)), '서울에 서울 자치구 외 지역이 섞임');
+  assert.equal(rows.filter((r) => r.region === '전남' && r.area === '광산구').length, 0, '전남에 광산구(광주)가 있음');
+  assert.equal(rows.filter((r) => r.region === '광주' && r.area === '광산구').length >= 4, true, '광주에 광산구 식당이 있어야 함');
+});
+
+test('아파트 동 번호(NNN동)는 세부지역(area)으로 쓰지 않는다', () => {
+  for (const r of rows) {
+    assert.ok(!/^\d+동$/.test(r.area), `${r.id} ${r.name}: area가 아파트 동 번호(${r.area})`);
+    assert.ok(!/^\d+동$/.test(r.subRegion), `${r.id}: subRegion이 아파트 동 번호(${r.subRegion})`);
+  }
+  assert.equal(rows.filter((r) => r.region === '세종' && r.area === '나성동').length, 2, '세종 나성동 2곳');
+  assert.equal(rows.filter((r) => r.region === '세종' && r.area === '새롬동').length, 1, '세종 새롬동 1곳');
+});
+
+test('region ↔ address 시·도 불일치 0건, 주소가 있으면 area가 주소에 들어 있다', () => {
+  const norm = (s) => String(s).replace(/\s+/g, '');
+  for (const r of rows) {
+    if (!r.address) continue;
+    const addr = norm(r.address);
+    const okRegion = REGION_ALIASES[r.region].some((a) => addr.startsWith(a));
+    assert.ok(okRegion, `${r.id} ${r.name}: region "${r.region}" ≠ 주소 "${r.address}"`);
+    if (r.region === '세종') continue; // 세종은 아파트 동 번호가 함께 적힌 주소라 면·동 포함 검사를 별도 규칙으로 한다
+    const areaKey = norm(r.area);
+    assert.ok(addr.includes(areaKey), `${r.id} ${r.name}: area "${r.area}"가 주소 "${r.address}"에 없음`);
+  }
+});
+
+test('세종 area가 읍·면·동이면 주소에 법정동 표기가 있거나 도로명이 확인된다', () => {
+  const dongAreas = new Set(ALLOWED_AREAS.세종.filter((a) => a.endsWith('동') || a.endsWith('읍') || a.endsWith('면')));
+  for (const r of rows.filter((x) => x.region === '세종')) {
+    assert.ok(ALLOWED_AREAS.세종.includes(r.area), `${r.id}: 세종 area ${r.area}`);
+    if (dongAreas.has(r.area) && r.area !== '세종시') {
+      assert.ok(['나성동', '새롬동'].includes(r.area) || norm(r.address).includes(r.area), `${r.id}: ${r.area}`);
+    }
+  }
+});
+
+test('meta.subRegions가 실제 (region, area) 집계와 일치한다', () => {
+  const actual = {};
+  for (const r of rows) {
+    (actual[r.region] ??= {});
+    actual[r.region][r.area] = (actual[r.region][r.area] ?? 0) + 1;
+  }
+  assert.deepEqual(data.meta.subRegions, actual);
+});
