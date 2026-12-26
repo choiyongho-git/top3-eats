@@ -39,7 +39,7 @@ test('상단/하단 탭 3개(추천·전체 목록·저장함)와 각 화면이 
   assert.match(app, /tabBtn\.dataset\.tab/);
 });
 
-test('결과 화면 요소와 카드 확장 필드(메타·대표 메뉴·영업시간·배지 +N)가 있다', () => {
+test('결과 카드는 초간결: 이름·요약·교차축 배지+출처 2개(+N)·지도 버튼만 (나머지는 상세 시트·목록으로)', () => {
   for (const id of ['results', 'resultScope', 'resultTitle', 'cards', 'emptyNotice', 'moreBtn', 'listBtn', 'moreHint', 'changeBtn']) {
     assert.match(html, new RegExp(`id="${id}"`), `#${id} 없음`);
   }
@@ -47,17 +47,24 @@ test('결과 화면 요소와 카드 확장 필드(메타·대표 메뉴·영업
   assert.match(html, /id="backdrop"/);
   assert.match(html, /다른 3곳 보기/);
   assert.match(app, /class="card-name"/);
-  assert.match(app, /class="card-meta"/);
   assert.match(app, /class="card-summary"/);
-  assert.match(app, /class="badges"/);
+  assert.match(app, /class="card-axis"/);
+  assert.match(app, /axisVerificationLabel\(r\)/);
+  assert.match(app, /axis-badge/);
+  assert.match(app, /class="src-chips"/);
   assert.match(app, /slice\(0, 2\)/);
-  assert.match(app, /\+/);
-  assert.match(app, /card-menus/);
-  assert.match(app, /card-hours/);
+  assert.match(app, /\+\$\{extra\}/);
   assert.match(app, /class="map-btn"/);
   assert.match(app, /네이버지도/);
-  assert.match(app, /상세 보기/);
   assert.match(app, /data-action="open-detail"/);
+  // 카드에는 메뉴·영업시간·평점·저장 버튼을 더 이상 싣지 않는다(상세 시트·목록으로 이동)
+  assert.doesNotMatch(app, /card-menus|card-hours|card-meta/);
+  const cardStart = app.indexOf('function cardHTML(');
+  const cardEnd = app.indexOf('function ', cardStart + 10);
+  const cardFn = app.slice(cardStart, cardEnd > 0 ? cardEnd : undefined);
+  assert.ok(cardFn.includes('cardAxisHTML') && cardFn.includes('cardSourcesHTML'));
+  assert.ok(!cardFn.includes('toggle-save'), '카드에 저장 버튼 없음');
+  assert.ok(!cardFn.includes('card-rating'), '카드에 평점 없음');
 });
 
 test('상세 시트: 대표 메뉴·영업시간·브레이크·라스트오더·휴무·주소 복사·전화(tel:)·주차·예약·저장·출처', () => {

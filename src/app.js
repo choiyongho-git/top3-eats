@@ -1,5 +1,8 @@
 import {
   SELECTION_SIZE,
+  AXIS_LABELS,
+  axesOf,
+  axisVerificationLabel,
   filterRestaurants,
   listAreas,
   listCuisineGroups,
@@ -8,6 +11,7 @@ import {
   relaxationOptions,
   savedRestaurants,
   selectTop3,
+  sourcesOf,
   toggleBookmarkIds,
 } from './select-top3.js';
 
@@ -321,53 +325,62 @@ function showNotice(title, desc, withRelax) {
   els.emptyNotice.hidden = false;
 }
 
-function menuPreview(r) {
-  const menus = r.signatureMenus ?? [];
-  if (menus.length === 0) return '';
-  const parts = menus.slice(0, 2).map((m) => (m.price ? `${m.name} ${m.price}` : m.name));
-  return `<span class="card-line card-menus"><span class="line-label">대표 메뉴</span> ${esc(parts.join(' · '))}</span>`;
+/* ── 상세 시트 ───────────────────────────── */
+
+/** 카드의 출처 칩용 짧은 이름 */
+function sourceShortName(name) {
+  const s = String(name ?? '');
+  if (s.includes('중소벤처기업부')) return '백년가게';
+  if (s.includes('블루리본 서베이')) {
+    const y = s.match(/(20\d\d)/);
+    return y ? `블루리본 ${y[1]}` : '블루리본';
+  }
+  if (s.includes('미쉐린')) {
+    const y = s.match(/(20\d\d)/);
+    return y ? `미쉐린 ${y[1]}` : '미쉐린';
+  }
+  if (s.includes('아시아 50')) return '아시아 50';
+  if (s.includes('코릿')) return '코릿';
+  if (s.includes('세종사랑맛집')) return '세종사랑맛집';
+  if (s.includes('서부내륙권')) return '서부내륙권맛집';
+  if (s.includes('광주미식주간')) return '광주미식주간';
+  if (s.includes('캐치테이블')) return '캐치테이블';
+  if (s.includes('식신')) return '식신';
+  if (s.includes('다이닝코드')) return '다이닝코드';
+  if (s.includes('네이버 예약')) return '네이버 예약';
+  if (s.includes('흑백요리사')) return '흑백요리사';
+  return s.replace(/\s*\(YouTube\)\s*$/, '').replace(/\s*\d{4}.*$/, '').trim().slice(0, 10);
 }
 
-function hoursPreview(r) {
-  if (!r.hours && !r.closedDays) return '';
-  const bits = [];
-  if (r.hours) bits.push(r.hours);
-  if (r.closedDays) bits.push(`휴무 ${r.closedDays}`);
-  return `<span class="card-line card-hours"><span class="line-label">영업</span> ${esc(bits.join(' · '))}</span>`;
+/** 카드: 교차축 배지 + 대표 출처 2개(+N) */
+function cardAxisHTML(r) {
+  const axes = axesOf(r);
+  const label = axisVerificationLabel(r);
+  return `<span class="axis-badge axis-${axes.length}" title="${esc(axes.map((a) => AXIS_LABELS[a]).join(' · '))}"><span class="axis-dots" aria-hidden="true">${axes.map(() => '<i></i>').join('')}</span>${esc(label)}</span>`;
+}
+
+function cardSourcesHTML(r) {
+  const ordered = sourcesOf(r).slice().sort((a, b) => ['guide', 'public', 'trend'].indexOf(a.axis) - ['guide', 'public', 'trend'].indexOf(b.axis));
+  const shown = ordered.slice(0, 2).map((s) => `<span class="src-chip">${esc(sourceShortName(s.name))}</span>`);
+  const extra = ordered.length - 2;
+  if (extra > 0) shown.push(`<span class="src-chip more">+${extra}</span>`);
+  return `<span class="src-chips">${shown.join('')}</span>`;
 }
 
 function cardHTML(r, index) {
-  const awards = sortedAwards(r);
-  const badges = awards.slice(0, 2).map((a, i) => badgeHTML(a, i === 0)).join('');
-  const extra = awards.length - 2;
-  const more = extra > 0 ? `<span class="badge more">+${extra}</span>` : '';
-  const meta = [r.region, r.area, r.cuisine].filter(Boolean).join(' · ');
-  const rating = ratingText(r);
-  const saved = isSaved(r.id);
   return `
     <li class="card">
       <button class="card-main" type="button" data-action="open-detail" data-id="${esc(r.id)}" aria-label="${esc(r.name)} 상세 보기">
         <span class="card-rank">${String(index + 1).padStart(2, '0')} / 03</span>
         <span class="card-name" role="heading" aria-level="3">${esc(r.name)}</span>
-        <span class="card-meta">${esc(meta)}${rating ? ` · <span class="card-rating">${esc(rating)}</span>` : ''}</span>
-        <span class="badges">${badges}${more}</span>
         <span class="card-summary">${esc(r.summary)}</span>
-        ${menuPreview(r)}
-        ${hoursPreview(r)}
+        <span class="card-axis">${cardAxisHTML(r)}${cardSourcesHTML(r)}</span>
       </button>
       <div class="card-foot">
-        <button class="ghost sm save-btn" type="button" data-action="toggle-save" data-id="${esc(r.id)}" aria-pressed="${saved}">${saved ? '저장됨' : '저장'}</button>
-        <button class="ghost sm detail-btn" type="button" data-action="open-detail" data-id="${esc(r.id)}">상세 보기</button>
         <a class="map-btn" href="${esc(r.naverMapUrl)}" target="_blank" rel="noopener">네이버지도 <span aria-hidden="true">↗</span></a>
       </div>
     </li>`;
 }
-
-function badgeHTML(award, strong) {
-  return `<span class="badge${strong ? ' strong' : ''}">${esc(badgeLabel(award))}</span>`;
-}
-
-/* ── 상세 시트 ───────────────────────────── */
 
 function awardItemsHTML(r) {
   return sortedAwards(r)
@@ -464,8 +477,10 @@ function openDetail(id) {
   if (!r) return;
   const saved = isSaved(r.id);
   const tel = r.phone ? `<a class="ghost sm detail-tel" href="tel:${esc(String(r.phone).replace(/[^0-9+]/g, ''))}">전화 걸기</a>` : '';
+  const axes = axesOf(r);
+  const axisLine = `${axisVerificationLabel(r)}${axes.length > 1 ? ` (${axes.map((a) => AXIS_LABELS[a]).join('·')})` : ''}`;
   const html = `
-    <p class="detail-meta">${esc([r.region, r.area, r.cuisine].filter(Boolean).join(' · '))}${r.qualityTier ? ` · 엄선 ${r.qualityTier}등급` : ''}</p>
+    <p class="detail-meta">${esc([r.region, r.area, r.cuisine].filter(Boolean).join(' · '))}${r.qualityTier ? ` · 엄선 ${r.qualityTier}등급` : ''} · ${esc(axisLine)}</p>
     <h3 class="detail-name">${esc(r.name)}</h3>
     <p class="detail-summary">${esc(r.summary)}</p>
     <div class="detail-actions">
