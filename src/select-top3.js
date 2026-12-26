@@ -2,17 +2,85 @@
  * Top 3 Eats — 선별·필터·정렬 로직
  *
  * - 엄선 등급(qualityTier: 1 미쉐린·블루리본 3개·교차검증 / 2 블루리본 2개·단독 엄선 / 3 기존 단일 인증) 순
- * - 같은 등급에서는 교차 검증 수가 많은 순 → 인증 수 많은 순 → '특별한 날' 전용이 아닌 곳(매일 가기 좋은 곳) 순 → id 순(결정적)
+ * - 같은 등급에서는 3축 검증 수(가이드·공공·트렌드) 많은 순 → 가이드 출처 많은 순 → 교차 검증 수 많은 순 → 인증 수 많은 순 → '특별한 날' 전용이 아닌 곳 → id 순(결정적)
  * - '다른 3곳 보기'는 정렬된 목록을 3개씩 원형으로 잘라 보여 준다.
  *   후보가 6곳 이상이면 직전 3곳과 절대 겹치지 않는다.
  */
 
 export const SELECTION_SIZE = 3;
 
+/** 3축 검증: 가이드(guide) · 공공(public) · 트렌드(trend) */
+export const AXES = ['guide', 'public', 'trend'];
+export const AXIS_LABELS = { guide: '가이드', public: '공공', trend: '트렌드' };
+
 /** @typedef {import('../data/types.js').Restaurant} Restaurant */
 /** @typedef {import('../data/types.js').Filters} Filters */
 /** @typedef {import('../data/types.js').SelectionResult} SelectionResult */
 /** @typedef {import('../data/types.js').RelaxationOption} RelaxationOption */
+
+/**
+ * 인증 1건이 어느 축에 속하는지.
+ * - guide(가이드): 미쉐린 · 블루리본 · 아시아 50 베스트 · 라 리스트 · 코릿
+ * - public(공공): 백년가게 · 서울미래유산 · 착한가격업소 · 지자체 공식 명단(세종사랑맛집·서부내륙권맛집·광주미식주간)
+ * - trend(트렌드): 캐치테이블 · 식신 · 다이닝코드 · 네이버 예약 · 방송/유튜브 · 흑백요리사
+ * @param {{source?: string, category?: string, name?: string}} award
+ * @returns {'guide' | 'public' | 'trend'}
+ */
+export function axisOfAward(award) {
+  const src = String(award?.source ?? award?.name ?? '');
+  const cat = String(award?.category ?? '');
+  // 지자체 명단의 source에는 '블루리본 서베이' 협업 문구가 포함되므로 public을 먼저 판별한다.
+  if (/백년가게|중소벤처기업부|서울미래유산|착한가격|세종사랑맛집|서부내륙권|광주미식주간|지자체/.test(src) || cat === '백년가게') {
+    return 'public';
+  }
+  if (/미쉐린|블루리본|아시아 50|코릿|라 리스트|La Liste/i.test(src) || cat.startsWith('블루리본') || cat.includes('미쉐린')) {
+    return 'guide';
+  }
+  return 'trend';
+}
+
+/**
+ * 식당의 검증 출처 목록. 데이터에 `sources`가 있으면 그대로, 없으면 `awards`에서 파생한다.
+ * @param {Restaurant} restaurant
+ * @returns {{axis: 'guide'|'public'|'trend', name: string, year: number, verified: boolean, sourceUrl: string}[]}
+ */
+export function sourcesOf(restaurant) {
+  if (Array.isArray(restaurant?.sources)) return restaurant.sources;
+  return (Array.isArray(restaurant?.awards) ? restaurant.awards : []).map((a) => ({
+    axis: axisOfAward(a), name: String(a.source ?? ''), year: Number(a.year ?? 0),
+    verified: a.verified === true, sourceUrl: String(a.sourceUrl ?? ''),
+  }));
+}
+
+/**
+ * 식당이 충족하는 축 목록 (guide → public → trend 순).
+ * @param {Restaurant} restaurant
+ * @returns {('guide'|'public'|'trend')[]}
+ */
+export function axesOf(restaurant) {
+  const set = new Set(sourcesOf(restaurant).map((s) => s.axis));
+  return AXES.filter((a) => set.has(a));
+}
+
+/** 축 수 (1~3) */
+export function axisVerificationCount(restaurant) {
+  return axesOf(restaurant).length;
+}
+
+/** '3축 검증' | '2축 검증' | '단일 검증' */
+export function axisVerificationLabel(restaurant) {
+  const n = axisVerificationCount(restaurant);
+  return n >= 3 ? '3축 검증' : n === 2 ? '2축 검증' : '단일 검증';
+}
+
+/** 축별 출처 그룹 */
+export function sourcesByAxis(restaurant) {
+  const out = { guide: [], public: [], trend: [] };
+  for (const s of sourcesOf(restaurant)) {
+    if (out[s.axis]) out[s.axis].push(s);
+  }
+  return out;
+}
 
 /**
  * 인증 개수 (배지 수).
@@ -90,6 +158,13 @@ export function qualityTierOf(restaurant) {
 export function compareRank(a, b) {
   const tier = qualityTierOf(a) - qualityTierOf(b);
   if (tier !== 0) return tier;
+
+  // 3축(가이드·공공·트렌드) 검증 수 → 가이드 우선
+  const axes = axisVerificationCount(b) - axisVerificationCount(a);
+  if (axes !== 0) return axes;
+
+  const guide = sourcesOf(b).filter((s) => s.axis === 'guide').length - sourcesOf(a).filter((s) => s.axis === 'guide').length;
+  if (guide !== 0) return guide;
 
   const cross = crossVerificationCount(b) - crossVerificationCount(a);
   if (cross !== 0) return cross;

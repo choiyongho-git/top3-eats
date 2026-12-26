@@ -6,6 +6,13 @@
 
 ## 🧱 redesign-top3-v2 리팩터 기록 (2026-12-26, 브랜치 `redesign-top3-v2`)
 
+### Stage 2 — 3축 스키마 (커밋: 이 커밋 앞선 Stage2 커밋)
+- 모든 900곳에 `subRegion`(=area) · `lastChecked` · `sources[]`(`{axis, name, year, verified, sourceUrl}`) 추가. `awards[]`는 그대로 유지(하위 호환).
+- 축 분류: `guide`(미쉐린·블루리본·아시아 50·코릿) 681건 · `public`(백년가게·세종사랑맛집·서부내륙권·광주미식주간) 141건 · `trend`(캐치테이블·식신·다이닝코드·네이버 예약·방송/유튜브·흑백요리사) 317건 = 1,139건.
+- 검증 등급: **3축 1곳** · **2축 68곳** (guide+trend 46 · guide+public 15 · public+trend 7) · **단일 831곳**.
+- `select-top3.js`: `AXES` · `axisOfAward` · `sourcesOf` · `axesOf` · `axisVerificationCount` · `axisVerificationLabel` · `sourcesByAxis` 추가. 정렬은 등급 → 3축 수 → 가이드 출처 수 → 교차 검증 수 → 인증 수 → 특별한 날 아님 → id.
+- `types.d.ts`·`data/README.md` 3축 스키마 문서화. 테스트 50개 전원 통과(축 판별·3축/2축/단일·정렬·스키마 검증 추가).
+
 ### Stage 1 — 정리·진실 점검 (커밋 해시: 이 커밋)
 - 사용하지 않는 CSS 규칙 `.cta.danger-free` 제거, `src/select-top3.js` 헤더 주석 최신화(정렬 규칙 설명).
 - 정적 점검: 미사용 CSS 클래스 0 · 미참조 id 0 · 미사용 JS 함수 0 · `console.log` 0 · 외부 스크립트 0 · `h1` 1개.

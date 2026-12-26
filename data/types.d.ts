@@ -21,6 +21,23 @@ export type CuisineGroup =
   | '주점'
   | '기타';
 
+/** 3축 검증 축 */
+export type SourceAxis = 'guide' | 'public' | 'trend';
+
+/** 3축 스키마의 검증 출처 1건 (awards와 호환 유지) */
+export interface VerificationSource {
+  /** guide(미쉐린·블루리본·아시아 50·코릿) · public(백년가게·지자체 명단) · trend(캐치테이블·식신·다이닝코드·네이버 예약·방송/유튜브·흑백요리사) */
+  axis: SourceAxis;
+  /** 출처명. 예: "블루리본 서베이 2026", "식신 별 인증 맛집 2026" */
+  name: string;
+  /** 인증 연도 */
+  year: number;
+  /** 공개 출처로 직접 확인했는지 */
+  verified: boolean;
+  /** 확인한 공개 URL */
+  sourceUrl: string;
+}
+
 /** 인증 1건 — 실제로 확인한 출처만 담는다 */
 export interface Award {
   /** 인증 주체 또는 프로그램명. 예: "미쉐린 가이드 서울 & 부산 2026", "성시경의 먹을텐데 (YouTube)" */
@@ -66,6 +83,8 @@ export interface Restaurant {
   region: string;
   /** 시·군·구 (예: "종로구", "강릉시", "철원군"). 확인 안 되면 "" */
   area: string;
+  /** 세부 지역 — area와 같은 값 (3축 스키마 표준 필드) */
+  subRegion: string;
   /** 대표 음식 종류 (예: "평양냉면", "가이세키") */
   cuisine: string;
   /** 목록 필터용 음식 묶음 */
@@ -104,6 +123,8 @@ export interface Restaurant {
   ratingCheckedAt: string | null;
   /** 인증·출처 목록 (1개 이상) */
   awards: Award[];
+  /** 3축 검증 출처 목록 (guide · public · trend) — awards에서 파생, awards와 호환 유지 */
+  sources: VerificationSource[];
   /** 공식 출처 링크 목록 */
   officialUrls: OfficialUrl[];
   /** 엄선 등급: 1 최상위(미쉐린 스타·빕·블루리본 3개·교차검증), 2 엄선(블루리본 2개·단독 고평점 등), 3 기존 단일 인증 */
@@ -114,6 +135,8 @@ export interface Restaurant {
   status: string;
   /** 최근 영업 상태를 확인한 날짜 (YYYY-MM-DD) 또는 null */
   statusCheckedAt: string | null;
+  /** 이 식당 정보의 마지막 확인일 (상태·평점·인증 lastChecked 중 최신) */
+  lastChecked: string;
   /** 네이버 지도에서 여는 URL */
   naverMapUrl: string;
   /** 선정 근거 (내부 추적용) */
@@ -130,6 +153,10 @@ export interface RestaurantDataFile {
     criteria: string;
     tags: SituationTag[];
     counts: Record<string, number>;
+    axes?: Record<string, string>;
+    sources?: Record<string, number>;
+    byRegion?: Record<string, number>;
+    subRegions?: Record<string, Record<string, number>>;
   };
   restaurants: Restaurant[];
 }

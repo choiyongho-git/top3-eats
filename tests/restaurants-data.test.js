@@ -238,3 +238,31 @@ test('meta 수치가 실제 데이터와 일치한다 (진실 점검)', () => {
   // id 유일
   assert.equal(new Set(rows.map((r) => r.id)).size, rows.length);
 });
+
+test('3축 스키마: 모든 식당에 subRegion·lastChecked·sources[]가 있고 축은 guide/public/trend 중 하나다', () => {
+  const AX = ['guide', 'public', 'trend'];
+  for (const r of rows) {
+    assert.equal(typeof r.subRegion, 'string');
+    assert.equal(r.subRegion, r.area || '');
+    assert.match(r.lastChecked, /^2026-12-\d{2}$/);
+    assert.ok(Array.isArray(r.sources) && r.sources.length >= 1, `${r.id}: sources 없음`);
+    for (const s of r.sources) {
+      assert.ok(AX.includes(s.axis), `${r.id}: axis ${s.axis}`);
+      assert.ok(typeof s.name === 'string' && s.name.length > 0, `${r.id}: name`);
+      assert.ok(Number.isInteger(s.year) && s.year >= 2000 && s.year <= 2027, `${r.id}: year ${s.year}`);
+      assert.equal(s.verified, true);
+      assert.match(s.sourceUrl, /^https:\/\//);
+    }
+    // sources와 awards의 출처 수는 일치(중복 포함 동일 규칙)
+    assert.equal(r.sources.length, new Set(r.awards.map((a) => `${a.source}|${a.year}|${a.sourceUrl}`)).size);
+  }
+  const dist = { 3: 0, 2: 0, 1: 0 };
+  for (const r of rows) dist[new Set(r.sources.map((s) => s.axis)).size] += 1;
+  assert.equal(dist[3], data.meta.counts.axis3);
+  assert.equal(dist[2], data.meta.counts.axis2);
+  assert.equal(dist[1], data.meta.counts.axis1);
+  assert.ok(dist[3] >= 1 && dist[2] >= 50, `3축 ${dist[3]} · 2축 ${dist[2]}`);
+  // 세 축 모두 데이터에 존재
+  const axesUsed = new Set(rows.flatMap((r) => r.sources.map((s) => s.axis)));
+  assert.deepEqual([...axesUsed].sort(), ['guide', 'public', 'trend']);
+});

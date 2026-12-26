@@ -21,6 +21,12 @@ import {
   savedRestaurants,
   matchesQuery,
   matchesAward,
+  axisOfAward,
+  sourcesOf,
+  axesOf,
+  axisVerificationCount,
+  axisVerificationLabel,
+  sourcesByAxis,
 } from '../src/select-top3.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -374,4 +380,45 @@ test('실데이터에서 블루리본 필터·세부 지역 선택이 동작한�
   for (const [reg, area] of [['서울', '강남구'], ['서울', '마포구'], ['서울', '종로구'], ['부산', '해운대구'], ['부산', '수영구'], ['제주', '제주시'], ['제주', '서귀포시'], ['경기', '수원시']]) {
     assert.ok(filterRestaurants(ALL, { region: reg, area }).length >= 3, `${reg} ${area} 3곳 미만`);
   }
+});
+
+test('3축 검증(가이드·공공·트렌드): 출처를 축으로 묶고 3축/2축/단일을 판별하며 정렬에 반영한다', () => {
+  const S = (source, category = '', year = 2026) => ({ axis: undefined, name: source, year, verified: true, sourceUrl: 'https://example.com', category });
+  const withSources = (id, sources) => ({ ...fake(id), sources: sources.map((s) => ({ axis: s.axis, name: s.name, year: s.year, verified: true, sourceUrl: s.sourceUrl })) });
+  // 축 판별
+  assert.equal(axisOfAward({ source: '미쉐린 가이드 서울 & 부산 2026', category: '미쉐린 1스타' }), 'guide');
+  assert.equal(axisOfAward({ source: '블루리본 서베이 2026', category: '블루리본 2개' }), 'guide');
+  assert.equal(axisOfAward({ source: '아시아 50 베스트 레스토랑 2025', category: '아시아 50 베스트' }), 'guide');
+  assert.equal(axisOfAward({ source: '코릿(KOREAT) 2017', category: '코릿 TOP 50' }), 'guide');
+  assert.equal(axisOfAward({ source: '중소벤처기업부·소상공인시장진흥공단', category: '백년가게' }), 'public');
+  assert.equal(axisOfAward({ source: '세종사랑맛집 2025 (세종시·블루리본 서베이)', category: '세종사랑맛집' }), 'public');
+  assert.equal(axisOfAward({ source: '서부내륙권맛집 100선 2025 (블루리본 서베이)', category: '서부내륙권 맛집' }), 'public');
+  assert.equal(axisOfAward({ source: '광주미식주간 2026 (광주관광공사·블루리본 서베이)', category: '광주미식주간 참여매장' }), 'public');
+  assert.equal(axisOfAward({ source: '캐치테이블 2025 미식 연말 결산', category: '캐치테이블 어워즈' }), 'trend');
+  assert.equal(axisOfAward({ source: '식신 별 인증 맛집 2026', category: '식신 3스타' }), 'trend');
+  assert.equal(axisOfAward({ source: '다이닝코드 지역 맛집 Top 100 2026', category: '다이닝코드 랭킹' }), 'trend');
+  assert.equal(axisOfAward({ source: 'Netflix 흑백요리사 시즌2', category: '흑백요리사 출연' }), 'trend');
+  assert.equal(axisOfAward({ source: '풍자 또간집 (YouTube)', category: '방송·유튜브 출연' }), 'trend');
+  // 식당 판별
+  const three = withSources('three', [S('미쉐린 가이드 서울 & 부산 2026', '', 2026), S('백년가게', '', 2025), S('식신 별 인증 맛집 2026', '', 2026)]);
+  three.sources[0].axis = 'guide'; three.sources[1].axis = 'public'; three.sources[2].axis = 'trend';
+  const two = withSources('two', [{ axis: 'guide', name: '블루리본 서베이 2026', year: 2026, verified: true, sourceUrl: 'https://e.com' }, { axis: 'trend', name: '다이닝코드 지역 맛집 Top 100 2026', year: 2026, verified: true, sourceUrl: 'https://e.com' }]);
+  const one = withSources('one', [{ axis: 'guide', name: '블루리본 서베이 2026', year: 2026, verified: true, sourceUrl: 'https://e.com' }]);
+  const oneTrend = withSources('one-trend', [{ axis: 'trend', name: '식신 별 인증 맛집 2026', year: 2026, verified: true, sourceUrl: 'https://e.com' }]);
+  assert.deepEqual(axesOf(three), ['guide', 'public', 'trend']);
+  assert.equal(axisVerificationCount(three), 3);
+  assert.equal(axisVerificationLabel(three), '3축 검증');
+  assert.equal(axisVerificationLabel(two), '2축 검증');
+  assert.equal(axisVerificationLabel(one), '단일 검증');
+  assert.deepEqual(sourcesByAxis(two).guide.length, 1);
+  assert.deepEqual(sourcesByAxis(two).public.length, 0);
+  // sources가 없는 식당은 awards에서 파생 (하위 호환)
+  assert.equal(axisVerificationCount(fake('fake-only')), 1);
+  // 정렬: 같은 등급이면 3축 → 2축 → 단일(가이드) → 단일(트렌드/기타)
+  const all = Array.from({ length: 6 }, (_, i) => ({ ...oneTrend, id: 't' + i }));
+  const list = [oneTrend, one, two, three, ...all].map((r) => ({ ...r, qualityTier: 1 }));
+  const ranked = [...list].sort(compareRank);
+  assert.equal(ranked[0].id, 'three');
+  assert.equal(ranked[1].id, 'two');
+  assert.equal(ranked[2].id, 'one');
 });
