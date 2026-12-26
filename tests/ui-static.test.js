@@ -12,16 +12,18 @@ const app = read('src/app.js');
 const select = read('src/select-top3.js');
 
 test('첫 화면은 지역·상황 선택 + 주 CTA + 간결한 빠른 필터 칩만 있다', () => {
-  for (const id of ['regionBtn', 'tagBtn', 'goBtn', 'regionValue', 'tagValue', 'homeHint', 'crossChip', 'cuisineChip', 'hoursChip']) {
+  for (const id of ['regionBtn', 'tagBtn', 'goBtn', 'regionValue', 'tagValue', 'homeHint', 'crossChip', 'brChip', 'cuisineChip', 'hoursChip']) {
     assert.match(html, new RegExp(`id="${id}"`), `#${id} 없음`);
   }
   assert.match(html, /3곳 추천받기/);
   assert.match(html, /<span class="field-label">지역<\/span>/);
   assert.match(html, /상황 <em>선택<\/em>/);
   assert.match(html, /교차검증만/);
+  assert.match(html, /블루리본만/);
   assert.match(html, /영업시간 확인됨/);
   assert.match(html, /음식 종류/);
   assert.match(app, /els\.crossChip\.addEventListener\('click'/);
+  assert.match(app, /els\.brChip\.addEventListener\('click'/);
   assert.match(app, /els\.hoursChip\.addEventListener\('click'/);
   assert.match(app, /els\.cuisineChip\.addEventListener\('click', openCuisineSheet\)/);
   assert.match(app, /data-action="pick-cuisine"/);
@@ -76,9 +78,12 @@ test('전체 목록: 검색 입력 + 지역·음식·인증 필터 + 더 보기 
   for (const id of ['listSearch', 'listRegion', 'listCuisine', 'listAward', 'listItems', 'listMore', 'listEmpty', 'listCount']) {
     assert.match(html, new RegExp(`id="${id}"`), `#${id} 없음`);
   }
-  for (const opt of ['cross', 'michelin', 'blueribbon', 'baeknyeon', 'media']) {
+  for (const opt of ['cross', 'michelin', 'blueribbon', 'catchtable', 'siksin', 'diningcode', 'koreat', 'naverreserve', 'asia50', 'blackwhite', 'localgov', 'baeknyeon', 'media']) {
     assert.match(html, new RegExp(`<option value="${opt}"`), `인증 필터 옵션 ${opt}`);
   }
+  assert.match(html, /블루리본 공식 사이트/);
+  assert.match(html, /bluer\.co\.kr\/search\?searchMode=ribbonType/);
+  assert.match(html, /공개 명단 기준/);
   assert.match(html, /placeholder="이름 · 지역 · 음식 · 메뉴로 검색"/);
   assert.match(html, /엄선 기준 보기/);
   assert.match(app, /els\.listSearch\.addEventListener\('input'/);

@@ -43,7 +43,7 @@
     <section class="hero" id="home" aria-labelledby="heroTitle">
       <p class="eyebrow">VERIFIED ONLY</p>
       <h1 id="heroTitle">10초 만에,<br>실패 없는 식당 3곳.</h1>
-      <p class="lede">미쉐린 · 블루리본 · 백년가게 · 방송에 <strong>두 번 이상</strong> 이름을 올린 식당만 모았습니다.</p>
+      <p class="lede">미쉐린 · 블루리본 · 백년가게 · 방송 · 캐치테이블 · 식신 · 다이닝코드 · 코릿 · 흑백요리사에 이름을 올린 식당만 모았습니다.</p>
 
       <div class="picker" role="group" aria-label="지역과 상황 선택">
         <button class="field" id="regionBtn" type="button" aria-haspopup="dialog">
@@ -61,6 +61,7 @@
 
       <div class="quick-filters" role="group" aria-label="빠른 필터 (선택)">
         <button class="chip sm" id="crossChip" type="button" aria-pressed="false">교차검증만</button>
+        <button class="chip sm" id="brChip" type="button" aria-pressed="false">블루리본만</button>
         <button class="chip sm" id="cuisineChip" type="button" aria-haspopup="dialog">음식 종류 · <span id="cuisineChipValue">전체</span> <span aria-hidden="true">▾</span></button>
         <button class="chip sm" id="hoursChip" type="button" aria-pressed="false">영업시간 확인됨</button>
       </div>
@@ -129,8 +130,16 @@
           <select id="listAward" aria-label="인증 필터">
             <option value="all">인증 전체</option>
             <option value="cross">교차검증 2+</option>
-            <option value="michelin">미쉐린·빕 구르망</option>
             <option value="blueribbon">블루리본</option>
+            <option value="michelin">미쉐린·빕 구르망</option>
+            <option value="catchtable">캐치테이블</option>
+            <option value="siksin">식신</option>
+            <option value="diningcode">다이닝코드</option>
+            <option value="koreat">코릿</option>
+            <option value="naverreserve">네이버 예약</option>
+            <option value="asia50">아시아 50 베스트</option>
+            <option value="blackwhite">흑백요리사</option>
+            <option value="localgov">지자체 공인</option>
             <option value="baeknyeon">백년가게</option>
             <option value="media">방송·유튜브</option>
           </select>
@@ -145,9 +154,10 @@
         <summary>엄선 기준 보기</summary>
         <div class="criteria-body">
           <p><strong>포함</strong> — 미쉐린 스타(1·2·3★)·빕 구르망·그린 스타, 블루리본 3개, 그리고 두 개 이상 출처의 교차 검증 식당.</p>
-          <p><strong>선별 추가</strong> — 블루리본 2개(현행 2026·2027)와, 방송·유튜브 단독 소개 식당 중 평점 4.2 이상·리뷰 20개 이상인 곳(지역별 상위, 서울은 4.6 이상·리뷰 1,000개 이상만).</p>
-          <p><strong>제외</strong> — 폐업 확인 식당, 근거가 약한 단발성 언급, 중복. 과거 연도만 있는 인증은 네이버지도에서 현 영업이 확인된 곳만 남겼습니다.</p>
-          <p>평점·영업시간·메뉴·가격은 네이버지도 공개 페이지(2026-12-25 확인) 또는 유튜버 맛집 원본(2026-12-20 확인)에서 실제로 확인된 값만 싣고, 확인되지 않은 값은 비워 둡니다.</p>
+          <p><strong>선별 추가</strong> — 블루리본 공개 명단(2026 전국·2027 서울 3·2·새 맛집, 2025·2024·2023 공개 명단), 지자체 공식 명단(세종사랑맛집·서부내륙권맛집·광주미식주간), 캐치테이블 2025 미식 연말 결산, 식신 별 인증 맛집 2026, 다이닝코드 지역 맛집 Top 100 2026, 코릿(KOREAT) 2017, 아시아 50 베스트 2025·2026, Netflix 흑백요리사 시즌1·2, 백년가게, 방송·유튜브 단독 소개 식당.</p>
+          <p><strong>제외</strong> — 폐업 확인 식당, 근거가 약한 단발성 언급, 중복. 과거 명단은 네이버지도에서 현 영업이 확인된 곳만 남겼습니다.</p>
+          <p><strong>공개 명단 기준</strong> — 블루리본 서베이 전체 1~3리본 DB(약 2만 곳)는 <a href="https://www.bluer.co.kr/search?searchMode=ribbonType" target="_blank" rel="noopener">블루리본 공식 사이트 <span aria-hidden="true">↗</span></a>에서 로그인 후 조회할 수 있습니다. 이 사이트는 무료 공개 기사·보도자료에 공개된 명단만 수록합니다.</p>
+          <p>평점·영업시간·메뉴·가격은 블루리본 공식 매거진과 네이버지도 공개 페이지(2026-12-26 확인)에서 실제로 확인된 값만 싣고, 확인되지 않은 값은 비워 둡니다.</p>
         </div>
       </details>
     </section>

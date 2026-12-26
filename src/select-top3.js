@@ -121,6 +121,22 @@ export function matchesAward(restaurant, award) {
       return cats.some((c) => c.includes('미쉐린') || c === '빕 구르망') || srcs.some((s) => s.includes('미쉐린'));
     case 'blueribbon':
       return cats.some((c) => c.includes('블루리본'));
+    case 'catchtable':
+      return srcs.some((s) => s.includes('캐치테이블'));
+    case 'siksin':
+      return srcs.some((s) => s.includes('식신'));
+    case 'diningcode':
+      return srcs.some((s) => s.includes('다이닝코드'));
+    case 'koreat':
+      return srcs.some((s) => s.includes('코릿'));
+    case 'naverreserve':
+      return srcs.some((s) => s.includes('네이버 예약'));
+    case 'localgov':
+      return srcs.some((s) => /세종사랑맛집|서부내륙권|광주미식주간|지자체/.test(s));
+    case 'blackwhite':
+      return srcs.some((s) => s.includes('흑백요리사'));
+    case 'asia50':
+      return srcs.some((s) => s.includes('아시아 50'));
     case 'baeknyeon':
       return cats.some((c) => c.includes('백년가게'));
     case 'media':
@@ -170,6 +186,7 @@ export function matchesFilters(restaurant, filters = {}) {
     area,
     tag,
     crossVerifiedOnly,
+    blueRibbonOnly,
     hasHours,
     cuisineGroup,
     award,
@@ -179,6 +196,7 @@ export function matchesFilters(restaurant, filters = {}) {
   if (area && restaurant.area !== area) return false;
   if (tag && !(restaurant.tags ?? []).includes(tag)) return false;
   if (crossVerifiedOnly && !isCrossVerified(restaurant)) return false;
+  if (blueRibbonOnly && !(restaurant.awards ?? []).some((a) => String(a.category ?? '').includes('블루리본'))) return false;
   if (hasHours && !restaurant.hours) return false;
   if (cuisineGroup && cuisineGroup !== 'all' && restaurant.cuisineGroup !== cuisineGroup) return false;
   if (!matchesAward(restaurant, award)) return false;
@@ -268,6 +286,7 @@ export function relaxationOptions(restaurants, filters = {}) {
   if (tag) push({ tag: null }, `‘${tag}’ 조건 빼기`);
   if (filters.cuisineGroup) push({ cuisineGroup: null }, `‘${filters.cuisineGroup}’ 종류 빼기`);
   if (filters.crossVerifiedOnly) push({ crossVerifiedOnly: false }, '교차검증만 빼기');
+  if (filters.blueRibbonOnly) push({ blueRibbonOnly: false }, '블루리본만 빼기');
   if (filters.hasHours) push({ hasHours: false }, '영업시간 확인됨 빼기');
   if (area) push({ area: null }, `${area} 말고 ${region} 전체`);
   if (tag && area) push({ tag: null, area: null }, `상황·세부지역 모두 빼고 ${region} 전체`);

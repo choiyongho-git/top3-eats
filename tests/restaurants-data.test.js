@@ -11,16 +11,33 @@ const rows = data.restaurants;
 const ALLOWED_TAGS = ['혼밥', '데이트', '모임', '노포', '가성비', '특별한 날'];
 const AWARD_KEYS = ['source', 'category', 'year', 'verified', 'sourceUrl', 'lastChecked'];
 const CUISINE_GROUPS = ['한식', '일식', '중식·아시안', '양식', '면·국밥', '고기·구이', '해산물', '분식', '카페·디저트', '주점', '기타'];
-const SOURCE_DOMAINS = /^https:\/\/(guide\.michelin\.com|www\.michelin\.co\.kr|www\.bluer\.co\.kr|python-choigosu\.com|www\.data\.go\.kr|www\.youtube\.com|programs\.sbs\.co\.kr|broadcast\.tvchosun\.com|www\.culinarywar\.com|www\.newswire\.co\.kr)\//;
+const SOURCE_DOMAINS = /^https:\/\/(guide\.michelin\.com|www\.michelin\.co\.kr|www\.bluer\.co\.kr|python-choigosu\.com|www\.data\.go\.kr|www\.youtube\.com|programs\.sbs\.co\.kr|broadcast\.tvchosun\.com|www\.culinarywar\.com|www\.newswire\.co\.kr|zdnet\.co\.kr|www\.ppss\.kr|daily\.hankooki\.com|www\.venturesquare\.net|alltact\.tistory\.com|www\.foodnews\.co\.kr|www\.diningcode\.com)\//;
 
 const norm = (s) => String(s ?? '').replace(/\s+/g, '').toLowerCase();
 
-test('데이터 파일과 스키마 문서가 있고, 엄선 규모(350~500곳)를 지킨다', () => {
+/** 인증 출처 "가족" 구분 (교차 검증 수 계산용) */
+function familyOf(a) {
+  const src = String(a.source ?? '');
+  const cat = String(a.category ?? '');
+  if (cat.includes('미쉐린') || cat === '빕 구르망' || src.includes('미쉐린')) return 'michelin';
+  if (cat.startsWith('블루리본') || src.startsWith('블루리본 서베이')) return 'blueribbon';
+  if (cat.includes('백년가게') || src.includes('백년가게')) return 'baeknyeon';
+  if (src.includes('캐치테이블')) return 'catchtable';
+  if (src.includes('네이버 예약')) return 'naverreserve';
+  if (src.includes('식신')) return 'siksin';
+  if (src.includes('다이닝코드')) return 'diningcode';
+  if (src.includes('코릿')) return 'koreat';
+  if (src.includes('아시아 50')) return 'asia50';
+  if (/세종사랑맛집|서부내륙권|광주미식주간|지자체/.test(src)) return 'localgov';
+  return 'media:' + src.replace(/\s*\(YouTube\)\s*/, '').toLowerCase();
+}
+
+test('데이터 파일과 스키마 문서가 있고, 엄선 규모(850~1,000곳)를 지킨다', () => {
   assert.ok(existsSync(join(root, 'data/types.d.ts')));
   assert.ok(existsSync(join(root, 'data/README.md')));
   assert.equal(data.meta.count, rows.length);
   assert.deepEqual(data.meta.tags, ALLOWED_TAGS);
-  assert.ok(rows.length >= 350 && rows.length <= 500, `전체 ${rows.length}곳 — 엄선 규모(350~500) 밖`);
+  assert.ok(rows.length >= 850 && rows.length <= 1000, `전체 ${rows.length}곳 — 엄선 규모(850~1,000) 밖`);
   assert.equal(data.meta.counts.total, rows.length);
 });
 
@@ -72,9 +89,10 @@ test('모든 인증은 6개 필수 필드를 갖추고 verified=true·실제 URL
   }
 });
 
-test('인증 출처는 허용된 공개 출처(미쉐린·블루리본·백년가게·방송·유튜브)만 쓴다', () => {
+test('인증 출처는 허용된 공개 출처(미쉐린·블루리본·플랫폼·지자체·방송·유튜브)만 쓴다', () => {
   const allowed = [
     /미쉐린 가이드/, /블루리본 서베이/, /중소벤처기업부/, /YouTube/, /SBS 생활의 달인/, /TV조선/, /Netflix 흑백요리사/, /간절한입/,
+    /캐치테이블/, /식신/, /다이닝코드/, /코릿/, /아시아 50/, /세종사랑맛집/, /서부내륙권맛집/, /광주미식주간/, /네이버 예약/,
   ];
   for (const r of rows) {
     for (const a of r.awards) {
@@ -118,18 +136,7 @@ test('확인되지 않은 값은 null 로 두고, 타입이 어긋나지 않는�
 });
 
 test('교차 검증 수(crossVerifiedCount)와 엄선 등급(qualityTier)이 인증과 일치한다', () => {
-  const familyCount = (r) => {
-    const keys = new Set();
-    for (const a of r.awards) {
-      const c = a.category ?? '';
-      const s = a.source ?? '';
-      if (c.includes('미쉐린') || c === '빕 구르망' || s.includes('미쉐린')) keys.add('michelin');
-      else if (c.includes('블루리본') || s.includes('블루리본')) keys.add('blueribbon');
-      else if (c.includes('백년가게') || s.includes('백년가게')) keys.add('baeknyeon');
-      else keys.add('media:' + s.replace(/\s*\(YouTube\)\s*/, '').toLowerCase());
-    }
-    return keys.size;
-  };
+  const familyCount = (r) => new Set(r.awards.map(familyOf)).size;
   for (const r of rows) {
     assert.ok(Number.isInteger(r.crossVerifiedCount) && r.crossVerifiedCount >= 1, `${r.id}: crossVerifiedCount`);
     assert.equal(r.crossVerifiedCount, familyCount(r), `${r.id}: crossVerifiedCount 불일치`);
@@ -156,14 +163,37 @@ test('전국 커버리지: 17개 시·도, 6개 상황 태그, 철원 식당 포
 });
 
 test('엄선 데이터가 충분히 채워졌다: 교차 검증·영업시간·메뉴·평점·전화', () => {
-  assert.ok(rows.filter((r) => r.crossVerifiedCount >= 2).length >= 60, '교차 검증 60곳 이상');
-  assert.ok(rows.filter((r) => r.qualityTier === 1).length >= 150, 'tier1 150곳 이상');
-  assert.ok(rows.filter((r) => r.signatureMenus.length > 0).length >= 300, '메뉴 보유 300곳 이상');
-  assert.ok(rows.filter((r) => r.hours).length >= 300, '영업시간 보유 300곳 이상');
-  assert.ok(rows.filter((r) => r.rating !== null).length >= 200, '평점 보유 200곳 이상');
-  assert.ok(rows.filter((r) => r.phone).length >= 300, '전화 보유 300곳 이상');
-  assert.ok(rows.filter((r) => r.breakTime).length >= 100, '브레이크타임 보유 100곳 이상');
-  assert.ok(rows.filter((r) => r.closedDays).length >= 150, '휴무일 보유 150곳 이상');
+  assert.ok(rows.filter((r) => r.crossVerifiedCount >= 2).length >= 100, '교차 검증 100곳 이상');
+  assert.ok(rows.filter((r) => r.qualityTier === 1).length >= 200, 'tier1 200곳 이상');
+  assert.ok(rows.filter((r) => r.signatureMenus.length > 0).length >= 500, '메뉴 보유 500곳 이상');
+  assert.ok(rows.filter((r) => r.hours).length >= 500, '영업시간 보유 500곳 이상');
+  assert.ok(rows.filter((r) => r.rating !== null).length >= 300, '평점 보유 300곳 이상');
+  assert.ok(rows.filter((r) => r.phone).length >= 600, '전화 보유 600곳 이상');
+  assert.ok(rows.filter((r) => r.breakTime).length >= 150, '브레이크타임 보유 150곳 이상');
+  assert.ok(rows.filter((r) => r.closedDays).length >= 300, '휴무일 보유 300곳 이상');
+});
+
+test('블루리본·지역 커버리지·5개 출처·흑백요리사가 충분히 확보되었다', () => {
+  const blueRibbon = rows.filter((r) => r.awards.some((a) => a.category.includes('블루리본') || a.source.startsWith('블루리본 서베이')));
+  assert.ok(blueRibbon.length >= 350, `블루리본 ${blueRibbon.length}곳 — 350곳 이상이어야 함`);
+  const has = (re) => rows.filter((r) => r.awards.some((a) => re.test(a.source))).length;
+  assert.ok(has(/캐치테이블/) >= 10, '캐치테이블 10곳 이상');
+  assert.ok(has(/식신/) >= 20, '식신 20곳 이상');
+  assert.ok(has(/다이닝코드/) >= 30, '다이닝코드 30곳 이상');
+  assert.ok(has(/코릿/) >= 30, '코릿 30곳 이상');
+  assert.ok(has(/네이버 예약/) >= 5, '네이버 예약 5곳 이상');
+  assert.ok(has(/흑백요리사/) >= 40, '흑백요리사 40곳 이상');
+  assert.ok(has(/아시아 50/) >= 8, '아시아 50 베스트 8곳 이상');
+  assert.ok(has(/세종사랑맛집|서부내륙권맛집|광주미식주간/) >= 100, '지자체 공식 명단 100곳 이상');
+  // 지방 15개 시·도 모두 최소 5곳 이상, 광주는 8곳 이상
+  const byRegion = {};
+  for (const r of rows) byRegion[r.region] = (byRegion[r.region] ?? 0) + 1;
+  for (const reg of ['서울', '부산', '강원', '경기', '인천', '대전', '대구', '광주', '울산', '제주', '충남', '세종', '전북', '전남', '경남', '경북', '충북']) {
+    assert.ok((byRegion[reg] ?? 0) >= 5, `${reg} ${byRegion[reg] ?? 0}곳 — 5곳 이상 필요`);
+  }
+  assert.ok((byRegion['광주'] ?? 0) >= 8, `광주 ${byRegion['광주']}곳`);
+  // 세부 지역(area)이 채워진 식당이 대부분
+  assert.ok(rows.filter((r) => r.area).length >= rows.length * 0.9, '세부 지역(area) 미기입 과다');
 });
 
 test('기존 115곳은 그대로 유지되고, 폐업·약한 단발성 언급·백년가게 단독은 새로 늘리지 않았다', () => {

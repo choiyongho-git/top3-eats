@@ -328,3 +328,50 @@ test('저장함: localStorage 파싱·토글·정렬이 안전하게 동작한�
   const fakeList = [fake('ok-1', {}), fake('closed-1', { status: '폐업' })];
   assert.deepEqual(savedRestaurants(fakeList, ['ok-1', 'closed-1', 'missing']).map((r) => r.id), ['ok-1']);
 });
+
+test('블루리본만 빠른 필터와 새 출처(캐치테이블·식신·다이닝코드·코릿·네이버 예약·지자체·아시아 50·흑백요리사) 인증 필터가 동작한다', () => {
+  const A = (category, source) => ({ category, source, year: 2026, verified: true, sourceUrl: 'https://example.com', lastChecked: '2026-12-26' });
+  const mk = (id, awards) => ({ ...fake(id), awards });
+  const list = [
+    mk('br', [A('블루리본 2개', '블루리본 서베이 2026')]),
+    mk('br-local', [A('세종사랑맛집', '세종사랑맛집 2025 (세종시·블루리본 서베이)')]),
+    mk('ct', [A('캐치테이블 어워즈', '캐치테이블 2025 미식 연말 결산')]),
+    mk('sk', [A('식신 3스타', '식신 별 인증 맛집 2026')]),
+    mk('dc', [A('다이닝코드 랭킹', '다이닝코드 지역 맛집 Top 100 2026')]),
+    mk('kr', [A('코릿 TOP 50', '코릿(KOREAT) 2017')]),
+    mk('nv', [A('네이버 예약 인기', '네이버 예약 식당 어워즈 2024')]),
+    mk('bw', [A('흑백요리사 출연', 'Netflix 흑백요리사 시즌2')]),
+    mk('a50', [A('아시아 50 베스트', '아시아 50 베스트 레스토랑 2025')]),
+    mk('lg', [A('광주미식주간 참여매장', '광주미식주간 2026 (광주광역시·광주관광공사·블루리본 서베이)')]),
+  ];
+  // 블루리본 필터는 '블루리본' 카테고리(2개·3개·새 맛집·1개·수록)만 포함하고 지자체 명단은 제외.
+  assert.deepEqual(filterRestaurants(list, { blueRibbonOnly: true }).map((r) => r.id), ['br']);
+  assert.deepEqual(filterRestaurants(list, { award: 'blueribbon' }).map((r) => r.id), ['br']);
+  assert.deepEqual(filterRestaurants(list, { award: 'catchtable' }).map((r) => r.id), ['ct']);
+  assert.deepEqual(filterRestaurants(list, { award: 'siksin' }).map((r) => r.id), ['sk']);
+  assert.deepEqual(filterRestaurants(list, { award: 'diningcode' }).map((r) => r.id), ['dc']);
+  assert.deepEqual(filterRestaurants(list, { award: 'koreat' }).map((r) => r.id), ['kr']);
+  assert.deepEqual(filterRestaurants(list, { award: 'naverreserve' }).map((r) => r.id), ['nv']);
+  assert.deepEqual(filterRestaurants(list, { award: 'blackwhite' }).map((r) => r.id), ['bw']);
+  assert.deepEqual(filterRestaurants(list, { award: 'asia50' }).map((r) => r.id), ['a50']);
+  assert.deepEqual(filterRestaurants(list, { award: 'localgov' }).map((r) => r.id).sort(), ['br-local', 'lg']);
+  const relax = relaxationOptions(list, { region: '서울', blueRibbonOnly: true });
+  assert.ok(relax.some((o) => o.label.includes('블루리본') && o.filters.blueRibbonOnly === false && o.count === list.length));
+});
+
+test('실데이터에서 블루리본 필터·세부 지역 선택이 동작한다 (광주/경기/부산/제주 포함)', () => {
+  const br = filterRestaurants(ALL, { region: '서울', blueRibbonOnly: true });
+  assert.ok(br.length >= 100, `서울 블루리본 ${br.length}`);
+  assert.ok(br.every((r) => r.awards.some((a) => a.category.includes('블루리본'))));
+  const gwangju = filterRestaurants(ALL, { region: '광주' });
+  assert.ok(gwangju.length >= 8, `광주 ${gwangju.length}`);
+  const gwangjuAreas = listAreas(ALL, '광주');
+  assert.ok(gwangjuAreas.length >= 2, '광주 세부지역');
+  for (const [reg, min] of [['경기', 30], ['부산', 100], ['제주', 40], ['세종', 30], ['전북', 50], ['충남', 30], ['강원', 30], ['전남', 25], ['경북', 15]]) {
+    assert.ok(filterRestaurants(ALL, { region: reg }).length >= min, `${reg} 후보 부족`);
+  }
+  // 세부 지역이 3곳 이상인 대표 하위 지역
+  for (const [reg, area] of [['서울', '강남구'], ['서울', '마포구'], ['서울', '종로구'], ['부산', '해운대구'], ['부산', '수영구'], ['제주', '제주시'], ['제주', '서귀포시'], ['경기', '수원시']]) {
+    assert.ok(filterRestaurants(ALL, { region: reg, area }).length >= 3, `${reg} ${area} 3곳 미만`);
+  }
+});

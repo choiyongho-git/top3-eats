@@ -25,7 +25,7 @@ export type CuisineGroup =
 export interface Award {
   /** 인증 주체 또는 프로그램명. 예: "미쉐린 가이드 서울 & 부산 2026", "성시경의 먹을텐데 (YouTube)" */
   source: string;
-  /** 인증 종류. 예: "미쉐린 2스타", "빕 구르망", "블루리본 3개", "백년가게", "방송·유튜브 출연" */
+  /** 인증 종류. 예: "미쉐린 2스타", "빕 구르망", "블루리본 3개", "식신 3스타", "캐치테이블 어워즈", "다이닝코드 랭킹", "코릿 TOP 50", "흑백요리사 출연", "백년가게", "방송·유튜브 출연" */
   category: string;
   /** 인증·방영 연도 (정수, 4자리 — 2027 블루리본까지) */
   year: number;
@@ -108,7 +108,7 @@ export interface Restaurant {
   officialUrls: OfficialUrl[];
   /** 엄선 등급: 1 최상위(미쉐린 스타·빕·블루리본 3개·교차검증), 2 엄선(블루리본 2개·단독 고평점 등), 3 기존 단일 인증 */
   qualityTier: 1 | 2 | 3;
-  /** 서로 다른 검증 출처 수 (미쉐린=1, 블루리본=1, 백년가게=1, 방송·유튜브 프로그램 각 1) */
+  /** 서로 다른 검증 출처 "가족" 수 (미쉐린=1 · 블루리본=1 · 백년가게=1 · 캐치테이블=1 · 식신=1 · 다이닝코드=1 · 코릿=1 · 네이버 예약=1 · 아시아 50=1 · 지자체 공인=1 · 방송·유튜브 프로그램 각 1) */
   crossVerifiedCount: number;
   /** 영업 상태 (예: "영업 중") */
   status: string;
@@ -144,11 +144,13 @@ export interface Filters {
   tag?: SituationTag | null;
   /** 교차 검증(2개 이상 출처)만 보기 */
   crossVerifiedOnly?: boolean;
+  /** 블루리본 인증(2개·3개·새 맛집·1개·수록)만 보기 */
+  blueRibbonOnly?: boolean;
   /** 영업시간이 확인된 곳만 보기 */
   hasHours?: boolean;
   /** 음식 종류 묶음. null/undefined/'all'이면 전체 */
   cuisineGroup?: CuisineGroup | string | null;
-  /** 인증 필터: all | cross | michelin | blueribbon | baeknyeon | media */
+  /** 인증 필터: all | cross | michelin | blueribbon | catchtable | siksin | diningcode | koreat | naverreserve | asia50 | blackwhite | localgov | baeknyeon | media */
   award?: string | null;
   /** 검색어 (이름·지역·음식·메뉴) */
   q?: string | null;

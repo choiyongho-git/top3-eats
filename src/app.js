@@ -28,7 +28,11 @@ const PROGRAM_SHORT = {
 
 const AWARD_ORDER = [
   ['미쉐린 3스타', 1], ['미쉐린 2스타', 2], ['미쉐린 1스타', 3], ['빕 구르망', 4], ['미쉐린 그린 스타', 5],
-  ['블루리본 3개', 6], ['블루리본 2개', 7], ['백년가게', 8], ['블루리본 새 맛집', 9], ['블루리본 1개', 10], ['방송·유튜브 출연', 11],
+  ['블루리본 3개', 6], ['블루리본 2개', 7], ['아시아 50 베스트', 8], ['식신 3스타', 9], ['백년가게', 10],
+  ['블루리본 새 맛집', 11], ['블루리본 1개', 12], ['블루리본 수록', 13], ['식신 2스타', 14], ['식신 1스타', 15],
+  ['코릿 TOP 50', 16], ['코릿 제주 TOP 30', 17], ['코릿 스타트업 TOP 10', 18], ['캐치테이블 어워즈', 19],
+  ['다이닝코드 랭킹', 20], ['세종사랑맛집', 21], ['서부내륙권 맛집', 22], ['광주미식주간 참여매장', 23],
+  ['네이버 예약 인기', 24], ['식신 더 테이블', 25], ['흑백요리사 출연', 26], ['방송·유튜브 출연', 27],
 ];
 
 const $ = (sel) => document.querySelector(sel);
@@ -46,6 +50,7 @@ const els = {
   goBtn: $('#goBtn'),
   homeHint: $('#homeHint'),
   crossChip: $('#crossChip'),
+  brChip: $('#brChip'),
   cuisineChip: $('#cuisineChip'),
   cuisineChipValue: $('#cuisineChipValue'),
   hoursChip: $('#hoursChip'),
@@ -93,7 +98,7 @@ const state = {
   tag: null,
   page: 0,
   view: 'home', // home | results | list | saved
-  filters: { crossOnly: false, cuisineGroup: null, hasHours: false },
+  filters: { crossOnly: false, blueRibbonOnly: false, cuisineGroup: null, hasHours: false },
   list: { q: '', region: 'all', cuisine: 'all', award: 'all', limit: LIST_PAGE },
   saved: [],
 };
@@ -120,6 +125,7 @@ function filters() {
     area: state.area,
     tag: state.tag,
     crossVerifiedOnly: state.filters.crossOnly,
+    blueRibbonOnly: state.filters.blueRibbonOnly,
     hasHours: state.filters.hasHours,
     cuisineGroup: state.filters.cuisineGroup,
   };
@@ -129,6 +135,7 @@ function scopeLabel() {
   const parts = [state.region, state.area ?? '전체', state.tag ?? '상황 무관'];
   if (state.filters.cuisineGroup) parts.push(state.filters.cuisineGroup);
   if (state.filters.crossOnly) parts.push('교차검증만');
+  if (state.filters.blueRibbonOnly) parts.push('블루리본만');
   if (state.filters.hasHours) parts.push('영업시간 확인됨');
   return parts.join(' · ');
 }
@@ -150,6 +157,10 @@ function badgeLabel(award) {
   }
   if (c === '빕 구르망') return '미쉐린 빕 구르망';
   if (c === '미쉐린 그린 스타') return '그린 스타';
+  if (c === '흑백요리사 출연') return '흑백요리사';
+  if (c === '네이버 예약 인기') return '네이버 예약';
+  if (c === '광주미식주간 참여매장') return '광주미식주간';
+  if (c === '블루리본 수록') return '블루리본';
   return c;
 }
 
@@ -233,10 +244,11 @@ function updateHome() {
   els.tagValue.textContent = state.tag ?? '상관없음';
   els.cuisineChipValue.textContent = state.filters.cuisineGroup ?? '전체';
   els.crossChip.setAttribute('aria-pressed', String(state.filters.crossOnly));
+  els.brChip.setAttribute('aria-pressed', String(state.filters.blueRibbonOnly));
   els.hoursChip.setAttribute('aria-pressed', String(state.filters.hasHours));
   const count = filterRestaurants(state.restaurants, filters()).length;
   const scope = state.area ? `${state.region} ${state.area}` : state.region;
-  const filtered = state.filters.crossOnly || state.filters.hasHours || state.filters.cuisineGroup;
+  const filtered = state.filters.crossOnly || state.filters.blueRibbonOnly || state.filters.hasHours || state.filters.cuisineGroup;
   els.homeHint.textContent =
     count > 0
       ? `${scope}에서 엄선된 식당 ${count}곳${filtered ? ' (필터 적용)' : ''} · 교차 검증·엄선 등급 순으로 보여드려요`
@@ -292,7 +304,7 @@ function showNotice(title, desc, withRelax) {
         `<button class="ghost" type="button" data-action="relax" data-index="${i}">${esc(opt.label)} · ${opt.count}곳</button>`,
     )
     .join('');
-  const canReset = Boolean(state.area || state.tag || state.filters.crossOnly || state.filters.hasHours || state.filters.cuisineGroup);
+  const canReset = Boolean(state.area || state.tag || state.filters.crossOnly || state.filters.blueRibbonOnly || state.filters.hasHours || state.filters.cuisineGroup);
   const canGoSeoul = state.region !== '서울';
   const fallback =
     options.length === 0 && !canReset && canGoSeoul
@@ -472,7 +484,8 @@ function openDetail(id) {
       <summary>엄선 기준</summary>
       <div class="criteria-body">
         <p>미쉐린 스타·빕 구르망·블루리본 3개, 또는 두 개 이상 출처의 교차 검증 식당을 우선 수록했습니다. 방송·유튜브 단독 소개 식당은 평점 4.2 이상·리뷰 20개 이상인 곳만 선별했습니다.</p>
-        <p>평점·영업시간·메뉴·가격은 네이버지도 공개 페이지(2026-12-25 확인)와 유튜버 맛집 원본(2026-12-20 확인)에서 실제로 확인된 값만 싣고, 확인되지 않은 값은 비워 둡니다(추측 금지).</p>
+        <p>출처 — 블루리본 서베이 공개 매거진(2026 전국·2027 서울 3·2·새 맛집, 2025·2024·2023 공개 명단), 미쉐린 가이드, 지자체 공식 명단(세종사랑맛집·서부내륙권맛집·광주미식주간), 캐치테이블·식신·다이닝코드·코릿·네이버 예약, 아시아 50 베스트, Netflix 흑백요리사, 백년가게, 방송·유튜브.</p>
+        <p>공개된 명단 기준으로 수록했습니다. 블루리본 전체 1~3리본 DB(약 2만 곳)는 블루리본 공식 사이트에서 직접 조회하세요. 평점·영업시간·메뉴·가격은 블루리본 공식 매거진이나 네이버지도 공개 페이지(2026-12-26 확인)에서 실제로 확인된 값만 싣고, 확인되지 않은 값은 비워 둡니다(추측 금지).</p>
       </div>
     </details>`;
 
@@ -796,6 +809,7 @@ function applyFilters(next) {
   if ('area' in next) state.area = next.area;
   if ('tag' in next) state.tag = next.tag;
   if ('crossVerifiedOnly' in next) state.filters.crossOnly = Boolean(next.crossVerifiedOnly);
+  if ('blueRibbonOnly' in next) state.filters.blueRibbonOnly = Boolean(next.blueRibbonOnly);
   if ('hasHours' in next) state.filters.hasHours = Boolean(next.hasHours);
   if ('cuisineGroup' in next) state.filters.cuisineGroup = next.cuisineGroup || null;
   state.page = 0;
@@ -847,9 +861,9 @@ function onClick(event) {
     const opt = lastRelaxOptions[Number(target.dataset.index)];
     if (opt) applyFilters(opt.filters);
   } else if (action === 'reset') {
-    applyFilters({ region: state.region, area: null, tag: null, crossVerifiedOnly: false, hasHours: false, cuisineGroup: null });
+    applyFilters({ region: state.region, area: null, tag: null, crossVerifiedOnly: false, blueRibbonOnly: false, hasHours: false, cuisineGroup: null });
   } else if (action === 'reset-all') {
-    applyFilters({ region: '서울', area: null, tag: null, crossVerifiedOnly: false, hasHours: false, cuisineGroup: null });
+    applyFilters({ region: '서울', area: null, tag: null, crossVerifiedOnly: false, blueRibbonOnly: false, hasHours: false, cuisineGroup: null });
   } else if (action === 'close') {
     closeSheet();
   }
@@ -875,6 +889,12 @@ function init() {
   els.cuisineChip.addEventListener('click', openCuisineSheet);
   els.crossChip.addEventListener('click', () => {
     state.filters.crossOnly = !state.filters.crossOnly;
+    state.page = 0;
+    updateHome();
+    if (state.view === 'results') renderResults();
+  });
+  els.brChip.addEventListener('click', () => {
+    state.filters.blueRibbonOnly = !state.filters.blueRibbonOnly;
     state.page = 0;
     updateHome();
     if (state.view === 'results') renderResults();
