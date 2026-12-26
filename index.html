@@ -10,7 +10,7 @@
   <meta property="og:title" content="거르삼 — 광고 없이 거른 맛집 3곳">
   <meta property="og:description" content="로그인·광고 없이 지역만 고르세요. 미쉐린·블루리본·백년가게·주요 방송이 겹치는 검증된 식당 3곳만 10초 만에 뽑아드립니다.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://choiyongho-git.github.io/top3-eats/">
+  <meta property="og:url" content="https://rjfm3.choiyongho.kr/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>거르삼 — 광고 없이 거른 맛집 3곳</title>
   <script>
@@ -39,7 +39,10 @@
   </header>
 
   <main id="main">
-    <p class="offline-note" id="offlineNote" role="status" hidden></p>
+    <div class="offline-note" id="offlineNote" role="status" hidden>
+      <span id="offlineNoteText"></span>
+      <button class="ghost" id="offlineRetry" type="button">다시 불러오기</button>
+    </div>
 
     <!-- ═══ 추천 홈 ═══ -->
     <section class="hero" id="home" aria-labelledby="heroTitle">

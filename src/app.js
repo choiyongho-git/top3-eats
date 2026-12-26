@@ -51,6 +51,8 @@ const els = {
   error: $('#errorState'),
   errorDetail: $('#errorDetail'),
   offlineNote: $('#offlineNote'),
+  offlineNoteText: $('#offlineNoteText'),
+  offlineRetry: $('#offlineRetry'),
   retryBtn: $('#retryBtn'),
   regionBtn: $('#regionBtn'),
   tagBtn: $('#tagBtn'),
@@ -198,22 +200,38 @@ function ratingText(r) {
 /* ── 데이터 로드 ─────────────────────────── */
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const FETCH_HEADERS_TIMEOUT_MS = 7000;   // 응답 헤더까지 7초 안에 안 오면 끊고 재시도
+const FETCH_BODY_TIMEOUT_MS = 15000;     // 본문 다운로드 15초 타임아웃
 
-/** 상대경로 data/restaurants.json을 가져온다 — 실패 시 3회 재시도(서브패스·커스텀 도메인 모두 ./ 기준 상대경로) */
+/** 상대경로 data/restaurants.json을 가져온다 — 실패 시 3회 재시도(서브패스·커스텀 도메인 모두 ./ 기준 상대경로)
+ *  응답 헤더 7초·본문 15초 타임아웃을 두어 연결이 멈춰도 로딩 화면에서 영원히 못 빠져나오지 않는다 */
 async function fetchRestaurants() {
   let lastError = null;
   for (let attempt = 0; attempt < 3; attempt += 1) {
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    let timer = null;
+    const arm = (ms) => {
+      if (!ctrl) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, ms);
+    };
     try {
-      const res = await fetch('data/restaurants.json', { cache: attempt === 0 ? 'default' : 'reload' });
+      arm(FETCH_HEADERS_TIMEOUT_MS);
+      const opts = { cache: attempt === 0 ? 'default' : 'reload' };
+      if (ctrl) opts.signal = ctrl.signal;
+      const res = await fetch('data/restaurants.json', opts);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      arm(FETCH_BODY_TIMEOUT_MS);
       const json = await res.json();
       if (!Array.isArray(json.restaurants) || json.restaurants.length === 0) {
         throw new Error('빈 데이터(restaurants[])');
       }
       return json.restaurants;
     } catch (err) {
-      lastError = err;
+      lastError = err && err.name === 'AbortError' ? new Error('응답 시간 초과') : err;
       if (attempt < 2) await sleep(250 * (attempt + 1));
+    } finally {
+      window.clearTimeout(timer);
     }
   }
   throw lastError;
@@ -238,7 +256,7 @@ function applyRestaurants(list, source) {
   buildListFilters();
   els.offlineNote.hidden = source !== 'fallback';
   if (source === 'fallback') {
-    els.offlineNote.textContent = `네트워크 연결이 원활하지 않아 간편 데이터(상위 ${list.length}곳)로 보여드리고 있어요. 다시 불러오기를 누르면 전체 목록을 다시 불러옵니다.`;
+    els.offlineNoteText.textContent = `네트워크 연결이 원활하지 않아 간편 데이터(상위 ${list.length}곳)로 보여드리고 있어요.`;
   }
   els.loading.hidden = true;
   setView('home');
@@ -253,6 +271,7 @@ async function loadData() {
   els.error.hidden = true;
   els.errorDetail.hidden = true;
   els.loading.hidden = false;
+  els.offlineNote.hidden = true;
 
   try {
     const list = await fetchRestaurants();
@@ -1126,6 +1145,7 @@ function init() {
   els.listBtn.addEventListener('click', () => switchTab('list'));
   els.savedGoList.addEventListener('click', () => switchTab('list'));
   els.retryBtn.addEventListener('click', loadData);
+  els.offlineRetry.addEventListener('click', loadData);
   els.sheetClose.addEventListener('click', closeSheet);
   els.backdrop.addEventListener('click', closeSheet);
 
