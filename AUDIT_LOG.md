@@ -2,6 +2,47 @@
 
 ---
 
+## 🗺️ 권역별 네이버지도 모음 탭 — 8권역 899곳 · 저장 체크 · CSV 다운로드 (2026-12-30 · `georeusam-final`)
+
+> 커밋 `3de96f8` (코드·데이터·테스트) → 이 AUDIT_LOG 커밋 · 라이브 https://rjfm3.choiyongho.kr/ 자동 배포 완료
+> 테스트 `/workspace/.local/bin/node --test tests/*.test.js` **63/63 PASS** · Playwright 로컬·라이브 **0 failures**
+
+### 1) 추가한 것
+- 하단 탭 4번째 **`지도 모음`** (`#tabMaps` → `#mapsView`) — 기존 검흰/크림 토큰만 사용, 탭 56px · 모든 터치 타깃 44px↑
+- 8개 권역 가로 스크롤 칩(권역별 개수 포함) + `899곳` 표시
+- 각 행: 저장 체크 토글(44px) · 이름 · 세부지역/카테고리 · `장소`(placeId 직통)/`검색` 배지 · `네이버지도 ↗` (`target="_blank"` · `rel="noopener noreferrer"`)
+- 진행률 `N / M 저장함` + 진행 바 — `localStorage` 키 `georeusam-map-checked` (기기별 저장, 새로고침해도 유지)
+- 검색(이름·세부지역·시도·음식) · `저장 안 한 곳만` 토글 · 40곳씩 더 보기
+- `지도 목록 파일 받기 (CSV)` → `data/georeusam-naver-maps.csv` (UTF-8 BOM · 7열 · 899행 · 114,701 B)
+- 데이터 `data/georeusam-naver-maps.json` (175,225 B) — `restaurants.json` 899곳과 id·이름·지역·세부지역·음식·URL 1:1 일치 확인(테스트가 검사)
+- 파일: `src/map-lists.js` (순수 로직) · `tests/map-lists.test.js` (4 tests) · 데이터 로드 실패 시 `지도 목록을 불러오지 못했어요.` + `다시 불러오기`
+
+### 2) 권역별 개수 (총 899곳 · 장소 645 · 검색 254)
+
+| 권역 | 전체 | 장소(placeId) | 검색 |
+|---|---:|---:|---:|
+| 서울 | 354 | 242 | 112 |
+| 부산 | 140 | 112 | 28 |
+| 충청·대전·세종 | 110 | 96 | 14 |
+| 전라·광주 | 103 | 71 | 32 |
+| 제주 | 55 | 36 | 19 |
+| 경상·대구·울산 | 51 | 37 | 14 |
+| 경기·인천 | 49 | 32 | 17 |
+| 강원 | 37 | 19 | 18 |
+
+### 3) 검증
+- 단위·정적 테스트 **63/63 PASS** (기존 59 + 지도 모음 4): 데이터 1:1 대조 · CSV BOM/헤더/899행 · 순수 로직 · UI/스타일 요구사항
+- 로컬 Playwright `/workspace/_scratch/georeusam_maps_verify.py` PASS · 390 light/dark + 375 light + 430 dark: 권역 칩 8개·개수, 기본 서울 `0 / 354 저장함`, 강원 37곳 `0 / 37 저장함`, 저장 체크 2곳 → `2 / 37 저장함`, 새로고침 뒤 유지, `저장 안 한 곳만` 35곳, 검색 `국수`/빈 결과, CSV 클릭 다운로드 파일명 `거르삼_네이버지도_모음_899곳.csv`·BOM·900행, CSV HTTP 200, 데이터 차단 → 오류 → `다시 불러오기` 복구, 가로 overflow 0, 콘솔/페이지 에러 0
+- 라이브 Playwright `MODE=live`(https://rjfm3.choiyongho.kr/) **PASS · 0 failures** · 라이브 `data/georeusam-naver-maps.json` 200 (175,225 B) · `.csv` 200 (`text/csv; charset=utf-8`, 114,701 B)
+- 스크린샷: `/workspace/screenshots/georeusam-maps/live/` (390 light 01~05 · 390 dark 01~04 · 375 · 430) · 로컬분 `/workspace/screenshots/georeusam-maps/local/`
+
+### 4) 한계
+- 지도 목록은 `restaurants.json`과 별도 파일(`georeusam-naver-maps.json`)을 탭을 열 때 1회 불러온다 — 실패 시 안내 + 다시 불러오기(검증됨).
+- 링크는 2026-12-28 조사분 그대로이며 개별 장소의 영업 상태를 새로 확인하지 않았다(검색 링크 254곳은 placeId 미확보로 이름·지역 검색 결과로 열림).
+- 기존 서비스(`/workspace/_scratch/georeusam_verify.py`)는 2026-12-26 리뷰/문의 개편 이전 기대값(리뷰 요약·이메일 평문)으로 인해 리뷰 관련 24건만 실패 — 이번 변경과 무관(나머지 흐름은 통과).
+
+---
+
 ## 🛡️ polish-hub-and-fix-georeusam — 로딩 실패(`0곳`) 실측 점검 · 타임아웃·폴백 버튼·도메인 교정 (2026-12-26 · `polish-hub-and-fix-georeusam` 브랜치, `georeusam-final`·`main` 미변경)
 
 > 브랜치: `georeusam-final`(`4d9fa31`)에서 분기한 `polish-hub-and-fix-georeusam` (origin에 푸시) · 코드 변경 `f2c3747` · 이 AUDIT_LOG 커밋이 마지막
