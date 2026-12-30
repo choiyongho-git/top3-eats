@@ -39,15 +39,18 @@
 ## 폴더 · 데이터 구조
 
 ```
-index.html               화면 한 장 (추천 홈 / 결과 / 전체 목록 / 저장함 + 리뷰·관리자 문의 + 바텀시트 + 하단 탭)
+index.html               화면 한 장 (추천 홈 / 결과 / 전체 목록 / 지도 모음 / 저장함 + 리뷰·관리자 문의 + 바텀시트 + 하단 탭)
 styles.css               스타일 (라이트·다크, 모바일 우선, 44px 터치 타깃, 16px 입력)
-src/app.js               데이터 로드·렌더·이벤트 (탭·필터·시트·저장함·테마·리뷰)
+src/app.js               데이터 로드·렌더·이벤트 (탭·필터·시트·저장함·지도 모음·테마·리뷰)
 src/select-top3.js       선별 로직 (순수 함수: 등급·3축 정렬, 필터·검색, 3곳 순환, 저장함 유틸)
+src/map-lists.js         지도 모음 순수 로직 (권역 진행률·저장 체크·검색/미저장 필터)
 src/fallback-data.js     네트워크 실패 시 폴백 — 상위 150곳 간편 데이터(동적 import, 정상 로드 때 안 받음)
 data/restaurants.json    식당 데이터 899곳 + meta (minify · 1.72MB)
+data/georeusam-naver-maps.json  권역별 네이버지도 모음 8권역 899곳 (장소 645 · 검색 254)
+data/georeusam-naver-maps.csv   같은 내용 CSV (UTF-8 BOM · 지도 모음 탭 다운로드 버튼)
 data/types.d.ts          데이터 타입 정의
 data/README.md           엄선 기준 · 3축 스키마 · 출처 기록 규칙
-tests/*.test.js          node:test 단위·정적 검증 (59개)
+tests/*.test.js          node:test 단위·정적 검증 (63개)
 AUDIT_LOG.md             단계별 작업 기록 (최신이 맨 위) — 최상단 요약 참고
 AGENTS.md / CLAUDE.md    다른 AI 코딩 도구용 인수인계 문서
 favicon.svg robots.txt sitemap.xml vercel.json   (메타·정적 배포 설정)

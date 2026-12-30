@@ -1,0 +1,900 @@
+﻿권역,시도,세부지역,식당명,카테고리,링크유형,네이버지도URL
+서울,서울,강남구,가겐,가이세키,장소,https://map.naver.com/p/entry/place/1618063021
+서울,서울,강남구,밍글스,컨템포러리 한식,장소,https://map.naver.com/p/entry/place/35215752
+서울,서울,강남구,미토우,가이세키·일식,검색,https://map.naver.com/p/search/%EB%AF%B8%ED%86%A0%EC%9A%B0%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,권숙수,모던 한식,검색,https://map.naver.com/p/search/%EA%B6%8C%EC%88%99%EC%88%98%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,스와니예,컨템포러리,검색,https://map.naver.com/p/search/%EC%8A%A4%EC%99%80%EB%8B%88%EC%98%88%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,알라프리마,컨템포러리,검색,https://map.naver.com/p/search/%EC%95%8C%EB%9D%BC%ED%94%84%EB%A6%AC%EB%A7%88%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,정식당,뉴코리안,검색,https://map.naver.com/p/search/%EC%A0%95%EC%8B%9D%EB%8B%B9%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,용산구,모수서울,컨템포러리,검색,https://map.naver.com/p/search/%EB%AA%A8%EC%88%98%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+서울,서울,중구,소수헌,스시,검색,https://map.naver.com/p/search/%EC%86%8C%EC%88%98%ED%97%8C%20%EC%A4%91%EA%B5%AC
+서울,서울,강남구,고료리켄,모던 재패니즈,검색,https://map.naver.com/p/search/%EA%B3%A0%EB%A3%8C%EB%A6%AC%EC%BC%84%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,중구,라망시크레,컨템포러리 프렌치,검색,https://map.naver.com/p/search/%EB%9D%BC%EB%A7%9D%EC%8B%9C%ED%81%AC%EB%A0%88%20%EC%A4%91%EA%B5%AC
+서울,서울,강남구,라미띠에,프렌치,검색,https://map.naver.com/p/search/%EB%9D%BC%EB%AF%B8%EB%9D%A0%EC%97%90%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,무오키,컨템포러리 프렌치,검색,https://map.naver.com/p/search/%EB%AC%B4%EC%98%A4%ED%82%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,세븐스도어,컨템포러리,검색,https://map.naver.com/p/search/%EC%84%B8%EB%B8%90%EC%8A%A4%EB%8F%84%EC%96%B4%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,종로구,온지음,모던 한식,검색,https://map.naver.com/p/search/%EC%98%A8%EC%A7%80%EC%9D%8C%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,강남구,이타닉가든,뉴코리안,검색,https://map.naver.com/p/search/%EC%9D%B4%ED%83%80%EB%8B%89%EA%B0%80%EB%93%A0%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,하네,스시,검색,https://map.naver.com/p/search/%ED%95%98%EB%84%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,중구,호빈,중식,검색,https://map.naver.com/p/search/%ED%98%B8%EB%B9%88%20%EC%A4%91%EA%B5%AC
+서울,서울,강남구,강민철레스토랑,프렌치,검색,https://map.naver.com/p/search/%EA%B0%95%EB%AF%BC%EC%B2%A0%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,솔밤,뉴코리안,검색,https://map.naver.com/p/search/%EC%86%94%EB%B0%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,용산구,제로컴플렉스,컨템포러리 프렌치,검색,https://map.naver.com/p/search/%EC%A0%9C%EB%A1%9C%EC%BB%B4%ED%94%8C%EB%A0%89%EC%8A%A4%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+서울,서울,강남구,홍보각,중식,장소,https://map.naver.com/p/entry/place/1151061731
+서울,서울,강남구,삼원가든,한우 갈비,검색,https://map.naver.com/p/search/%EC%82%BC%EC%9B%90%EA%B0%80%EB%93%A0%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,중구,기가스,지중해식,검색,https://map.naver.com/p/search/%EA%B8%B0%EA%B0%80%EC%8A%A4%20%EC%A4%91%EA%B5%AC
+서울,서울,중구,스시조,스시,검색,https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EC%A1%B0%20%EC%A4%91%EA%B5%AC
+서울,서울,중구,아리아께,가이세키·스시,검색,https://map.naver.com/p/search/%EC%95%84%EB%A6%AC%EC%95%84%EA%BB%98%20%EC%A4%91%EA%B5%AC
+서울,서울,중구,팔선,중식,검색,https://map.naver.com/p/search/%ED%8C%94%EC%84%A0%20%EC%A4%91%EA%B5%AC
+서울,서울,강남구,파씨오네,프렌치,검색,https://map.naver.com/p/search/%ED%8C%8C%EC%94%A8%EC%98%A4%EB%84%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,종로구,용금옥,추어탕,장소,https://map.naver.com/p/entry/place/12968683
+서울,서울,마포구,역전회관,불고기,검색,https://map.naver.com/p/search/%EC%97%AD%EC%A0%84%ED%9A%8C%EA%B4%80%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+서울,서울,서초구,3대 삼계장인,삼계탕,검색,https://map.naver.com/p/search/3%EB%8C%80%20%EC%82%BC%EA%B3%84%EC%9E%A5%EC%9D%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC
+서울,서울,중구,금돼지식당,돼지고기구이,장소,https://map.naver.com/p/entry/place/37869877
+서울,서울,중구,필동면옥,평양냉면,장소,https://map.naver.com/p/entry/place/11678838
+서울,서울,중구,고사리 익스프레스,비건,검색,https://map.naver.com/p/search/%EA%B3%A0%EC%82%AC%EB%A6%AC%20%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4%20%EC%A4%91%EA%B5%AC
+서울,서울,중구,우래옥,평양냉면,검색,https://map.naver.com/p/search/%EC%9A%B0%EB%9E%98%EC%98%A5%20%EC%A4%91%EA%B5%AC
+서울,서울,종로구,대성집,도가니탕,검색,https://map.naver.com/p/search/%EB%8C%80%EC%84%B1%EC%A7%91%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,마포구,마포옥,설렁탕,검색,https://map.naver.com/p/search/%EB%A7%88%ED%8F%AC%EC%98%A5%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+서울,서울,마포구,옥동식,돼지국밥,검색,https://map.naver.com/p/search/%EC%98%A5%EB%8F%99%EC%8B%9D%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+서울,서울,마포구,황금콩밭,두부,검색,https://map.naver.com/p/search/%ED%99%A9%EA%B8%88%EC%BD%A9%EB%B0%AD%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+서울,서울,종로구,황생가 칼국수,칼국수,검색,https://map.naver.com/p/search/%ED%99%A9%EC%83%9D%EA%B0%80%20%EC%B9%BC%EA%B5%AD%EC%88%98%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,종로구,삼청동 수제비,수제비,검색,https://map.naver.com/p/search/%EC%82%BC%EC%B2%AD%EB%8F%99%20%EC%88%98%EC%A0%9C%EB%B9%84%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,종로구,미진,메밀국수,검색,https://map.naver.com/p/search/%EB%AF%B8%EC%A7%84%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,종로구,자하 손만두,만두,검색,https://map.naver.com/p/search/%EC%9E%90%ED%95%98%20%EC%86%90%EB%A7%8C%EB%91%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,영등포구,정인면옥,평양냉면,검색,https://map.naver.com/p/search/%EC%A0%95%EC%9D%B8%EB%A9%B4%EC%98%A5%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC
+서울,서울,서초구,양양 메밀 막국수,막국수,검색,https://map.naver.com/p/search/%EC%96%91%EC%96%91%20%EB%A9%94%EB%B0%80%20%EB%A7%89%EA%B5%AD%EC%88%98%20%EC%84%9C%EC%B4%88%EA%B5%AC
+서울,서울,서초구,임병주 산동 칼국수,칼국수,검색,https://map.naver.com/p/search/%EC%9E%84%EB%B3%91%EC%A3%BC%20%EC%82%B0%EB%8F%99%20%EC%B9%BC%EA%B5%AD%EC%88%98%20%EC%84%9C%EC%B4%88%EA%B5%AC
+서울,서울,서초구,스바루,소바,검색,https://map.naver.com/p/search/%EC%8A%A4%EB%B0%94%EB%A3%A8%20%EC%84%9C%EC%B4%88%EA%B5%AC
+서울,서울,중구,유림면,메밀국수,검색,https://map.naver.com/p/search/%EC%9C%A0%EB%A6%BC%EB%A9%B4%20%EC%A4%91%EA%B5%AC
+서울,서울,강남구,만두집,만두,검색,https://map.naver.com/p/search/%EB%A7%8C%EB%91%90%EC%A7%91%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,마포구,진진,중식,검색,https://map.naver.com/p/search/%EC%A7%84%EC%A7%84%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+서울,서울,마포구,오레노 라멘,라멘,검색,https://map.naver.com/p/search/%EC%98%A4%EB%A0%88%EB%85%B8%20%EB%9D%BC%EB%A9%98%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+서울,서울,마포구,사루카메,라멘,검색,https://map.naver.com/p/search/%EC%82%AC%EB%A3%A8%EC%B9%B4%EB%A9%94%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+서울,서울,마포구,니시무라멘,라멘,검색,https://map.naver.com/p/search/%EB%8B%88%EC%8B%9C%EB%AC%B4%EB%9D%BC%EB%A9%98%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+서울,서울,종로구,개성만두 궁,만두,검색,https://map.naver.com/p/search/%EA%B0%9C%EC%84%B1%EB%A7%8C%EB%91%90%20%EA%B6%81%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,서초구,꿉당,바비큐,검색,https://map.naver.com/p/search/%EA%BF%89%EB%8B%B9%20%EC%84%9C%EC%B4%88%EA%B5%AC
+서울,서울,중구,소바키리 스즈,소바,검색,https://map.naver.com/p/search/%EC%86%8C%EB%B0%94%ED%82%A4%EB%A6%AC%20%EC%8A%A4%EC%A6%88%20%EC%A4%91%EA%B5%AC
+서울,서울,종로구,안덕,한식,검색,https://map.naver.com/p/search/%EC%95%88%EB%8D%95%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,용산구,오일제,한식,검색,https://map.naver.com/p/search/%EC%98%A4%EC%9D%BC%EC%A0%9C%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+서울,서울,중구,태극당,베이커리,검색,https://map.naver.com/p/search/%ED%83%9C%EA%B7%B9%EB%8B%B9%20%EC%A4%91%EA%B5%AC
+서울,서울,종로구,이문설농탕,설렁탕,검색,https://map.naver.com/p/search/%EC%9D%B4%EB%AC%B8%EC%84%A4%EB%86%8D%ED%83%95%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,중구,진주회관,콩국수·부대찌개,검색,https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%ED%9A%8C%EA%B4%80%20%EC%A4%91%EA%B5%AC
+서울,서울,강서구,신촌기사식당,백반,검색,https://map.naver.com/p/search/%EC%8B%A0%EC%B4%8C%EA%B8%B0%EC%82%AC%EC%8B%9D%EB%8B%B9%20%EA%B0%95%EC%84%9C%EA%B5%AC
+서울,서울,용산구,창성옥,해장국,검색,https://map.naver.com/p/search/%EC%B0%BD%EC%84%B1%EC%98%A5%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+서울,서울,중구,황평집,닭곰탕,장소,https://map.naver.com/p/entry/place/1192717326
+서울,서울,종로구,핏제리아오,피자,장소,https://map.naver.com/p/entry/place/33646740
+서울,서울,중구,주전,전·빈대떡,장소,https://map.naver.com/p/entry/place/1143252055
+서울,서울,중구,오프레,프랑스식,장소,https://map.naver.com/p/entry/place/2097765632
+서울,서울,용산구,테이블포포,이탈리아식,장소,https://map.naver.com/p/entry/place/20561198
+서울,서울,강남구,코자차,이노베이티브퀴진,장소,https://map.naver.com/p/entry/place/1777546474
+서울,서울,강남구,노뜨르,프렌치비스트로,장소,https://map.naver.com/p/entry/place/2078649255
+서울,서울,중구,라연,한식,장소,https://map.naver.com/p/entry/place/37402189
+서울,서울,강남구,레스쁘아뒤이부,프랑스식,장소,https://map.naver.com/p/entry/place/13400580
+서울,서울,중구,베수비오,이탈리아식,장소,https://map.naver.com/p/entry/place/1018077796
+서울,서울,종로구,아사달,모던한식,장소,https://map.naver.com/p/entry/place/2034393096
+서울,서울,강남구,쵸이닷,이탈리아식,장소,https://map.naver.com/p/entry/place/280965665
+서울,서울,마포구,강동원,중식당,장소,https://map.naver.com/p/entry/place/1835965631
+서울,서울,양천구,골목집,포장마차,장소,https://map.naver.com/p/entry/place/478983807
+서울,서울,강남구,기와강,코리안 컨템퍼러리,장소,https://map.naver.com/p/entry/place/1972745964
+서울,서울,강남구,김영모과자점,카페·디저트,장소,https://map.naver.com/p/entry/place/12447840
+서울,서울,강남구,꼴라쥬,프렌치 컨템퍼러리,장소,https://map.naver.com/p/entry/place/1424914742
+서울,서울,성북구,나폴레옹과자점,카페·디저트,장소,https://map.naver.com/p/entry/place/11627707
+서울,서울,서대문구,다크에디션커피,커피전문점,장소,https://map.naver.com/p/entry/place/1779458685
+서울,서울,마포구,띵하우,중식당,장소,https://map.naver.com/p/entry/place/2028562136
+서울,서울,강남구,레귬,비건,장소,https://map.naver.com/p/entry/place/1242749379
+서울,서울,강남구,레스토랑산,이노베이티브,장소,https://map.naver.com/p/entry/place/1690473266
+서울,서울,중구,부산숯불갈비,"육류,고기요리",장소,https://map.naver.com/p/entry/place/11724795
+서울,서울,용산구,소울,컨템퍼러리,장소,https://map.naver.com/p/entry/place/1498888781
+서울,서울,영등포구,송죽장,중식당,장소,https://map.naver.com/p/entry/place/1265614058
+서울,서울,강남구,스시마츠모토,스시,장소,https://map.naver.com/p/entry/place/1761497609
+서울,서울,강남구,스틱윗미,초콜릿,검색,https://map.naver.com/p/search/%EC%8A%A4%ED%8B%B1%EC%9C%97%EB%AF%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8
+서울,서울,강남구,에빗,이노베이티브,장소,https://map.naver.com/p/entry/place/1838135293
+서울,서울,중구,오장동흥남집본점,냉면,장소,https://map.naver.com/p/entry/place/11678488
+서울,서울,중구,우정,떡볶이,장소,https://map.naver.com/p/entry/place/33878641
+서울,서울,강남구,이스트,컨템퍼러리,장소,https://map.naver.com/p/entry/place/1072303582
+서울,서울,성동구,제일곱창본점,"곱창,막창,양",장소,https://map.naver.com/p/entry/place/152310007
+서울,서울,마포구,진미식당,게요리,장소,https://map.naver.com/p/entry/place/19862126
+서울,서울,중구,진주집,"곰탕,설렁탕",장소,https://map.naver.com/p/entry/place/11719946
+서울,서울,강남구,프레드므아청담,샌드위치,검색,https://map.naver.com/p/search/%ED%94%84%EB%A0%88%EB%93%9C%EB%AF%80%EC%95%84%EC%B2%AD%EB%8B%B4%20%EC%84%9C%EC%9A%B8
+서울,서울,강남구,하쿠시,일식,장소,https://map.naver.com/p/entry/place/2083675853
+서울,서울,강남구,한일관,한정식,장소,https://map.naver.com/p/entry/place/11680226
+서울,서울,강남구,블그레,모던한식,장소,https://map.naver.com/p/entry/place/1776674742
+서울,서울,강남구,이목스모크다이닝,바비큐,장소,https://map.naver.com/p/entry/place/1476497628
+서울,서울,중구,주옥,뉴코리안,검색,https://map.naver.com/p/search/%EC%A3%BC%EC%98%A5%20%EC%A4%91%EA%B5%AC
+서울,서울,종로구,한식공간,모던한식,검색,https://map.naver.com/p/search/%ED%95%9C%EC%8B%9D%EA%B3%B5%EA%B0%84%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,강남구,다이닝마,일반중식,장소,https://map.naver.com/p/entry/place/1185252614
+서울,서울,종로구,더그린테이블,프랑스식,장소,https://map.naver.com/p/entry/place/20656330
+서울,서울,종로구,도림,일반중식,장소,https://map.naver.com/p/entry/place/1335290092
+서울,서울,중구,도원,일반중식,장소,https://map.naver.com/p/entry/place/1210136592
+서울,서울,강남구,미피아체,이탈리아식,장소,https://map.naver.com/p/entry/place/11679313
+서울,서울,강남구,벽제갈비더청담,소고기구이,장소,https://map.naver.com/p/entry/place/1848781281
+서울,서울,성동구,본앤브레드,소고기구이,장소,https://map.naver.com/p/entry/place/1578478170
+서울,서울,강서구,봉래헌,한정식,장소,https://map.naver.com/p/entry/place/11678840
+서울,서울,강남구,비스트로드욘트빌,프랑스식,검색,https://map.naver.com/p/search/%EB%B9%84%EC%8A%A4%ED%8A%B8%EB%A1%9C%EB%93%9C%EC%9A%98%ED%8A%B8%EB%B9%8C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8
+서울,서울,용산구,소울다이닝,모던한식,검색,https://map.naver.com/p/search/%EC%86%8C%EC%9A%B8%EB%8B%A4%EC%9D%B4%EB%8B%9D%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+서울,서울,중구,콘티넨탈,프랑스식,장소,https://map.naver.com/p/entry/place/11714509
+서울,서울,송파구,한국의집,한정식,장소,https://map.naver.com/p/entry/place/1470649289
+서울,서울,용산구,JL디저트바,카페·디저트,검색,https://map.naver.com/p/search/JL%EB%94%94%EC%A0%80%ED%8A%B8%EB%B0%94%20%EC%84%9C%EC%9A%B8
+서울,서울,강남구,게방식당,게장,장소,https://map.naver.com/p/entry/place/793407871
+서울,서울,종로구,경인미술관전통다원,카페·디저트,검색,https://map.naver.com/p/search/%EA%B2%BD%EC%9D%B8%EB%AF%B8%EC%88%A0%EA%B4%80%EC%A0%84%ED%86%B5%EB%8B%A4%EC%9B%90%20%EC%84%9C%EC%9A%B8
+서울,서울,성동구,계월,곰탕,장소,https://map.naver.com/p/entry/place/1317631172
+서울,서울,강남구,곰탕랩,곰탕,검색,https://map.naver.com/p/search/%EA%B3%B0%ED%83%95%EB%9E%A9%20%EC%84%9C%EC%9A%B8
+서울,서울,마포구,교다이야,우동,장소,https://map.naver.com/p/entry/place/36864685
+서울,서울,강남구,기욤,카페·디저트,장소,https://map.naver.com/p/entry/place/13093133
+서울,서울,서초구,김씨부인,카페·디저트,장소,https://map.naver.com/p/entry/place/1190246958
+서울,서울,종로구,나무사이로내자,카페·디저트,장소,https://map.naver.com/p/entry/place/33431802
+서울,서울,강서구,낙원,소갈비,장소,https://map.naver.com/p/entry/place/896189923
+서울,서울,용산구,능동미나리,곰탕,장소,https://map.naver.com/p/entry/place/1036043935
+서울,서울,중구,다만프레르,카페·디저트,검색,https://map.naver.com/p/search/%EB%8B%A4%EB%A7%8C%ED%94%84%EB%A0%88%EB%A5%B4%20%EC%84%9C%EC%9A%B8
+서울,서울,마포구,담택,라멘,장소,https://map.naver.com/p/entry/place/1068351637
+서울,서울,강남구,당옥,카페·디저트,장소,https://map.naver.com/p/entry/place/1851241547
+서울,서울,강남구,듀자미,카페·디저트,장소,https://map.naver.com/p/entry/place/13574087
+서울,서울,서대문구,디폴트밸류,카페·디저트,장소,https://map.naver.com/p/entry/place/1304058353
+서울,서울,마포구,딥블루레이크,카페·디저트,장소,https://map.naver.com/p/entry/place/37654332
+서울,서울,성동구,뛰뚜아멍,프렌치,검색,https://map.naver.com/p/search/%EB%9A%9C%EB%9A%9C%EC%95%84%EB%A9%8D%20%EC%84%9C%EC%9A%B8
+서울,서울,강남구,레스토랑알렌,컨템퍼러리,장소,https://map.naver.com/p/entry/place/1757111290
+서울,서울,종로구,레스토랑주은,한식,장소,https://map.naver.com/p/entry/place/1064950180
+서울,서울,중구,르빵,카페·디저트,장소,https://map.naver.com/p/entry/place/37520301
+서울,서울,마포구,리치몬드과자점,카페·디저트,장소,https://map.naver.com/p/entry/place/31583489
+서울,서울,강남구,마얘,카페·디저트,장소,https://map.naver.com/p/entry/place/1291021770
+서울,서울,서초구,맷돌,멕시칸,장소,https://map.naver.com/p/entry/place/11718655
+서울,서울,성동구,메쉬커피,카페·디저트,장소,https://map.naver.com/p/entry/place/36276169
+서울,서울,서초구,메종엠오,카페·디저트,장소,https://map.naver.com/p/entry/place/1152554768
+서울,서울,강남구,면서울,국수,장소,https://map.naver.com/p/entry/place/1881172296
+서울,서울,중랑구,명월관,소갈비,장소,https://map.naver.com/p/entry/place/2028172872
+서울,서울,용산구,무니,일식,장소,https://map.naver.com/p/entry/place/1013996143
+서울,서울,마포구,미필담,만두,장소,https://map.naver.com/p/entry/place/1006791410
+서울,서울,서초구,밀갸또,카페·디저트,검색,https://map.naver.com/p/search/%EB%B0%80%EA%B0%B8%EB%98%90%20%EC%84%9C%EC%9A%B8
+서울,서울,마포구,베이스이즈나이스,베지테리안,장소,https://map.naver.com/p/entry/place/1389171340
+서울,서울,종로구,비원떡집,카페·디저트,장소,https://map.naver.com/p/entry/place/11600790
+서울,서울,송파구,비채나,한식,장소,https://map.naver.com/p/entry/place/31076200
+서울,서울,강남구,빈호,컨템퍼러리,장소,https://map.naver.com/p/entry/place/1704712793
+서울,서울,강남구,삐아프,카페·디저트,검색,https://map.naver.com/p/search/%EC%82%90%EC%95%84%ED%94%84%20%EC%84%9C%EC%9A%B8
+서울,서울,마포구,서교난면방,국수,장소,https://map.naver.com/p/entry/place/1906492218
+서울,서울,중구,서령,메밀국수,장소,https://map.naver.com/p/entry/place/1304551192
+서울,서울,마포구,소금집델리,카페·디저트,장소,https://map.naver.com/p/entry/place/1956949040
+서울,서울,강남구,스몰배치서울,카페·디저트,검색,https://map.naver.com/p/search/%EC%8A%A4%EB%AA%B0%EB%B0%B0%EC%B9%98%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8
+서울,서울,강남구,스시카네사카,스시,장소,https://map.naver.com/p/entry/place/2068888032
+서울,서울,강남구,스위트에삐,카페·디저트,검색,https://map.naver.com/p/search/%EC%8A%A4%EC%9C%84%ED%8A%B8%EC%97%90%EC%82%90%20%EC%84%9C%EC%9A%B8
+서울,서울,성동구,아도르,카페·디저트,장소,https://map.naver.com/p/entry/place/1454032530
+서울,서울,마포구,아이덴티티커피랩,카페·디저트,장소,https://map.naver.com/p/entry/place/1158294547
+서울,서울,성북구,안암,돼지국밥,장소,https://map.naver.com/p/entry/place/36297984
+서울,서울,용산구,알트에이,비건,장소,https://map.naver.com/p/entry/place/1959867857
+서울,서울,서초구,앨리스프로젝트,카페·디저트,장소,https://map.naver.com/p/entry/place/1256201853
+서울,서울,종로구,어니언(안국점),카페·디저트,검색,https://map.naver.com/p/search/%EC%96%B4%EB%8B%88%EC%96%B8%28%EC%95%88%EA%B5%AD%EC%A0%90%29%20%EC%84%9C%EC%9A%B8
+서울,서울,용산구,에스콘디도,멕시칸,장소,https://map.naver.com/p/entry/place/1972645921
+서울,서울,용산구,엘카페커피로스터스,카페·디저트,장소,https://map.naver.com/p/entry/place/19570596
+서울,서울,중구,오뗄두스,카페·디저트,장소,https://map.naver.com/p/entry/place/31564561
+서울,서울,영등포구,오월의종,카페·디저트,장소,https://map.naver.com/p/entry/place/1851308173
+서울,서울,송파구,옥돌현옥,냉면,장소,https://map.naver.com/p/entry/place/1101561233
+서울,서울,용산구,우스블랑,카페·디저트,장소,https://map.naver.com/p/entry/place/1699309891
+서울,서울,종로구,유유안,중식,장소,https://map.naver.com/p/entry/place/37402390
+서울,서울,도봉구,유한,타이,장소,https://map.naver.com/p/entry/place/1797217840
+서울,서울,강남구,윤서울,한식,장소,https://map.naver.com/p/entry/place/1698341503
+서울,서울,강남구,익스퀴진,컨템퍼러리,장소,https://map.naver.com/p/entry/place/38781115
+서울,서울,광진구,정면,국수,장소,https://map.naver.com/p/entry/place/1765453403
+서울,서울,강남구,젠제로,카페·디저트,장소,https://map.naver.com/p/entry/place/505338596
+서울,서울,영등포구,커피리브레,카페·디저트,장소,https://map.naver.com/p/entry/place/37039572
+서울,서울,강동구,커피몽타주,카페·디저트,장소,https://map.naver.com/p/entry/place/31905764
+서울,서울,서초구,크레미엘,카페·디저트,장소,https://map.naver.com/p/entry/place/1769814833
+서울,서울,마포구,펠앤콜,카페·디저트,장소,https://map.naver.com/p/entry/place/20362335
+서울,서울,중구,펠트커피(청계천점),카페·디저트,검색,https://map.naver.com/p/search/%ED%8E%A0%ED%8A%B8%EC%BB%A4%ED%94%BC%28%EC%B2%AD%EA%B3%84%EC%B2%9C%EC%A0%90%29%20%EC%84%9C%EC%9A%B8
+서울,서울,영등포구,폴앤폴리나,카페·디저트,장소,https://map.naver.com/p/entry/place/21052525
+서울,서울,마포구,프릳츠,카페·디저트,장소,https://map.naver.com/p/entry/place/35524251
+서울,서울,마포구,피에트라,카페·디저트,장소,https://map.naver.com/p/entry/place/1741866041
+서울,서울,종로구,할매집,한식,장소,https://map.naver.com/p/entry/place/19489992
+서울,서울,종로구,합,카페·디저트,장소,https://map.naver.com/p/entry/place/1132601320
+서울,서울,마포구,합정옥,곰탕,장소,https://map.naver.com/p/entry/place/37434385
+서울,서울,종로구,호라파,타이,장소,https://map.naver.com/p/entry/place/1910457283
+서울,서울,영등포구,화해당,게장,장소,https://map.naver.com/p/entry/place/35379094
+서울,서울,중구,무궁화,모던한식,검색,https://map.naver.com/p/search/%EB%AC%B4%EA%B6%81%ED%99%94%20%EC%A4%91%EA%B5%AC
+서울,서울,성동구,계월곰탕,닭곰탕,검색,https://map.naver.com/p/search/%EA%B3%84%EC%9B%94%EA%B3%B0%ED%83%95%20%EC%84%B1%EB%8F%99%EA%B5%AC
+서울,서울,중구,광화문국밥,한식,장소,https://map.naver.com/p/entry/place/781105443
+서울,서울,송파구,교양식사,양갈비,장소,https://map.naver.com/p/entry/place/1229337753
+서울,서울,용산구,구복만두,"칼국수,만두",장소,https://map.naver.com/p/entry/place/36432841
+서울,서울,중구,남포면옥,냉면,장소,https://map.naver.com/p/entry/place/11664585
+서울,서울,중구,만족오향족발,"족발,보쌈",장소,https://map.naver.com/p/entry/place/11718044
+서울,서울,중구,멘텐,일본식라면,장소,https://map.naver.com/p/entry/place/1161069141
+서울,서울,중구,명동교자,"칼국수,만두",장소,https://map.naver.com/p/entry/place/11592650
+서울,서울,영등포구,백리향,일반중식,장소,https://map.naver.com/p/entry/place/11678625
+서울,서울,송파구,벽제갈비,소갈비,장소,https://map.naver.com/p/entry/place/11819083
+서울,서울,서초구,봉산옥,한식,장소,https://map.naver.com/p/entry/place/11851001
+서울,서울,종로구,부촌육회,"육류,고기요리",장소,https://map.naver.com/p/entry/place/1829160599
+서울,서울,용산구,소이연남마오,태국음식,장소,https://map.naver.com/p/entry/place/2053787614
+서울,서울,용산구,에그앤플라워,"스파게티,파스타전문",장소,https://map.naver.com/p/entry/place/1937120968
+서울,서울,종로구,우육면관,아시아음식,장소,https://map.naver.com/p/entry/place/1124361834
+서울,서울,서초구,원디그리노스,아시아음식,장소,https://map.naver.com/p/entry/place/2025393374
+서울,서울,서대문구,정육면체,중식,검색,https://map.naver.com/p/search/%EC%A0%95%EC%9C%A1%EB%A9%B4%EC%B2%B4%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC
+서울,서울,강남구,진미평양냉면,냉면,장소,https://map.naver.com/p/entry/place/37912785
+서울,서울,종로구,키즈나,스시,장소,https://map.naver.com/p/entry/place/1187297385
+서울,서울,강남구,톡톡,프랑스식,장소,https://map.naver.com/p/entry/place/32224068
+서울,서울,강남구,팀호완,"딤섬,중식만두",장소,https://map.naver.com/p/entry/place/1209180080
+서울,서울,중구,하동관,"곰탕,설렁탕",장소,https://map.naver.com/p/entry/place/11679353
+서울,서울,강남구,현우동,"우동,소바",장소,https://map.naver.com/p/entry/place/1820911105
+서울,서울,중구,모모야마,가이세키,장소,https://map.naver.com/p/entry/place/11717757
+서울,서울,종로구,묘미,이노베이티브 한식,검색,https://map.naver.com/p/search/%EB%AC%98%EB%AF%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,강남구,스시선수,스시,장소,https://map.naver.com/p/entry/place/31564434
+서울,서울,강남구,스시인,스시,장소,https://map.naver.com/p/entry/place/37870219
+서울,서울,강남구,일판,퓨전음식,장소,https://map.naver.com/p/entry/place/1080294897
+서울,서울,중구,피에르가니에르,프랑스음식,장소,https://map.naver.com/p/entry/place/1487396046
+서울,서울,종로구,떼레노,스페인음식,검색,https://map.naver.com/p/search/%EB%96%BC%EB%A0%88%EB%85%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,강남구,스시상현,일식당,장소,https://map.naver.com/p/entry/place/1898266002
+서울,서울,중구,충무로쭈꾸미불고기,주꾸미요리,장소,https://map.naver.com/p/entry/place/11816541
+서울,서울,강남구,피양콩할마니,한식,장소,https://map.naver.com/p/entry/place/12017005
+서울,서울,종로구,두레유,모던한식,장소,https://map.naver.com/p/entry/place/817646998
+서울,서울,강남구,류니끄,분자요리,장소,https://map.naver.com/p/entry/place/20543273
+서울,서울,동대문구,스테이,"카페,디저트",장소,https://map.naver.com/p/entry/place/1393537604
+서울,서울,서대문구,품,"떡,한과",장소,https://map.naver.com/p/entry/place/37891744
+서울,서울,서대문구,곳간,베이커리,장소,https://map.naver.com/p/entry/place/195827937
+서울,서울,중구,금산제면소,국수,장소,https://map.naver.com/p/entry/place/278745744
+서울,서울,종로구,두가헌,와인바,장소,https://map.naver.com/p/entry/place/33315120
+서울,서울,서초구,어메이징타이,태국음식,장소,https://map.naver.com/p/entry/place/38275897
+서울,서울,강남구,오통영,한식,검색,https://map.naver.com/p/search/%EC%98%A4%ED%86%B5%EC%98%81%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,용산구,우육미엔,아시아음식,장소,https://map.naver.com/p/entry/place/509026240
+서울,서울,영등포구,이나니와요스케,일식당,장소,https://map.naver.com/p/entry/place/1127569416
+서울,서울,강남구,품서울,모던한식,장소,https://map.naver.com/p/entry/place/13047969
+서울,서울,용산구,타파코파,스페인음식,장소,https://map.naver.com/p/entry/place/1572223081
+서울,서울,강남구,만천리상회,막국수,장소,https://map.naver.com/p/entry/place/1005182084
+서울,서울,용산구,이태리국시한남,양식,장소,https://map.naver.com/p/entry/place/1046469739
+서울,서울,종로구,페르시안궁전,인도음식,장소,https://map.naver.com/p/entry/place/11710271
+서울,서울,용산구,쌤쌤쌤,양식,장소,https://map.naver.com/p/entry/place/1063095683
+서울,서울,마포구,깃뜰,"육류,고기요리",장소,https://map.naver.com/p/entry/place/1793807845
+서울,서울,종로구,봉쥬떡볶이,떡볶이,장소,https://map.naver.com/p/entry/place/37724788
+서울,서울,성동구,왕십리수상한막창,"곱창,막창,양",장소,https://map.naver.com/p/entry/place/1379819785
+서울,서울,용산구,빌라드블루,이탈리아음식,장소,https://map.naver.com/p/entry/place/1497299219
+서울,서울,영등포구,만석동철판집,주꾸미요리,장소,https://map.naver.com/p/entry/place/1708081292
+서울,서울,송파구,송돝,"육류,고기요리",장소,https://map.naver.com/p/entry/place/1855821601
+서울,서울,송파구,굽돌집잠실방이직영점,돼지고기구이,장소,https://map.naver.com/p/entry/place/2036474390
+서울,서울,강남구,메종드조에,카페·디저트,검색,https://map.naver.com/p/search/%EB%A9%94%EC%A2%85%EB%93%9C%EC%A1%B0%EC%97%90%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,소나,주점,검색,https://map.naver.com/p/search/%EC%86%8C%EB%82%98%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,종로구,오쁘띠베르,기타,검색,https://map.naver.com/p/search/%EC%98%A4%EC%81%98%EB%9D%A0%EB%B2%A0%EB%A5%B4%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,용산구,파티세리뮤흐,카페·디저트,검색,https://map.naver.com/p/search/%ED%8C%8C%ED%8B%B0%EC%84%B8%EB%A6%AC%EB%AE%A4%ED%9D%90%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+서울,서울,강남구,호원당,카페·디저트,검색,https://map.naver.com/p/search/%ED%98%B8%EC%9B%90%EB%8B%B9%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,성동구,베통성수더플래그십,카페·디저트,검색,https://map.naver.com/p/search/%EB%B2%A0%ED%86%B5%EC%84%B1%EC%88%98%EB%8D%94%ED%94%8C%EB%9E%98%EA%B7%B8%EC%8B%AD%20%EC%84%B1%EB%8F%99%EA%B5%AC
+서울,서울,강남구,플라워아티장베이커리(가로수길점),카페·디저트,검색,https://map.naver.com/p/search/%ED%94%8C%EB%9D%BC%EC%9B%8C%EC%95%84%ED%8B%B0%EC%9E%A5%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%28%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8%EC%A0%90%29%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,서초구,가온가옥,면·국밥,검색,https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EA%B0%80%EC%98%A5%20%EC%84%9C%EC%B4%88%EA%B5%AC
+서울,서울,강남구,누와,카페·디저트,검색,https://map.naver.com/p/search/%EB%88%84%EC%99%80%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,바카라바서울,양식,검색,https://map.naver.com/p/search/%EB%B0%94%EC%B9%B4%EB%9D%BC%EB%B0%94%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,번들,기타,검색,https://map.naver.com/p/search/%EB%B2%88%EB%93%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,보타르가비노,양식,검색,https://map.naver.com/p/search/%EB%B3%B4%ED%83%80%EB%A5%B4%EA%B0%80%EB%B9%84%EB%85%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,붓처스피어삼성점,기타,검색,https://map.naver.com/p/search/%EB%B6%93%EC%B2%98%EC%8A%A4%ED%94%BC%EC%96%B4%EC%82%BC%EC%84%B1%EC%A0%90%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,용산구,사피드서울,기타,검색,https://map.naver.com/p/search/%EC%82%AC%ED%94%BC%EB%93%9C%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+서울,서울,마포구,스이,양식,검색,https://map.naver.com/p/search/%EC%8A%A4%EC%9D%B4%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+서울,서울,강남구,아라유,기타,검색,https://map.naver.com/p/search/%EC%95%84%EB%9D%BC%EC%9C%A0%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,용산구,언페이지,카페·디저트,검색,https://map.naver.com/p/search/%EC%96%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%9A%A9%EC%82%B0%EA%B5%AC
+서울,서울,중구,컴플레,기타,검색,https://map.naver.com/p/search/%EC%BB%B4%ED%94%8C%EB%A0%88%20%EC%A4%91%EA%B5%AC
+서울,서울,영등포구,콩두50,기타,검색,https://map.naver.com/p/search/%EC%BD%A9%EB%91%9050%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC
+서울,서울,강남구,텐쇼2018,일식,검색,https://map.naver.com/p/search/%ED%85%90%EC%87%BC2018%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,강남구,티티그릴,카페·디저트,검색,https://map.naver.com/p/search/%ED%8B%B0%ED%8B%B0%EA%B7%B8%EB%A6%B4%20%EA%B0%95%EB%82%A8%EA%B5%AC
+서울,서울,종로구,파블로그릴앤바,양식,검색,https://map.naver.com/p/search/%ED%8C%8C%EB%B8%94%EB%A1%9C%EA%B7%B8%EB%A6%B4%EC%95%A4%EB%B0%94%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,종로구,하이디라오 대학로점,중식당,장소,https://map.naver.com/p/entry/place/1583520034
+서울,서울,강남구,히키니쿠토코메 도산,일식당,장소,https://map.naver.com/p/entry/place/1673469154
+서울,서울,용산구,쿠촐로 서울,이탈리아음식,장소,https://map.naver.com/p/entry/place/1056359801
+서울,서울,송파구,런던베이글뮤지엄 잠실점,베이커리,장소,https://map.naver.com/p/entry/place/1490432811
+서울,서울,종로구,아티스트 베이커리,베이커리,장소,https://map.naver.com/p/entry/place/1741938125
+서울,서울,영등포구,고우가 여의도점,육류,장소,https://map.naver.com/p/entry/place/1829016722
+서울,서울,용산구,소와나 한남 본점,육류,장소,https://map.naver.com/p/entry/place/1711290906
+서울,서울,영등포구,고청담 여의도점,육류,장소,https://map.naver.com/p/entry/place/1028182076
+서울,서울,송파구,밍차이,중식당,장소,https://map.naver.com/p/entry/place/1165618506
+서울,서울,종로구,도량,중식당,장소,https://map.naver.com/p/entry/place/1817207066
+서울,서울,강남구,오스테리아 에덴,양식,장소,https://map.naver.com/p/entry/place/1073371702
+서울,서울,마포구,원신 카페 인 서울,게임,장소,https://map.naver.com/p/entry/place/1905764169
+서울,서울,서초구,더 리버사이드 호텔 뷔페 더 가든키친,뷔페,장소,https://map.naver.com/p/entry/place/18282060
+서울,서울,송파구,애슐리퀸즈 잠실 롯데캐슬점,패밀리레스토랑,장소,https://map.naver.com/p/entry/place/31368531
+서울,서울,은평구,빕스 은평롯데점,패밀리레스토랑,장소,https://map.naver.com/p/entry/place/1368764513
+서울,서울,영등포구,농민백암순대,순대,장소,https://map.naver.com/p/entry/place/13017767
+서울,서울,강남구,샤콘느,프랑스음식,장소,https://map.naver.com/p/entry/place/1797761688
+서울,서울,강남구,마테르,양식,장소,https://map.naver.com/p/entry/place/1867371026
+서울,서울,강남구,프레르,프랑스음식,장소,https://map.naver.com/p/entry/place/2093846044
+서울,서울,강남구,후제,양식,장소,https://map.naver.com/p/entry/place/1091992458
+서울,서울,강남구,스시신카이,일식당,장소,https://map.naver.com/p/entry/place/1543354097
+서울,서울,강남구,스시이로,일식당,장소,https://map.naver.com/p/entry/place/1477375915
+서울,서울,마포구,이츠야,돈가스,장소,https://map.naver.com/p/entry/place/1954904928
+서울,서울,강남구,타쿠미곤,일식당,장소,https://map.naver.com/p/entry/place/1896839347
+서울,서울,동작구,운봉산장,육류,장소,https://map.naver.com/p/entry/place/19867548
+서울,서울,서초구,뜨라또리아로마냐,이탈리아음식,장소,https://map.naver.com/p/entry/place/1403466505
+서울,서울,강남구,포노부오노,양식,장소,https://map.naver.com/p/entry/place/1283188906
+서울,서울,강남구,리알토,이탈리아음식,장소,https://map.naver.com/p/entry/place/1156248167
+서울,서울,강남구,스시료마,일식당,장소,https://map.naver.com/p/entry/place/1390793887
+서울,서울,강남구,스시하쿠샤,일식당,장소,https://map.naver.com/p/entry/place/1078328581
+서울,서울,강남구,레브어,프랑스음식,장소,https://map.naver.com/p/entry/place/1795359690
+서울,서울,강남구,일리조,이탈리아음식,장소,https://map.naver.com/p/entry/place/1233708973
+서울,서울,강남구,스시타,일식당,장소,https://map.naver.com/p/entry/place/1368545656
+서울,서울,종로구,르꼬숑,양식,장소,https://map.naver.com/p/entry/place/13539386
+서울,서울,영등포구,리스토란테 에오,이탈리아음식,장소,https://map.naver.com/p/entry/place/11831685
+서울,서울,중구,가온,한정식,장소,https://map.naver.com/p/entry/place/37820099
+서울,서울,강남구,반피차이,태국음식,장소,https://map.naver.com/p/entry/place/33685119
+서울,서울,강남구,상해루,중식당,장소,https://map.naver.com/p/entry/place/1998347538
+서울,서울,강남구,수퍼판,퓨전음식,장소,https://map.naver.com/p/entry/place/36262174
+서울,서울,종로구,을지면옥,냉면,장소,https://map.naver.com/p/entry/place/1707416833
+서울,서울,마포구,청춘구락부,육류,장소,https://map.naver.com/p/entry/place/20734610
+서울,서울,서초구,해남천일관,한식,장소,https://map.naver.com/p/entry/place/1085215408
+서울,서울,강남구,홍연,광고,장소,https://map.naver.com/p/entry/place/32481205
+서울,서울,용산구,부첼리하우스,양식,장소,https://map.naver.com/p/entry/place/783125368
+서울,서울,용산구,소코 바,바(BAR),장소,https://map.naver.com/p/entry/place/880392273
+서울,서울,강남구,피양옥,냉면,장소,https://map.naver.com/p/entry/place/1633483392
+서울,서울,중구,묵정,한식,장소,https://map.naver.com/p/entry/place/1406914963
+서울,서울,성동구,중앙감속기,퓨전음식,장소,https://map.naver.com/p/entry/place/20937806
+서울,서울,도봉구,즐거운술상,요리주점,장소,https://map.naver.com/p/entry/place/1066385752
+서울,서울,강남구,트리드,양식,장소,https://map.naver.com/p/entry/place/1570882425
+서울,서울,서초구,티엔미미강남점,딤섬,장소,https://map.naver.com/p/entry/place/1277052112
+서울,서울,강남구,이치에,일식당,장소,https://map.naver.com/p/entry/place/21656860
+서울,서울,중구,회현식당,일식당,장소,https://map.naver.com/p/entry/place/1789189624
+서울,서울,강남구,뜨라또리아 샘킴,이탈리아음식,장소,https://map.naver.com/p/entry/place/1227565234
+서울,서울,마포구,오스테리아 샘킴,양식,장소,https://map.naver.com/p/entry/place/993990809
+서울,서울,마포구,우동카덴,우동,장소,https://map.naver.com/p/entry/place/34393996
+서울,서울,종로구,독도16도,한식,장소,https://map.naver.com/p/entry/place/1709614699
+서울,서울,강남구,소바쥬,일식당,장소,https://map.naver.com/p/entry/place/1521412149
+서울,서울,종로구,온하루,식료품,장소,https://map.naver.com/p/entry/place/1763776172
+서울,서울,용산구,해방촌 윤주당,한식,장소,https://map.naver.com/p/entry/place/1069333121
+서울,서울,용산구,셰누프라이빗키친,프랑스음식,장소,https://map.naver.com/p/entry/place/1857903324
+서울,서울,강남구,모노로그,일식당,장소,https://map.naver.com/p/entry/place/1508997374
+서울,서울,서초구,멘쇼쿠,일본식라면,장소,https://map.naver.com/p/entry/place/1165918398
+서울,서울,용산구,테디뵈르하우스 용산점,카페,장소,https://map.naver.com/p/entry/place/1125171430
+서울,서울,용산구,남도돼지촌,육류,장소,https://map.naver.com/p/entry/place/1797480699
+서울,서울,강남구,보보식당 압구정,중식당,장소,https://map.naver.com/p/entry/place/1901891528
+서울,서울,강남구,무탄 압구정 본점,중식당,장소,https://map.naver.com/p/entry/place/1044096368
+서울,서울,종로구,계향각,중식당,장소,https://map.naver.com/p/entry/place/1009294529
+서울,서울,서초구,천상현의 천상,중식당,장소,https://map.naver.com/p/entry/place/1868983994
+서울,서울,마포구,헤키,돈가스,장소,https://map.naver.com/p/entry/place/1532303105
+서울,서울,중랑구,한국횟집,일식당,장소,https://map.naver.com/p/entry/place/356594687
+서울,서울,마포구,고미태,일식당,장소,https://map.naver.com/p/entry/place/1559943764
+서울,서울,송파구,칸세이,아시아음식,장소,https://map.naver.com/p/entry/place/1844978265
+서울,서울,강남구,덴푸라 키이로,일식당,장소,https://map.naver.com/p/entry/place/1025387829
+서울,서울,강남구,페리지,양식,장소,https://map.naver.com/p/entry/place/1166721504
+서울,서울,광진구,멕시칼리,멕시코요리,검색,https://map.naver.com/p/search/%EB%A9%95%EC%8B%9C%EC%B9%BC%EB%A6%AC%20%EA%B4%91%EC%A7%84%EA%B5%AC
+서울,서울,성동구,베통 성수 플래그십,베이커리,검색,https://map.naver.com/p/search/%EB%B2%A0%ED%86%B5%20%EC%84%B1%EC%88%98%20%ED%94%8C%EB%9E%98%EA%B7%B8%EC%8B%AD%20%EC%84%B1%EB%8F%99%EA%B5%AC
+서울,서울,영등포구,가양 칼국수 버섯매운탕,버섯칼국수,검색,https://map.naver.com/p/search/%EA%B0%80%EC%96%91%20%EC%B9%BC%EA%B5%AD%EC%88%98%20%EB%B2%84%EC%84%AF%EB%A7%A4%EC%9A%B4%ED%83%95%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC
+서울,서울,중구,무교동 북어국집,북어국,검색,https://map.naver.com/p/search/%EB%AC%B4%EA%B5%90%EB%8F%99%20%EB%B6%81%EC%96%B4%EA%B5%AD%EC%A7%91%20%EC%A4%91%EA%B5%AC
+서울,서울,종로구,진중 우육면관 본점,우육면,검색,https://map.naver.com/p/search/%EC%A7%84%EC%A4%91%20%EC%9A%B0%EC%9C%A1%EB%A9%B4%EA%B4%80%20%EB%B3%B8%EC%A0%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+서울,서울,중구,산청숯불가든 을지로,고깃집,검색,https://map.naver.com/p/search/%EC%82%B0%EC%B2%AD%EC%88%AF%EB%B6%88%EA%B0%80%EB%93%A0%20%EC%9D%84%EC%A7%80%EB%A1%9C%20%EC%A4%91%EA%B5%AC
+서울,서울,광진구,원조할아버지손두부,두부,검색,https://map.naver.com/p/search/%EC%9B%90%EC%A1%B0%ED%95%A0%EC%95%84%EB%B2%84%EC%A7%80%EC%86%90%EB%91%90%EB%B6%80%20%EA%B4%91%EC%A7%84%EA%B5%AC
+서울,서울,송파구,박호,바지락쌀국수,검색,https://map.naver.com/p/search/%EB%B0%95%ED%98%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC
+서울,서울,마포구,센트럴사이트 연남점,핸드드립,검색,https://map.naver.com/p/search/%EC%84%BC%ED%8A%B8%EB%9F%B4%EC%82%AC%EC%9D%B4%ED%8A%B8%20%EC%97%B0%EB%82%A8%EC%A0%90%20%EB%A7%88%ED%8F%AC%EA%B5%AC
+서울,서울,종로구,파작 청계천점,샌드위치,검색,https://map.naver.com/p/search/%ED%8C%8C%EC%9E%91%20%EC%B2%AD%EA%B3%84%EC%B2%9C%EC%A0%90%20%EC%A2%85%EB%A1%9C%EA%B5%AC
+부산,부산,중구,이재모피자 본점,피자,장소,https://map.naver.com/p/entry/place/16433174
+부산,부산,수영구,비비재,비빔밥,검색,https://map.naver.com/p/search/%EB%B9%84%EB%B9%84%EC%9E%AC%20%EC%88%98%EC%98%81%EA%B5%AC
+부산,부산,수영구,송헌집,한식 떡갈비,검색,https://map.naver.com/p/search/%EC%86%A1%ED%97%8C%EC%A7%91%20%EC%88%98%EC%98%81%EA%B5%AC
+부산,부산,해운대구,뫼밀집,메밀국수,검색,https://map.naver.com/p/search/%EB%AB%BC%EB%B0%80%EC%A7%91%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC
+부산,부산,북구,평양집,만두,검색,https://map.naver.com/p/search/%ED%8F%89%EC%96%91%EC%A7%91%20%EB%B6%81%EA%B5%AC
+부산,부산,해운대구,금수복국,복국,검색,https://map.naver.com/p/search/%EA%B8%88%EC%88%98%EB%B3%B5%EA%B5%AD%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC
+부산,부산,해운대구,해운대 암소갈비집,한우 갈비,검색,https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%20%EC%95%94%EC%86%8C%EA%B0%88%EB%B9%84%EC%A7%91%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC
+부산,부산,동래구,동래할매파전,동래파전,검색,https://map.naver.com/p/search/%EB%8F%99%EB%9E%98%ED%95%A0%EB%A7%A4%ED%8C%8C%EC%A0%84%20%EB%8F%99%EB%9E%98%EA%B5%AC
+부산,부산,부산진구,사미헌,갈비탕,검색,https://map.naver.com/p/search/%EC%82%AC%EB%AF%B8%ED%97%8C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC
+부산,부산,부산진구,가야밀면,밀면,검색,https://map.naver.com/p/search/%EA%B0%80%EC%95%BC%EB%B0%80%EB%A9%B4%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC
+부산,부산,동구,신발원,중국식 만두,검색,https://map.naver.com/p/search/%EC%8B%A0%EB%B0%9C%EC%9B%90%20%EB%8F%99%EA%B5%AC
+부산,부산,해운대구,대구탕집,대구탕,검색,https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%ED%83%95%EC%A7%91%20%EC%A4%91%EA%B5%AC
+부산,부산,부산진구,송정3대국밥,돼지국밥,검색,https://map.naver.com/p/search/%EC%86%A1%EC%A0%953%EB%8C%80%EA%B5%AD%EB%B0%A5%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC
+부산,부산,기장군,기장손칼국수,칼국수,검색,https://map.naver.com/p/search/%EA%B8%B0%EC%9E%A5%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98%20%EA%B8%B0%EC%9E%A5%EA%B5%B0
+부산,부산,해운대구,원조할매국밥,돼지국밥,검색,https://map.naver.com/p/search/%EC%9B%90%EC%A1%B0%ED%95%A0%EB%A7%A4%EA%B5%AD%EB%B0%A5%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC
+부산,부산,동구,본전돼지국밥,돼지국밥,장소,https://map.naver.com/p/entry/place/13485911
+부산,부산,수영구,금손1983,중식,장소,https://map.naver.com/p/entry/place/1489787977
+부산,부산,중구,중앙곰탕,곰탕,장소,https://map.naver.com/p/entry/place/16398085
+부산,부산,중구,만리향,중식,장소,https://map.naver.com/p/entry/place/36659594
+부산,부산,강서구,천성삼거리장어구이,장어구이,장소,https://map.naver.com/p/entry/place/1440925603
+부산,부산,강서구,밀양산내돼지국밥,국밥,장소,https://map.naver.com/p/entry/place/37993292
+부산,부산,수영구,동경밥상,장어,장소,https://map.naver.com/p/entry/place/1520243018
+부산,부산,해운대구,빨간떡볶이,떡볶이,장소,https://map.naver.com/p/entry/place/1128508039
+부산,부산,해운대구,르도헤,코리안 컨템퍼러리,장소,https://map.naver.com/p/entry/place/1552906343
+부산,부산,해운대구,모리,일식,장소,https://map.naver.com/p/entry/place/1790399213
+부산,부산,금정구,소문난초량할매쭈꾸미본점,주꾸미요리,장소,https://map.naver.com/p/entry/place/34383940
+부산,부산,수영구,언양불고기부산집,한식,장소,https://map.naver.com/p/entry/place/11603911
+부산,부산,해운대구,쥬가정효,일식,검색,https://map.naver.com/p/search/%EC%A5%AC%EA%B0%80%EC%A0%95%ED%9A%A8%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC
+부산,부산,해운대구,팔레트,컨템퍼러리,장소,https://map.naver.com/p/entry/place/1525539643
+부산,부산,해운대구,피오또,이탤리언 컨템퍼러리,장소,https://map.naver.com/p/entry/place/1254347315
+부산,부산,해운대구,거대갈비,소고기구이,장소,https://map.naver.com/p/entry/place/33102171
+부산,부산,부산진구,거대곰탕,"곰탕,설렁탕",장소,https://map.naver.com/p/entry/place/1632015472
+부산,부산,해운대구,나가하마만게츠,라멘,장소,https://map.naver.com/p/entry/place/1804782359
+부산,부산,기장군,남풍,한식,장소,https://map.naver.com/p/entry/place/16870492
+부산,부산,동래구,내당,한식,장소,https://map.naver.com/p/entry/place/12967486
+부산,부산,부산진구,뉴러우멘관즈,타이완,장소,https://map.naver.com/p/entry/place/1776992685
+부산,부산,기장군,동남횟집,생선회,장소,https://map.naver.com/p/entry/place/1115564453
+부산,부산,해운대구,동백섬횟집,생선회,장소,https://map.naver.com/p/entry/place/16569563
+부산,부산,해운대구,램지,양식,장소,https://map.naver.com/p/entry/place/1646721578
+부산,부산,해운대구,랩24바이쿠무다,프랑스음식,장소,https://map.naver.com/p/entry/place/1511716815
+부산,부산,수영구,레썽스,양식,장소,https://map.naver.com/p/entry/place/1020232691
+부산,부산,해운대구,머스트루,양식,장소,https://map.naver.com/p/entry/place/426423185
+부산,부산,부산진구,먼스커피바,카페,장소,https://map.naver.com/p/entry/place/1117934566
+부산,부산,금정구,모모스커피본점,"카페,디저트",장소,https://map.naver.com/p/entry/place/37160995
+부산,부산,영도구,목장원,소고기구이,장소,https://map.naver.com/p/entry/place/37468157
+부산,부산,수영구,바오하우스,타이완,장소,https://map.naver.com/p/entry/place/2054563933
+부산,부산,수영구,백일평냉,냉면,장소,https://map.naver.com/p/entry/place/1008464649
+부산,부산,수영구,베르크로스터스,"카페,디저트",장소,https://map.naver.com/p/entry/place/1588756539
+부산,부산,해운대구,부다면옥,냉면,장소,https://map.naver.com/p/entry/place/725917377
+부산,부산,동래구,브리앙,음식점,검색,https://map.naver.com/p/search/%EB%B8%8C%EB%A6%AC%EC%95%99%20%EB%B6%80%EC%82%B0%20%EB%8F%99%EB%9E%98%EA%B5%AC
+부산,부산,부산진구,블랙업커피서면본점,"카페,디저트",장소,https://map.naver.com/p/entry/place/38264566
+부산,부산,해운대구,비비비당,"카페,디저트",장소,https://map.naver.com/p/entry/place/1989946768
+부산,부산,해운대구,사까에,일식당,장소,https://map.naver.com/p/entry/place/13572480
+부산,부산,수영구,센츠,양식,장소,https://map.naver.com/p/entry/place/1433422179
+부산,부산,북구,슌사이쿠보,장어,장소,https://map.naver.com/p/entry/place/1305694779
+부산,부산,부산진구,스트럿커피,카페,장소,https://map.naver.com/p/entry/place/38544642
+부산,부산,영도구,아르프,비건,장소,https://map.naver.com/p/entry/place/1556516749
+부산,부산,해운대구,아오모리,일식당,장소,https://map.naver.com/p/entry/place/13573585
+부산,부산,부산진구,안목,돼지국밥,장소,https://map.naver.com/p/entry/place/1352917738
+부산,부산,부산진구,야키토리온정,야키토리,장소,https://map.naver.com/p/entry/place/1120602159
+부산,부산,부산진구,에프엠커피,카페,장소,https://map.naver.com/p/entry/place/21037609
+부산,부산,해운대구,영남돼지,돼지고기구이,장소,https://map.naver.com/p/entry/place/37793083
+부산,부산,서구,옛날오막집,음식점,검색,https://map.naver.com/p/search/%EC%98%9B%EB%82%A0%EC%98%A4%EB%A7%89%EC%A7%91%20%EB%B6%80%EC%82%B0%20%EC%84%9C%EA%B5%AC
+부산,부산,해운대구,우미,일식당,장소,https://map.naver.com/p/entry/place/1970396554
+부산,부산,해운대구,율링,양식,장소,https://map.naver.com/p/entry/place/1199260468
+부산,부산,수영구,은해갈치,"해물,생선요리",장소,https://map.naver.com/p/entry/place/1216451638
+부산,부산,해운대구,이레옥,한식,장소,https://map.naver.com/p/entry/place/11861751
+부산,부산,동구,정짓간,돼지국밥,장소,https://map.naver.com/p/entry/place/2084607249
+부산,부산,부산진구,코르파스타바,이탤리언,장소,https://map.naver.com/p/entry/place/1161690705
+부산,부산,해운대구,팔레드신,중식당,장소,https://map.naver.com/p/entry/place/1682646338
+부산,부산,수영구,피리피리,타이,장소,https://map.naver.com/p/entry/place/1282461490
+부산,부산,해운대구,하레마,일식당,장소,https://map.naver.com/p/entry/place/1459731814
+부산,부산,수영구,한월관,곰탕,장소,https://map.naver.com/p/entry/place/1122228826
+부산,부산,남구,합천국밥집,돼지국밥,장소,https://map.naver.com/p/entry/place/11872316
+부산,부산,해운대구,해목,일식,장소,https://map.naver.com/p/entry/place/193024519
+부산,부산,강서구,히떼로스터리강서점,카페,장소,https://map.naver.com/p/entry/place/1620661596
+부산,부산,중구,담미옥,냉면,장소,https://map.naver.com/p/entry/place/1320602526
+부산,부산,해운대구,도핀느,카페·디저트,검색,https://map.naver.com/p/search/%EB%8F%84%ED%95%80%EB%8A%90%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC
+부산,부산,수영구,산,카페·디저트,검색,https://map.naver.com/p/search/%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC
+부산,부산,해운대구,거대숯불구이,소고기구이,장소,https://map.naver.com/p/entry/place/36684451
+부산,부산,기장군,무진장횟집,해물,장소,https://map.naver.com/p/entry/place/16870463
+부산,부산,수영구,삼오불고기,돼지고기구이,장소,https://map.naver.com/p/entry/place/17069598
+부산,부산,해운대구,새총횟집,생선회,장소,https://map.naver.com/p/entry/place/16597255
+부산,부산,남구,쌍둥이돼지국밥,국밥,장소,https://map.naver.com/p/entry/place/12038547
+부산,부산,해운대구,아저씨대구탕,해물,장소,https://map.naver.com/p/entry/place/13120187
+부산,부산,동구,은하갈비,돼지고기구이,장소,https://map.naver.com/p/entry/place/33878107
+부산,부산,기장군,탐복,한식,장소,https://map.naver.com/p/entry/place/1393977743
+부산,부산,동래구,미미루,중식당,장소,https://map.naver.com/p/entry/place/35075568
+부산,부산,해운대구,부우사안,중식당,장소,https://map.naver.com/p/entry/place/642397549
+부산,부산,해운대구,쇼진,일식당,장소,https://map.naver.com/p/entry/place/1305276113
+부산,부산,해운대구,스시시안,초밥,장소,https://map.naver.com/p/entry/place/1568586286
+부산,부산,해운대구,스시이루카,일식당,장소,https://map.naver.com/p/entry/place/1089642166
+부산,부산,수영구,야키토리해공,일식당,장소,https://map.naver.com/p/entry/place/1125056586
+부산,부산,수영구,제로베이스,일식당,장소,https://map.naver.com/p/entry/place/1053715240
+부산,부산,해운대구,달타이,태국음식,장소,https://map.naver.com/p/entry/place/37330020
+부산,부산,수영구,알로이타이레스토랑,태국음식,장소,https://map.naver.com/p/entry/place/38424063
+부산,부산,해운대구,라꽁띠,양식,장소,https://map.naver.com/p/entry/place/35954338
+부산,부산,해운대구,거북선횟집,생선회,장소,https://map.naver.com/p/entry/place/1052053324
+부산,부산,기장군,고스락,국밥,장소,https://map.naver.com/p/entry/place/13174352
+부산,부산,해운대구,규우정,소고기구이,장소,https://map.naver.com/p/entry/place/1037392485
+부산,부산,수영구,뉼리,양식,장소,https://map.naver.com/p/entry/place/1986154549
+부산,부산,남구,오륙도가원,방면정보,장소,https://map.naver.com/p/entry/place/1313329521
+부산,부산,수영구,칠성횟집,생선회,장소,https://map.naver.com/p/entry/place/13341264
+부산,부산,해운대구,차오란,중식당,장소,https://map.naver.com/p/entry/place/1188303683
+부산,부산,동구,60년전통할매국밥,국밥,장소,https://map.naver.com/p/entry/place/13572698
+부산,부산,부산진구,개금밀면,국수,장소,https://map.naver.com/p/entry/place/13574118
+부산,부산,금정구,구포촌국수,국수,장소,https://map.naver.com/p/entry/place/11571808
+부산,부산,기장군,기장곰장어,장어,장소,https://map.naver.com/p/entry/place/16857288
+부산,부산,중구,물꽁식당,아귀찜,장소,https://map.naver.com/p/entry/place/11727005
+부산,부산,해운대구,박옥희할매집원조복국,복어요리,장소,https://map.naver.com/p/entry/place/11596248
+부산,부산,동래구,배종관동래삼계탕,백숙,장소,https://map.naver.com/p/entry/place/16495187
+부산,부산,중구,백구당,베이커리,장소,https://map.naver.com/p/entry/place/16405960
+부산,부산,중구,부산명물횟집,생선회,장소,https://map.naver.com/p/entry/place/11605169
+부산,부산,중구,새진주식당,비빔밥,장소,https://map.naver.com/p/entry/place/16421654
+부산,부산,서구,신창국밥,국밥,장소,https://map.naver.com/p/entry/place/11845826
+부산,부산,해운대구,신흥관,중식당,장소,https://map.naver.com/p/entry/place/13572521
+부산,부산,부산진구,원조할매낙지,낙지요리,장소,https://map.naver.com/p/entry/place/11672276
+부산,부산,부산진구,초원복국,복어요리,장소,https://map.naver.com/p/entry/place/36722862
+부산,부산,동구,평산옥,한식,장소,https://map.naver.com/p/entry/place/16472836
+부산,부산,사상구,할매재첩국,한식,장소,https://map.naver.com/p/entry/place/11600631
+부산,부산,해운대구,해운대소문난암소갈비집,육류,장소,https://map.naver.com/p/entry/place/11672261
+부산,부산,동래구,레망파티쓰리,카페,장소,https://map.naver.com/p/entry/place/1985176196
+부산,부산,수영구,무슈뱅상,베이커리,장소,https://map.naver.com/p/entry/place/1071297236
+부산,부산,연제구,보느파티쓰리,카페,장소,https://map.naver.com/p/entry/place/814836506
+부산,부산,부산진구,히떼로스터리,카페,장소,https://map.naver.com/p/entry/place/1505741858
+부산,부산,동구,이재모피자 부산역점,피자,장소,https://map.naver.com/p/entry/place/1103167364
+부산,부산,수영구,톤쇼우 광안점,돈가스,장소,https://map.naver.com/p/entry/place/1374328442
+부산,부산,수영구,조개대표 광안본점,조개요리,장소,https://map.naver.com/p/entry/place/1219340240
+부산,부산,사상구,합천일류돼지국밥,국밥,장소,https://map.naver.com/p/entry/place/20299805
+부산,부산,중구,백화양곱창,곱창,장소,https://map.naver.com/p/entry/place/11861258
+부산,부산,서구,달뜨네,해물,장소,https://map.naver.com/p/entry/place/31987119
+부산,부산,수영구,수변최고돼지국밥 민락본점,돼지국밥,검색,https://map.naver.com/p/search/%EC%88%98%EB%B3%80%EC%B5%9C%EA%B3%A0%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EB%AF%BC%EB%9D%BD%EB%B3%B8%EC%A0%90%20%EC%88%98%EC%98%81%EA%B5%AC
+부산,부산,부산진구,수변최고돼지국밥 롯데점,돼지국밥,검색,https://map.naver.com/p/search/%EC%88%98%EB%B3%80%EC%B5%9C%EA%B3%A0%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EB%A1%AF%EB%8D%B0%EC%A0%90%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC
+부산,부산,수영구,수변최고돼지국밥 광안점,돼지국밥,검색,https://map.naver.com/p/search/%EC%88%98%EB%B3%80%EC%B5%9C%EA%B3%A0%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EA%B4%91%EC%95%88%EC%A0%90%20%EC%88%98%EC%98%81%EA%B5%AC
+부산,부산,부산진구,피클스,피자,검색,https://map.naver.com/p/search/%ED%94%BC%ED%81%B4%EC%8A%A4%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC
+부산,부산,부산진구,굿모닝홍콩,탄탄면,검색,https://map.naver.com/p/search/%EA%B5%BF%EB%AA%A8%EB%8B%9D%ED%99%8D%EC%BD%A9%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC
+부산,부산,사하구,영진돼지국밥,돼지국밥,검색,https://map.naver.com/p/search/%EC%98%81%EC%A7%84%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EC%82%AC%ED%95%98%EA%B5%AC
+부산,부산,해운대구,자연도 소금빵&자연도해,소금빵,검색,https://map.naver.com/p/search/%EC%9E%90%EC%97%B0%EB%8F%84%20%EC%86%8C%EA%B8%88%EB%B9%B5%26%EC%9E%90%EC%97%B0%EB%8F%84%ED%95%B4%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC
+부산,부산,영도구,모모스 로스터리&커피바,커피,검색,https://map.naver.com/p/search/%EB%AA%A8%EB%AA%A8%EC%8A%A4%20%EB%A1%9C%EC%8A%A4%ED%84%B0%EB%A6%AC%26%EC%BB%A4%ED%94%BC%EB%B0%94%20%EC%98%81%EB%8F%84%EA%B5%AC
+부산,부산,수영구,바닷마을과자점,디저트,검색,https://map.naver.com/p/search/%EB%B0%94%EB%8B%B7%EB%A7%88%EC%9D%84%EA%B3%BC%EC%9E%90%EC%A0%90%20%EC%88%98%EC%98%81%EA%B5%AC
+충청·대전·세종,대전,중구,성심당 본점,베이커리,장소,https://map.naver.com/p/entry/place/11871325
+충청·대전·세종,대전,동구,태화장,중식,장소,https://map.naver.com/p/entry/place/11710925
+충청·대전·세종,충남,천안시,청화집,순대국,장소,https://map.naver.com/p/entry/place/11711553
+충청·대전·세종,세종,연서면,산장가든,숯불갈비,장소,https://map.naver.com/p/entry/place/11664351
+충청·대전·세종,대전,동구,오씨칼국수,"칼국수,만두",장소,https://map.naver.com/p/entry/place/16039802
+충청·대전·세종,대전,중구,성심당,베이커리,장소,https://map.naver.com/p/entry/place/11871325
+충청·대전·세종,대전,서구,스시호산,일식당,장소,https://map.naver.com/p/entry/place/21532590
+충청·대전·세종,대전,서구,톨드어스토리,테이크아웃커피,장소,https://map.naver.com/p/entry/place/37576994
+충청·대전·세종,충북,청주시,화이트크리스마스,프랑스식,장소,https://map.naver.com/p/entry/place/34674665
+충청·대전·세종,대전,동구,유성횟집,생선회,장소,https://map.naver.com/p/entry/place/1841627630
+충청·대전·세종,대전,서구,나무상자베이커리카페,베이커리,장소,https://map.naver.com/p/entry/place/1097644618
+충청·대전·세종,대전,대덕구,왕짬뽕순두부1호점,중식당,장소,https://map.naver.com/p/entry/place/1177962968
+충청·대전·세종,대전,유성구,담다짬뽕순대국밥,국밥,장소,https://map.naver.com/p/entry/place/1273603588
+충청·대전·세종,대전,유성구,세모시,소고기구이,장소,https://map.naver.com/p/entry/place/32074082
+충청·대전·세종,대전,서구,떡반집본점,종합분식,장소,https://map.naver.com/p/entry/place/36458437
+충청·대전·세종,세종,금남면,충남순대국밥,"순대,순댓국",장소,https://map.naver.com/p/entry/place/36768280
+충청·대전·세종,충북,보은군,종가집식당,한식,장소,https://map.naver.com/p/entry/place/1207851578
+충청·대전·세종,충남,보령시,보령오소리커피농장,"체험,홍보관",장소,https://map.naver.com/p/entry/place/1044493718
+충청·대전·세종,충남,공주시,북경탕수육공주점,중식당,장소,https://map.naver.com/p/entry/place/30867172
+충청·대전·세종,충남,천안시,용천가든,"찌개,전골",장소,https://map.naver.com/p/entry/place/17693250
+충청·대전·세종,충남,보령시,처갓집,닭요리,장소,https://map.naver.com/p/entry/place/301446400
+충청·대전·세종,충남,보령시,푸른하늘휴게소식당,한식,장소,https://map.naver.com/p/entry/place/21117017
+충청·대전·세종,충남,논산시,홍가네순대,국밥,장소,https://map.naver.com/p/entry/place/13416013
+충청·대전·세종,충남,아산시,신정식당,국수,장소,https://map.naver.com/p/entry/place/17541906
+충청·대전·세종,충남,공주시,차령짬뽕,중식당,장소,https://map.naver.com/p/entry/place/1481121423
+충청·대전·세종,충북,청주시,황할머니갈비집본점,"찌개,전골",장소,https://map.naver.com/p/entry/place/12886985
+충청·대전·세종,충북,청주시,수빈염소마을,"육류,고기요리",장소,https://map.naver.com/p/entry/place/17387116
+충청·대전·세종,충북,청주시,창수네으뜸매운갈비찜,"육류,고기요리",장소,https://map.naver.com/p/entry/place/1744877827
+충청·대전·세종,충북,청주시,유명한꼬마족발,"족발,보쌈",장소,https://map.naver.com/p/entry/place/13562436
+충청·대전·세종,충북,충주시,유선분식,종합분식,장소,https://map.naver.com/p/entry/place/17505100
+충청·대전·세종,세종,고운동,이한빵집,카페·디저트,검색,https://map.naver.com/p/search/%EC%9D%B4%ED%95%9C%EB%B9%B5%EC%A7%91%20%EA%B3%A0%EC%9A%B4%EB%8F%99
+충청·대전·세종,충북,보은군,경희식당,면·국밥,검색,https://map.naver.com/p/search/%EA%B2%BD%ED%9D%AC%EC%8B%9D%EB%8B%B9%20%EB%B3%B4%EC%9D%80%EA%B5%B0
+충청·대전·세종,충북,괴산군,괴산매운탕,해산물,검색,https://map.naver.com/p/search/%EA%B4%B4%EC%82%B0%EB%A7%A4%EC%9A%B4%ED%83%95%20%EA%B4%B4%EC%82%B0%EA%B5%B0
+충청·대전·세종,충북,제천시,대보명가,카페·디저트,검색,https://map.naver.com/p/search/%EB%8C%80%EB%B3%B4%EB%AA%85%EA%B0%80%20%EC%A0%9C%EC%B2%9C%EC%8B%9C
+충청·대전·세종,충북,괴산군,오십년할머니집,해산물,검색,https://map.naver.com/p/search/%EC%98%A4%EC%8B%AD%EB%85%84%ED%95%A0%EB%A8%B8%EB%8B%88%EC%A7%91%20%EA%B4%B4%EC%82%B0%EA%B5%B0
+충청·대전·세종,충북,청주시,제이슨굿맨코튼클럽&화이트크리스마스 JASON GOODMAN COTTON CLUB,기타,검색,https://map.naver.com/p/search/%EC%A0%9C%EC%9D%B4%EC%8A%A8%EA%B5%BF%EB%A7%A8%EC%BD%94%ED%8A%BC%ED%81%B4%EB%9F%BD%26%ED%99%94%EC%9D%B4%ED%8A%B8%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20JASON%20GOODMAN%20COTTON%20CLUB%20%EC%B2%AD%EC%A3%BC%EC%8B%9C
+충청·대전·세종,충북,충주시,중앙탑초가집,고기·구이,검색,https://map.naver.com/p/search/%EC%A4%91%EC%95%99%ED%83%91%EC%B4%88%EA%B0%80%EC%A7%91%20%EC%B6%A9%EC%A3%BC%EC%8B%9C
+충청·대전·세종,충북,제천시,청풍떡갈비,카페·디저트,검색,https://map.naver.com/p/search/%EC%B2%AD%ED%92%8D%EB%96%A1%EA%B0%88%EB%B9%84%20%EC%A0%9C%EC%B2%9C%EC%8B%9C
+충청·대전·세종,충남,당진시,게눈감추듯,해산물,검색,https://map.naver.com/p/search/%EA%B2%8C%EB%88%88%EA%B0%90%EC%B6%94%EB%93%AF%20%EB%8B%B9%EC%A7%84%EC%8B%9C
+충청·대전·세종,충남,예산군,고덕갈비,고기·구이,검색,https://map.naver.com/p/search/%EA%B3%A0%EB%8D%95%EA%B0%88%EB%B9%84%20%EC%98%88%EC%82%B0%EA%B5%B0
+충청·대전·세종,충남,논산시,만복정,면·국밥,검색,https://map.naver.com/p/search/%EB%A7%8C%EB%B3%B5%EC%A0%95%20%EB%85%BC%EC%82%B0%EC%8B%9C
+충청·대전·세종,충남,태안군,바다꽃게장,해산물,검색,https://map.naver.com/p/search/%EB%B0%94%EB%8B%A4%EA%BD%83%EA%B2%8C%EC%9E%A5%20%ED%83%9C%EC%95%88%EA%B5%B0
+충청·대전·세종,충남,예산군,소복갈비,고기·구이,검색,https://map.naver.com/p/search/%EC%86%8C%EB%B3%B5%EA%B0%88%EB%B9%84%20%EC%98%88%EC%82%B0%EA%B5%B0
+충청·대전·세종,충남,당진시,장수꽃게장,해산물,검색,https://map.naver.com/p/search/%EC%9E%A5%EC%88%98%EA%BD%83%EA%B2%8C%EC%9E%A5%20%EB%8B%B9%EC%A7%84%EC%8B%9C
+충청·대전·세종,세종,조치원읍,1972 송은정 보리밥,한식,장소,https://map.naver.com/p/entry/place/1599470154
+충청·대전·세종,세종,나성동,뇨끼 온 떨스데이,이탈리아음식,장소,https://map.naver.com/p/entry/place/1568570961
+충청·대전·세종,세종,소정면,능소비빔국수,국수,장소,https://map.naver.com/p/entry/place/21824965
+충청·대전·세종,세종,세종시,더 빠스타스,양식,장소,https://map.naver.com/p/entry/place/2004635048
+충청·대전·세종,세종,연서면,도가네매운탕,해물,장소,https://map.naver.com/p/entry/place/17549339
+충청·대전·세종,세종,세종시,뜨라또리아 일 페노메논,이탈리아음식,장소,https://map.naver.com/p/entry/place/1018847805
+충청·대전·세종,세종,세종시,라쎄종,프랑스음식,장소,https://map.naver.com/p/entry/place/1500436808
+충청·대전·세종,세종,연기면,룩백,카페,장소,https://map.naver.com/p/entry/place/1106475378
+충청·대전·세종,세종,세종시,르비프,소고기구이,장소,https://map.naver.com/p/entry/place/1930743840
+충청·대전·세종,세종,연동면,명성가든,오리요리,장소,https://map.naver.com/p/entry/place/36305306
+충청·대전·세종,세종,조치원읍,몽마르뜨,돈가스,장소,https://map.naver.com/p/entry/place/17531406
+충청·대전·세종,세종,고운동,미스터빈커피로스터스,카페,장소,https://map.naver.com/p/entry/place/789098991
+충청·대전·세종,세종,세종시,바이핸커피,카페,장소,https://map.naver.com/p/entry/place/37921591
+충청·대전·세종,세종,장군면,복누룽지삼계탕,백숙,장소,https://map.naver.com/p/entry/place/1212969845
+충청·대전·세종,세종,연동면,부민식당,한식,장소,https://map.naver.com/p/entry/place/17547561
+충청·대전·세종,세종,연서면,산수정 능이버섯백숙,백숙,장소,https://map.naver.com/p/entry/place/1230226342
+충청·대전·세종,세종,금남면,세종복칼국수,칼국수,장소,https://map.naver.com/p/entry/place/34015545
+충청·대전·세종,세종,조치원읍,송하민어구이,한식,장소,https://map.naver.com/p/entry/place/19756499
+충청·대전·세종,세종,세종시,수아빈로스터리카페,카페,장소,https://map.naver.com/p/entry/place/1004993124
+충청·대전·세종,세종,부강면,순남이네,한식,장소,https://map.naver.com/p/entry/place/36619558
+충청·대전·세종,세종,세종시,스텔라 온 커피,카페,장소,https://map.naver.com/p/entry/place/1745838850
+충청·대전·세종,세종,부강면,신설집,순대,장소,https://map.naver.com/p/entry/place/17811166
+충청·대전·세종,세종,전동면,야호래,한식,장소,https://map.naver.com/p/entry/place/1819638410
+충청·대전·세종,세종,연서면,오뜨몽드,카페,장소,https://map.naver.com/p/entry/place/32777151
+충청·대전·세종,세종,조치원읍,왕천파닭,기업,장소,https://map.naver.com/p/entry/place/287108616
+충청·대전·세종,세종,연동면,용뎅이매운탕,한식,장소,https://map.naver.com/p/entry/place/17732375
+충청·대전·세종,세종,연서면,용암골,육류,장소,https://map.naver.com/p/entry/place/11598345
+충청·대전·세종,세종,세종시,윤가네들깨수제비보쌈,한식,장소,https://map.naver.com/p/entry/place/17550208
+충청·대전·세종,세종,장군면,은용골농장가든,오리요리,장소,https://map.naver.com/p/entry/place/21828667
+충청·대전·세종,세종,조치원읍,장원갑칼국수 세종본점,칼국수,장소,https://map.naver.com/p/entry/place/1298661194
+충청·대전·세종,세종,금남면,충남순대,순대,장소,https://map.naver.com/p/entry/place/36768280
+충청·대전·세종,세종,금남면,콩대박,향토음식,장소,https://map.naver.com/p/entry/place/36096332
+충청·대전·세종,세종,세종시,테이블레이,이탈리아음식,장소,https://map.naver.com/p/entry/place/1545366429
+충청·대전·세종,세종,세종시,팡쇼과자점,베이커리,장소,https://map.naver.com/p/entry/place/178012089
+충청·대전·세종,세종,세종시,호원,장어,장소,https://map.naver.com/p/entry/place/1288332138
+충청·대전·세종,세종,새롬동,힛유어텅,양식,장소,https://map.naver.com/p/entry/place/1458847098
+충청·대전·세종,충남,금산군,남촌가든,민물매운탕,장소,https://map.naver.com/p/entry/place/11727018
+충청·대전·세종,충남,금산군,저곡식당,도리뱅뱅이,장소,https://map.naver.com/p/entry/place/11711423
+충청·대전·세종,충남,천안시,박순자아우내순대(본점),순댓국,장소,https://map.naver.com/p/entry/place/11657189
+충청·대전·세종,충남,논산시,평매매운탕,참게,장소,https://map.naver.com/p/entry/place/17361185
+충청·대전·세종,충남,예산군,동가룰가든,민물매운탕,장소,https://map.naver.com/p/entry/place/13115958
+충청·대전·세종,충남,금산군,금산관광농원,어죽,장소,https://map.naver.com/p/entry/place/11861396
+충청·대전·세종,충남,천안시,송연,한정식,장소,https://map.naver.com/p/entry/place/36860124
+충청·대전·세종,충남,청양군,은행집,두부,장소,https://map.naver.com/p/entry/place/33877564
+충청·대전·세종,충남,공주시,서울식당,한정식,장소,https://map.naver.com/p/entry/place/17459030
+충청·대전·세종,충남,공주시,주봉마을우렁촌,우렁쌈밥,장소,https://map.naver.com/p/entry/place/17457760
+충청·대전·세종,충남,부여군,나루터식당,민물매운탕,장소,https://map.naver.com/p/entry/place/11861404
+충청·대전·세종,충남,공주시,옛날배씨네집,민물매운탕,장소,https://map.naver.com/p/entry/place/11721053
+충청·대전·세종,충남,예산군,신창집,돼지곱창,장소,https://map.naver.com/p/entry/place/13026665
+충청·대전·세종,충남,예산군,중앙산채명가,산채비빔밥,장소,https://map.naver.com/p/entry/place/11664683
+충청·대전·세종,충남,청양군,바닷물손두부,일반한식,장소,https://map.naver.com/p/entry/place/32005405
+충청·대전·세종,세종,부강면,부강옥(세종부강본점),순댓국,장소,https://map.naver.com/p/entry/place/1982933000
+충청·대전·세종,충남,부여군,구드래황토정,소고기구이,장소,https://map.naver.com/p/entry/place/13427303
+충청·대전·세종,충남,논산시,원조연산할머니순대,순댓국,장소,https://map.naver.com/p/entry/place/17357079
+충청·대전·세종,충남,천안시,심도,요리주점,장소,https://map.naver.com/p/entry/place/1816983607
+충청·대전·세종,충남,공주시,마치고,쿠시카츠,장소,https://map.naver.com/p/entry/place/1994132829
+충청·대전·세종,세종,나성동,라운지 46,칵테일바,장소,https://map.naver.com/p/entry/place/1956988849
+충청·대전·세종,충남,아산시,소문,이자카야,장소,https://map.naver.com/p/entry/place/2034073779
+충청·대전·세종,충남,예산군,백설농부,카페,장소,https://map.naver.com/p/entry/place/1067846435
+충청·대전·세종,충남,천안시,뚜쥬루과자점,카페,장소,https://map.naver.com/p/entry/place/11736884
+충청·대전·세종,충남,계룡시,오후의산책,브런치카페,장소,https://map.naver.com/p/entry/place/1822165754
+충청·대전·세종,충남,청양군,한옥카페지은,전통차전문점,장소,https://map.naver.com/p/entry/place/1137465498
+충청·대전·세종,충남,예산군,이리정미소,카페,장소,https://map.naver.com/p/entry/place/1860029021
+충청·대전·세종,충남,천안시,아비시니아커피,커피전문점,장소,https://map.naver.com/p/entry/place/13349119
+충청·대전·세종,충남,계룡시,커피토트로스터즈,커피전문점,장소,https://map.naver.com/p/entry/place/37541997
+충청·대전·세종,대전,유성구,급이다른부대찌개,찌개,장소,https://map.naver.com/p/entry/place/1277362646
+전라·광주,광주,북구,25시소문난오돌뼈,오돌뼈,장소,https://map.naver.com/p/entry/place/38710338
+전라·광주,전북,군산시,키친후가,수제버거,장소,https://map.naver.com/p/entry/place/34745094
+전라·광주,전남,여수시,복춘식당,아귀찜,장소,https://map.naver.com/p/entry/place/11889051
+전라·광주,전남,여수시,무슬소리,카페,장소,https://map.naver.com/p/entry/place/1668285110
+전라·광주,전남,여수시,바다김밥중앙본점,한식,장소,https://map.naver.com/p/entry/place/1648862917
+전라·광주,전남,여수시,구봉만두,만두,장소,https://map.naver.com/p/entry/place/1286609304
+전라·광주,광주,광산구,영읍식광,중식당,장소,https://map.naver.com/p/entry/place/2003135717
+전라·광주,전남,여수시,명품맛집,한식,장소,https://map.naver.com/p/entry/place/1340361576
+전라·광주,전남,강진군,설성식당,한정식,장소,https://map.naver.com/p/entry/place/11717798
+전라·광주,전남,여수시,성산밥집,한식,장소,https://map.naver.com/p/entry/place/1083248147
+전라·광주,전남,광양시,연화랑,중식당,장소,https://map.naver.com/p/entry/place/1357175593
+전라·광주,전남,함평군,화랑식당,비빔밥,장소,https://map.naver.com/p/entry/place/11710226
+전라·광주,전남,목포시,송학낙지회관,낙지요리,장소,https://map.naver.com/p/entry/place/16785809
+전라·광주,전북,정읍시,한우통큰소곱창,"곱창,막창,양",장소,https://map.naver.com/p/entry/place/1319181979
+전라·광주,전북,익산시,부광족발,"족발,보쌈",장소,https://map.naver.com/p/entry/place/36475727
+전라·광주,전북,익산시,땡초화끈이,닭발,장소,https://map.naver.com/p/entry/place/17242918
+전라·광주,전북,전주시,삼양다방,다방,장소,https://map.naver.com/p/entry/place/34648661
+전라·광주,전북,익산시,용수촌,한식,장소,https://map.naver.com/p/entry/place/35718653
+전라·광주,전북,익산시,우리분식,종합분식,장소,https://map.naver.com/p/entry/place/17200784
+전라·광주,전북,군산시,토실배기,한식,장소,https://map.naver.com/p/entry/place/17168498
+전라·광주,전북,전주시,갓포마츠 KAPPO MATSU,기타,검색,https://map.naver.com/p/search/%EA%B0%93%ED%8F%AC%EB%A7%88%EC%B8%A0%20KAPPO%20MATSU%20%EC%A0%84%EC%A3%BC%EC%8B%9C
+전라·광주,전북,군산시,계곡가든,해산물,검색,https://map.naver.com/p/search/%EA%B3%84%EA%B3%A1%EA%B0%80%EB%93%A0%20%EA%B5%B0%EC%82%B0%EC%8B%9C
+전라·광주,전북,전주시,궁 宮,기타,검색,https://map.naver.com/p/search/%EA%B6%81%20%E5%AE%AE%20%EC%A0%84%EC%A3%BC%EC%8B%9C
+전라·광주,전북,정읍시,백학정,카페·디저트,검색,https://map.naver.com/p/search/%EB%B0%B1%ED%95%99%EC%A0%95%20%EC%A0%95%EC%9D%8D%EC%8B%9C
+전라·광주,전북,전주시,스시요헤이 すしよへい,일식,검색,https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EC%9A%94%ED%97%A4%EC%9D%B4%20%E3%81%99%E3%81%97%E3%82%88%E3%81%B8%E3%81%84%20%EC%A0%84%EC%A3%BC%EC%8B%9C
+전라·광주,전북,전주시,야키토리켄 焼鳥賢,일식,검색,https://map.naver.com/p/search/%EC%95%BC%ED%82%A4%ED%86%A0%EB%A6%AC%EC%BC%84%20%E7%84%BC%E9%B3%A5%E8%B3%A2%20%EC%A0%84%EC%A3%BC%EC%8B%9C
+전라·광주,전북,전주시,왱이콩나물국밥,면·국밥,검색,https://map.naver.com/p/search/%EC%99%B1%EC%9D%B4%EC%BD%A9%EB%82%98%EB%AC%BC%EA%B5%AD%EB%B0%A5%20%EC%A0%84%EC%A3%BC%EC%8B%9C
+전라·광주,전북,전주시,전라회관,해산물,검색,https://map.naver.com/p/search/%EC%A0%84%EB%9D%BC%ED%9A%8C%EA%B4%80%20%EC%A0%84%EC%A3%BC%EC%8B%9C
+전라·광주,전북,군산시,지미원 知味園,면·국밥,검색,https://map.naver.com/p/search/%EC%A7%80%EB%AF%B8%EC%9B%90%20%E7%9F%A5%E5%91%B3%E5%9C%92%20%EA%B5%B0%EC%82%B0%EC%8B%9C
+전라·광주,전북,전주시,파인 FINE,기타,검색,https://map.naver.com/p/search/%ED%8C%8C%EC%9D%B8%20FINE%20%EC%A0%84%EC%A3%BC%EC%8B%9C
+전라·광주,전북,전주시,현대옥남부시장점,면·국밥,검색,https://map.naver.com/p/search/%ED%98%84%EB%8C%80%EC%98%A5%EB%82%A8%EB%B6%80%EC%8B%9C%EC%9E%A5%EC%A0%90%20%EC%A0%84%EC%A3%BC%EC%8B%9C
+전라·광주,전북,전주시,호남각,면·국밥,검색,https://map.naver.com/p/search/%ED%98%B8%EB%82%A8%EA%B0%81%20%EC%A0%84%EC%A3%BC%EC%8B%9C
+전라·광주,전남,여수시,경도회관,일식,검색,https://map.naver.com/p/search/%EA%B2%BD%EB%8F%84%ED%9A%8C%EA%B4%80%20%EC%97%AC%EC%88%98%EC%8B%9C
+전라·광주,전남,순천시,고력당흑염소숯불구이전문점 羖䍽堂,고기·구이,검색,https://map.naver.com/p/search/%EA%B3%A0%EB%A0%A5%EB%8B%B9%ED%9D%91%EC%97%BC%EC%86%8C%EC%88%AF%EB%B6%88%EA%B5%AC%EC%9D%B4%EC%A0%84%EB%AC%B8%EC%A0%90%20%E7%BE%96%E4%8D%BD%E5%A0%82%20%EC%88%9C%EC%B2%9C%EC%8B%9C
+전라·광주,전남,광양시,광양불고기금목서,고기·구이,검색,https://map.naver.com/p/search/%EA%B4%91%EC%96%91%EB%B6%88%EA%B3%A0%EA%B8%B0%EA%B8%88%EB%AA%A9%EC%84%9C%20%EA%B4%91%EC%96%91%EC%8B%9C
+전라·광주,전남,보성군,국일식당,일식,검색,https://map.naver.com/p/search/%EA%B5%AD%EC%9D%BC%EC%8B%9D%EB%8B%B9%20%EB%B3%B4%EC%84%B1%EA%B5%B0
+전라·광주,전남,목포시,금메달식당,면·국밥,검색,https://map.naver.com/p/search/%EA%B8%88%EB%A9%94%EB%8B%AC%EC%8B%9D%EB%8B%B9%20%EB%AA%A9%ED%8F%AC%EC%8B%9C
+전라·광주,전남,나주시,남평할매집,면·국밥,검색,https://map.naver.com/p/search/%EB%82%A8%ED%8F%89%ED%95%A0%EB%A7%A4%EC%A7%91%20%EB%82%98%EC%A3%BC%EC%8B%9C
+전라·광주,전남,순천시,대원식당,면·국밥,검색,https://map.naver.com/p/search/%EB%8C%80%EC%9B%90%EC%8B%9D%EB%8B%B9%20%EC%88%9C%EC%B2%9C%EC%8B%9C
+전라·광주,전남,무안군,도리포횟집,해산물,검색,https://map.naver.com/p/search/%EB%8F%84%EB%A6%AC%ED%8F%AC%ED%9A%9F%EC%A7%91%20%EB%AC%B4%EC%95%88%EA%B5%B0
+전라·광주,전남,영암군,독천식당,면·국밥,검색,https://map.naver.com/p/search/%EB%8F%85%EC%B2%9C%EC%8B%9D%EB%8B%B9%20%EC%98%81%EC%95%94%EA%B5%B0
+전라·광주,전남,구례군,목화식당,고기·구이,검색,https://map.naver.com/p/search/%EB%AA%A9%ED%99%94%EC%8B%9D%EB%8B%B9%20%EA%B5%AC%EB%A1%80%EA%B5%B0
+전라·광주,전남,목포시,선경준치회집,해산물,검색,https://map.naver.com/p/search/%EC%84%A0%EA%B2%BD%EC%A4%80%EC%B9%98%ED%9A%8C%EC%A7%91%20%EB%AA%A9%ED%8F%AC%EC%8B%9C
+전라·광주,전남,담양군,신식당,카페·디저트,검색,https://map.naver.com/p/search/%EC%8B%A0%EC%8B%9D%EB%8B%B9%20%EB%8B%B4%EC%96%91%EA%B5%B0
+전라·광주,전남,목포시,영란횟집,해산물,검색,https://map.naver.com/p/search/%EC%98%81%EB%9E%80%ED%9A%9F%EC%A7%91%20%EB%AA%A9%ED%8F%AC%EC%8B%9C
+전라·광주,전남,목포시,영암식당,카페·디저트,검색,https://map.naver.com/p/search/%EC%98%81%EC%95%94%EC%8B%9D%EB%8B%B9%20%EB%AA%A9%ED%8F%AC%EC%8B%9C
+전라·광주,전남,화순군,오케이목장가든,고기·구이,검색,https://map.naver.com/p/search/%EC%98%A4%EC%BC%80%EC%9D%B4%EB%AA%A9%EC%9E%A5%EA%B0%80%EB%93%A0%20%ED%99%94%EC%88%9C%EA%B5%B0
+전라·광주,전남,진도군,이화식당,해산물,검색,https://map.naver.com/p/search/%EC%9D%B4%ED%99%94%EC%8B%9D%EB%8B%B9%20%EC%A7%84%EB%8F%84%EA%B5%B0
+전라·광주,전남,담양군,전통식당,기타,검색,https://map.naver.com/p/search/%EC%A0%84%ED%86%B5%EC%8B%9D%EB%8B%B9%20%EB%8B%B4%EC%96%91%EA%B5%B0
+전라·광주,전남,광양시,지곡산장,고기·구이,검색,https://map.naver.com/p/search/%EC%A7%80%EA%B3%A1%EC%82%B0%EC%9E%A5%20%EA%B4%91%EC%96%91%EC%8B%9C
+전라·광주,전남,강진군,청자골종가집,기타,검색,https://map.naver.com/p/search/%EC%B2%AD%EC%9E%90%EA%B3%A8%EC%A2%85%EA%B0%80%EC%A7%91%20%EA%B0%95%EC%A7%84%EA%B5%B0
+전라·광주,전남,나주시,하얀집,면·국밥,검색,https://map.naver.com/p/search/%ED%95%98%EC%96%80%EC%A7%91%20%EB%82%98%EC%A3%BC%EC%8B%9C
+전라·광주,전북,군산시,완주옥,한식,장소,https://map.naver.com/p/entry/place/17148387
+전라·광주,전북,전주시,파인,한식,장소,https://map.naver.com/p/entry/place/1238762112
+전라·광주,전남,목포시,덕인집,해물,장소,https://map.naver.com/p/entry/place/16764466
+전라·광주,전북,무주군,강나루,해물,장소,https://map.naver.com/p/entry/place/17391517
+전라·광주,전북,무주군,금강식당,한식,장소,https://map.naver.com/p/entry/place/11711185
+전라·광주,전북,무주군,별미가든,한식,장소,https://map.naver.com/p/entry/place/17396634
+전라·광주,전북,무주군,섬마을,향토음식,장소,https://map.naver.com/p/entry/place/11715274
+전라·광주,전북,무주군,천지가든,한식,장소,https://map.naver.com/p/entry/place/20963168
+전라·광주,전북,남원시,지리산천왕봉식당,닭백숙,장소,https://map.naver.com/p/entry/place/1169005163
+전라·광주,전북,남원시,현식당,추어탕,장소,https://map.naver.com/p/entry/place/1157945707
+전라·광주,전북,순창군,2대째순대,순대,장소,https://map.naver.com/p/entry/place/13551735
+전라·광주,전북,전주시,금암우족탕,우족탕,장소,https://map.naver.com/p/entry/place/17122295
+전라·광주,전북,정읍시,명인관,한정식,장소,https://map.naver.com/p/entry/place/17311305
+전라·광주,전북,순창군,민속집,한정식,장소,https://map.naver.com/p/entry/place/11708309
+전라·광주,전북,진안군,마이산옛터,애저,장소,https://map.naver.com/p/entry/place/33110876
+전라·광주,전북,진안군,진안관,애저,장소,https://map.naver.com/p/entry/place/11716657
+전라·광주,전북,장수군,청기와집가든,오리구이,장소,https://map.naver.com/p/entry/place/11832706
+전라·광주,전북,전주시,한국집,비빔밥,장소,https://map.naver.com/p/entry/place/16795216
+전라·광주,전북,남원시,새집추어탕,추어탕,장소,https://map.naver.com/p/entry/place/11710545
+전라·광주,전북,완주군,원조화심두부,두부,장소,https://map.naver.com/p/entry/place/31487963
+전라·광주,전북,전주시,김판쇠전주우족탕,우족탕,장소,https://map.naver.com/p/entry/place/17122300
+전라·광주,전북,순창군,새집,한정식,장소,https://map.naver.com/p/entry/place/11785883
+전라·광주,전북,전주시,고궁담,비빔밥,장소,https://map.naver.com/p/entry/place/33878751
+전라·광주,전북,남원시,청학동,한식,장소,https://map.naver.com/p/entry/place/17331976
+전라·광주,전북,전주시,성미당,비빔밥,장소,https://map.naver.com/p/entry/place/11707231
+전라·광주,전북,전주시,한벽집,민물매운탕,장소,https://map.naver.com/p/entry/place/20174409
+전라·광주,전북,익산시,미륵산순두부,두부,장소,https://map.naver.com/p/entry/place/1725900482
+전라·광주,전북,익산시,한일식당,육회비빔밥,장소,https://map.naver.com/p/entry/place/21037566
+전라·광주,전북,진안군,마이담,일반한식,장소,https://map.naver.com/p/entry/place/35084940
+전라·광주,전북,익산시,백제가든,닭백숙,장소,https://map.naver.com/p/entry/place/17254115
+전라·광주,전북,익산시,대장군막걸리,한식주점,장소,https://map.naver.com/p/entry/place/17527221
+전라·광주,전북,전주시,갓포마츠,갓포요리,장소,https://map.naver.com/p/entry/place/1084097460
+전라·광주,전북,전주시,노매딕비어템플,한식주점,장소,https://map.naver.com/p/entry/place/1540656416
+전라·광주,전북,전주시,옛촌막걸리,전통,장소,https://map.naver.com/p/entry/place/1587280401
+전라·광주,전북,익산시,하이디,카페,장소,https://map.naver.com/p/entry/place/1205917766
+전라·광주,전북,전주시,교동다원,전통차전문점,장소,https://map.naver.com/p/entry/place/12002551
+전라·광주,전북,순창군,베르자르당,카페,장소,https://map.naver.com/p/entry/place/1726464328
+전라·광주,전북,무주군,정원산책,카페,장소,https://map.naver.com/p/entry/place/1044826172
+전라·광주,전북,순창군,한정당,카페,장소,https://map.naver.com/p/entry/place/1418433894
+전라·광주,전북,남원시,매월당,전통차전문점,장소,https://map.naver.com/p/entry/place/1836245571
+전라·광주,전북,전주시,PNB풍년제과본점,베이커리,장소,https://map.naver.com/p/entry/place/16784383
+전라·광주,전북,남원시,산들다헌,빙수,장소,https://map.naver.com/p/entry/place/17332243
+전라·광주,전북,정읍시,이오일스페이스,카페,장소,https://map.naver.com/p/entry/place/1642253543
+전라·광주,전북,정읍시,제이포렛,카페,장소,https://map.naver.com/p/entry/place/1637880587
+전라·광주,광주,동구,반가사유,카페,장소,https://map.naver.com/p/entry/place/1736047023
+전라·광주,광주,동구,메종조이초이,프랑스음식,장소,https://map.naver.com/p/entry/place/1341679095
+전라·광주,광주,서구,육전명가,한식,장소,https://map.naver.com/p/entry/place/1995198108
+전라·광주,광주,북구,라이트라이트샵,카페,장소,https://map.naver.com/p/entry/place/1871941634
+전라·광주,광주,광산구,화정떡갈비,육류,장소,https://map.naver.com/p/entry/place/11711508
+전라·광주,광주,광산구,내고향찐빵손만두,만두,장소,https://map.naver.com/p/entry/place/20601240
+전라·광주,광주,광산구,디아망과자점,베이커리,장소,https://map.naver.com/p/entry/place/31222022
+제주,제주,제주시,제주돔베고기집,돔베고기,장소,https://map.naver.com/p/entry/place/1583780094
+제주,제주,제주시,동복리 해녀촌,국수,장소,https://map.naver.com/p/entry/place/12886879
+제주,제주,제주시,함덕골목 본점,한식,장소,https://map.naver.com/p/entry/place/32164641
+제주,제주,서귀포시,당케올레국수,국수,장소,https://map.naver.com/p/entry/place/539589455
+제주,제주,제주시,자작제주혼술바탑동점,바(BAR),장소,https://map.naver.com/p/entry/place/2094911675
+제주,제주,제주시,해장살롱,한식,장소,https://map.naver.com/p/entry/place/1910894652
+제주,제주,제주시,서린,국수,장소,https://map.naver.com/p/entry/place/2081524077
+제주,제주,제주시,본날,한식,장소,https://map.naver.com/p/entry/place/1093725474
+제주,제주,서귀포시,색달식당순살갈치조림서귀포본점,생선구이,장소,https://map.naver.com/p/entry/place/21697562
+제주,제주,서귀포시,비오토피아레스토랑,양식,장소,https://map.naver.com/p/entry/place/16959727
+제주,제주,서귀포시,만선식당,생선회,장소,https://map.naver.com/p/entry/place/11851700
+제주,제주,제주시,단소제주애월본점,"백반,가정식",장소,https://map.naver.com/p/entry/place/1317146125
+제주,제주,제주시,넘은봄,면·국밥,검색,https://map.naver.com/p/search/%EB%84%98%EC%9D%80%EB%B4%84%20%EC%A0%9C%EC%A3%BC%EC%8B%9C
+제주,제주,제주시,스시호시카이 鮨星海,일식,검색,https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%ED%98%B8%EC%8B%9C%EC%B9%B4%EC%9D%B4%20%E9%AE%A8%E6%98%9F%E6%B5%B7%20%EC%A0%9C%EC%A3%BC%EC%8B%9C
+제주,제주,제주시,연리지가든,기타,검색,https://map.naver.com/p/search/%EC%97%B0%EB%A6%AC%EC%A7%80%EA%B0%80%EB%93%A0%20%EC%A0%9C%EC%A3%BC%EC%8B%9C
+제주,제주,제주시,제주이와이 いわい,기타,검색,https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%9D%B4%EC%99%80%EC%9D%B4%20%E3%81%84%E3%82%8F%E3%81%84%20%EC%A0%9C%EC%A3%BC%EC%8B%9C
+제주,제주,제주시,커피템플 Coffee Temple,카페·디저트,검색,https://map.naver.com/p/search/%EC%BB%A4%ED%94%BC%ED%85%9C%ED%94%8C%20Coffee%20Temple%20%EC%A0%9C%EC%A3%BC%EC%8B%9C
+제주,제주,제주시,포티파이브 Fortyfive,카페·디저트,검색,https://map.naver.com/p/search/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C%20Fortyfive%20%EC%A0%9C%EC%A3%BC%EC%8B%9C
+제주,제주,서귀포시,남경미락,주점,검색,https://map.naver.com/p/search/%EB%82%A8%EA%B2%BD%EB%AF%B8%EB%9D%BD%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C
+제주,제주,서귀포시,더플라잉호그 THE FLYING HOG,기타,검색,https://map.naver.com/p/search/%EB%8D%94%ED%94%8C%EB%9D%BC%EC%9E%89%ED%98%B8%EA%B7%B8%20THE%20FLYING%20HOG%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C
+제주,제주,서귀포시,밀리우 Milieu,기타,검색,https://map.naver.com/p/search/%EB%B0%80%EB%A6%AC%EC%9A%B0%20Milieu%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C
+제주,제주,서귀포시,여우물,기타,검색,https://map.naver.com/p/search/%EC%97%AC%EC%9A%B0%EB%AC%BC%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C
+제주,제주,서귀포시,진미명가 眞味名家,해산물,검색,https://map.naver.com/p/search/%EC%A7%84%EB%AF%B8%EB%AA%85%EA%B0%80%20%E7%9C%9E%E5%91%B3%E5%90%8D%E5%AE%B6%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C
+제주,제주,서귀포시,히노데 日出,일식,검색,https://map.naver.com/p/search/%ED%9E%88%EB%85%B8%EB%8D%B0%20%E6%97%A5%E5%87%BA%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C
+제주,제주,서귀포시,더쉐드,양식,검색,https://map.naver.com/p/search/%EB%8D%94%EC%89%90%EB%93%9C%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C
+제주,제주,제주시,블루드래곤,주점,검색,https://map.naver.com/p/search/%EB%B8%94%EB%A3%A8%EB%93%9C%EB%9E%98%EA%B3%A4%20%EC%A0%9C%EC%A3%BC%EC%8B%9C
+제주,제주,제주시,스시노보루,일식,검색,https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EB%85%B8%EB%B3%B4%EB%A3%A8%20%EC%A0%9C%EC%A3%BC%EC%8B%9C
+제주,제주,서귀포시,엉클리틀키친,카페·디저트,검색,https://map.naver.com/p/search/%EC%97%89%ED%81%B4%EB%A6%AC%ED%8B%80%ED%82%A4%EC%B9%9C%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C
+제주,제주,제주시,여정,면·국밥,검색,https://map.naver.com/p/search/%EC%97%AC%EC%A0%95%20%EC%A0%9C%EC%A3%BC%EC%8B%9C
+제주,제주,제주시,피아티니,카페·디저트,검색,https://map.naver.com/p/search/%ED%94%BC%EC%95%84%ED%8B%B0%EB%8B%88%20%EC%A0%9C%EC%A3%BC%EC%8B%9C
+제주,제주,제주시,혜복,기타,검색,https://map.naver.com/p/search/%ED%98%9C%EB%B3%B5%20%EC%A0%9C%EC%A3%BC%EC%8B%9C
+제주,제주,서귀포시,오조해녀의집,전복요리,장소,https://map.naver.com/p/entry/place/11609038
+제주,제주,제주시,제주 자매국수,국수,장소,https://map.naver.com/p/entry/place/37060300
+제주,제주,제주시,이춘옥원조고등어쌈밥 제주애월본점,쌈밥,장소,https://map.naver.com/p/entry/place/19872990
+제주,제주,제주시,우진해장국,향토음식,장소,https://map.naver.com/p/entry/place/13418405
+제주,제주,서귀포시,가시식당,돼지고기구이,장소,https://map.naver.com/p/entry/place/16964046
+제주,제주,서귀포시,공천포식당,해물,장소,https://map.naver.com/p/entry/place/16947222
+제주,제주,제주시,낭푼밥상,향토음식,장소,https://map.naver.com/p/entry/place/38287138
+제주,제주,제주시,늘봄흑돼지,돼지고기구이,장소,https://map.naver.com/p/entry/place/13444829
+제주,제주,제주시,명진전복,전복요리,장소,https://map.naver.com/p/entry/place/17032617
+제주,제주,서귀포시,목포고을,한식,장소,https://map.naver.com/p/entry/place/16932980
+제주,제주,서귀포시,미영이네,생선회,장소,https://map.naver.com/p/entry/place/13434137
+제주,제주,서귀포시,산방식당,한식,장소,https://map.naver.com/p/entry/place/13444899
+제주,제주,제주시,삼대전통고기국수,한식,장소,https://map.naver.com/p/entry/place/16830846
+제주,제주,제주시,성미가든,닭요리,장소,https://map.naver.com/p/entry/place/19878342
+제주,제주,제주시,앞뱅디식당,한식,장소,https://map.naver.com/p/entry/place/11797049
+제주,제주,서귀포시,어진이네 횟집,생선회,장소,https://map.naver.com/p/entry/place/1931182602
+제주,제주,서귀포시,오가네전복설렁탕,전복요리,장소,https://map.naver.com/p/entry/place/16926394
+제주,제주,제주시,올댓제주,튜닝,장소,https://map.naver.com/p/entry/place/1208258957
+제주,제주,제주시,올래국수,국수,장소,https://map.naver.com/p/entry/place/11866447
+제주,제주,제주시,은희네해장국,해장국,장소,https://map.naver.com/p/entry/place/16692290
+제주,제주,제주시,정성듬뿍제주국,한식,장소,https://map.naver.com/p/entry/place/1520980979
+제주,제주,제주시,종달수다뜰,한식,장소,https://map.naver.com/p/entry/place/36898347
+제주,제주,서귀포시,춘심이네,해물,장소,https://map.naver.com/p/entry/place/31660729
+제주,제주,제주시,칠돈가,돼지고기구이,장소,https://map.naver.com/p/entry/place/1734431290
+경상·대구·울산,대구,중구,군위식당,국밥,장소,https://map.naver.com/p/entry/place/13030442
+경상·대구·울산,울산,남구,신천지대반점,중식,장소,https://map.naver.com/p/entry/place/16341981
+경상·대구·울산,경남,통영시,동피랑전복마을,전복요리,장소,https://map.naver.com/p/entry/place/122634233
+경상·대구·울산,경북,구미시,김태주선산곱창 구미본점,곱창전골,장소,https://map.naver.com/p/entry/place/15843245
+경상·대구·울산,대구,중구,왕거미식당,한식,장소,https://map.naver.com/p/entry/place/12795963
+경상·대구·울산,경북,구미시,윤스김밥,종합분식,장소,https://map.naver.com/p/entry/place/1741783321
+경상·대구·울산,울산,남구,고래명가,생선회,장소,https://map.naver.com/p/entry/place/13571171
+경상·대구·울산,대구,달서구,노다웃,카페,장소,https://map.naver.com/p/entry/place/1388244027
+경상·대구·울산,대구,중구,삼송빵집,베이커리,장소,https://map.naver.com/p/entry/place/15956340
+경상·대구·울산,울산,울주군,언양기와집불고기,소고기구이,장소,https://map.naver.com/p/entry/place/11717646
+경상·대구·울산,대구,수성구,오공공구일일,가이세키,장소,https://map.naver.com/p/entry/place/1217118344
+경상·대구·울산,대구,달성군,원조현풍박소선할매집곰탕,"곰탕,설렁탕",장소,https://map.naver.com/p/entry/place/11795475
+경상·대구·울산,대구,남구,장원식당,한식,장소,https://map.naver.com/p/entry/place/1352714942
+경상·대구·울산,대구,수성구,트웰브키친,이탈리안,검색,https://map.naver.com/p/search/%ED%8A%B8%EC%9B%B0%EB%B8%8C%ED%82%A4%EC%B9%9C%20%EC%88%98%EC%84%B1%EA%B5%AC
+경상·대구·울산,경남,진주시,육전주는김치찌개김치찜,한식,장소,https://map.naver.com/p/entry/place/1303093739
+경상·대구·울산,경남,양산시,파스타라프,"스파게티,파스타전문",장소,https://map.naver.com/p/entry/place/338130828
+경상·대구·울산,경남,창원시,금향,중식당,장소,https://map.naver.com/p/entry/place/230252562
+경상·대구·울산,경남,김해시,부엌,"맥주,호프",장소,https://map.naver.com/p/entry/place/36341078
+경상·대구·울산,경남,김해시,쫀삼곱본점,"육류,고기요리",장소,https://map.naver.com/p/entry/place/1523863689
+경상·대구·울산,경북,상주시,금문왕손짜장,중식당,장소,https://map.naver.com/p/entry/place/1335137609
+경상·대구·울산,경북,영주시,두부마을택지2호점,두부요리,장소,https://map.naver.com/p/entry/place/614749499
+경상·대구·울산,경북,영덕군,이가대게,대게요리,장소,https://map.naver.com/p/entry/place/13202086
+경상·대구·울산,경북,경주시,보문뜰,"육류,고기요리",장소,https://map.naver.com/p/entry/place/36072056
+경상·대구·울산,경북,청송군,원조신촌식당,닭요리,장소,https://map.naver.com/p/entry/place/11889233
+경상·대구·울산,경북,영주시,전통묵집식당,한식,장소,https://map.naver.com/p/entry/place/11888114
+경상·대구·울산,경북,포항시,고바우식당,포장마차,장소,https://map.naver.com/p/entry/place/15134654
+경상·대구·울산,경북,칠곡군,안동갈비팔공산점,소고기구이,장소,https://map.naver.com/p/entry/place/2051487136
+경상·대구·울산,경북,포항시,새포항물회집,생선회,장소,https://map.naver.com/p/entry/place/11655336
+경상·대구·울산,경북,포항시,수향회식당,생선회,장소,https://map.naver.com/p/entry/place/33877802
+경상·대구·울산,대구,중구,월성찜갈비,"육류,고기요리",장소,https://map.naver.com/p/entry/place/13572350
+경상·대구·울산,대구,북구,수봉반점,중식당,장소,https://map.naver.com/p/entry/place/20259571
+경상·대구·울산,대구,달서구,라면집본점,라면,장소,https://map.naver.com/p/entry/place/38370317
+경상·대구·울산,대구,중구,신서문김밥,김밥,장소,https://map.naver.com/p/entry/place/1963964383
+경상·대구·울산,울산,남구,갓포이찌,한식,장소,https://map.naver.com/p/entry/place/37877578
+경상·대구·울산,울산,중구,형제식당,한식,장소,https://map.naver.com/p/entry/place/1017651293
+경상·대구·울산,울산,울주군,장터순대국,국밥,장소,https://map.naver.com/p/entry/place/35082207
+경상·대구·울산,경북,경주시,11체스터필드웨이 11 Chesterfield Way,기타,검색,https://map.naver.com/p/search/11%EC%B2%B4%EC%8A%A4%ED%84%B0%ED%95%84%EB%93%9C%EC%9B%A8%EC%9D%B4%2011%20Chesterfield%20Way%20%EA%B2%BD%EC%A3%BC%EC%8B%9C
+경상·대구·울산,경북,칠곡군,백년찻집,기타,검색,https://map.naver.com/p/search/%EB%B0%B1%EB%85%84%EC%B0%BB%EC%A7%91%20%EC%B9%A0%EA%B3%A1%EA%B5%B0
+경상·대구·울산,경북,영주시,서부냉면,고기·구이,검색,https://map.naver.com/p/search/%EC%84%9C%EB%B6%80%EB%83%89%EB%A9%B4%20%EC%98%81%EC%A3%BC%EC%8B%9C
+경상·대구·울산,경북,안동시,옥야식당,면·국밥,검색,https://map.naver.com/p/search/%EC%98%A5%EC%95%BC%EC%8B%9D%EB%8B%B9%20%EC%95%88%EB%8F%99%EC%8B%9C
+경상·대구·울산,경북,경주시,요석궁1779 瑤石宮,기타,검색,https://map.naver.com/p/search/%EC%9A%94%EC%84%9D%EA%B6%811779%20%E7%91%A4%E7%9F%B3%E5%AE%AE%20%EA%B2%BD%EC%A3%BC%EC%8B%9C
+경상·대구·울산,경북,문경시,원조진남매운탕,해산물,검색,https://map.naver.com/p/search/%EC%9B%90%EC%A1%B0%EC%A7%84%EB%82%A8%EB%A7%A4%EC%9A%B4%ED%83%95%20%EB%AC%B8%EA%B2%BD%EC%8B%9C
+경상·대구·울산,경북,영양군,음식디미방,기타,검색,https://map.naver.com/p/search/%EC%9D%8C%EC%8B%9D%EB%94%94%EB%AF%B8%EB%B0%A9%20%EC%98%81%EC%96%91%EA%B5%B0
+경상·대구·울산,경북,경주시,커피플레이스 Coffee Place,카페·디저트,검색,https://map.naver.com/p/search/%EC%BB%A4%ED%94%BC%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20Coffee%20Place%20%EA%B2%BD%EC%A3%BC%EC%8B%9C
+경상·대구·울산,경남,통영시,굴향토집,해산물,검색,https://map.naver.com/p/search/%EA%B5%B4%ED%96%A5%ED%86%A0%EC%A7%91%20%ED%86%B5%EC%98%81%EC%8B%9C
+경상·대구·울산,경남,함양군,안의원조갈비집,고기·구이,검색,https://map.naver.com/p/search/%EC%95%88%EC%9D%98%EC%9B%90%EC%A1%B0%EA%B0%88%EB%B9%84%EC%A7%91%20%ED%95%A8%EC%96%91%EA%B5%B0
+경상·대구·울산,경남,남해군,우리식당,해산물,검색,https://map.naver.com/p/search/%EC%9A%B0%EB%A6%AC%EC%8B%9D%EB%8B%B9%20%EB%82%A8%ED%95%B4%EA%B5%B0
+경상·대구·울산,경남,진주시,진주육거리곰탕,면·국밥,검색,https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%EC%9C%A1%EA%B1%B0%EB%A6%AC%EA%B3%B0%ED%83%95%20%EC%A7%84%EC%A3%BC%EC%8B%9C
+경상·대구·울산,경남,진주시,천황식당,고기·구이,검색,https://map.naver.com/p/search/%EC%B2%9C%ED%99%A9%EC%8B%9D%EB%8B%B9%20%EC%A7%84%EC%A3%BC%EC%8B%9C
+경상·대구·울산,경남,밀양시,설봉돼지국밥,국밥,장소,https://map.naver.com/p/entry/place/15250990
+경상·대구·울산,대구,서구,최강달인 김혜규의 뼈대있는 짬뽕,중식당,장소,https://map.naver.com/p/entry/place/1896289342
+경기·인천,경기,구리시,밀향기,칼국수·만두,장소,https://map.naver.com/p/entry/place/1650568635
+경기·인천,경기,성남시,돈멜,돼지고기구이,장소,https://map.naver.com/p/entry/place/33099281
+경기·인천,경기,이천시,호반닭갈비,닭갈비,장소,https://map.naver.com/p/entry/place/34468987
+경기·인천,인천,영종구,영종도조개92 구읍뱃터본점,조개요리,장소,https://map.naver.com/p/entry/place/1933284150
+경기·인천,인천,영종구,오사또해장국,해장국,장소,https://map.naver.com/p/entry/place/1218539434
+경기·인천,인천,영종구,임페리얼트레져,중식당,장소,https://map.naver.com/p/entry/place/1441256219
+경기·인천,인천,연수구,크로마이트커피,카페,장소,https://map.naver.com/p/entry/place/781884906
+경기·인천,경기,양평군,큰골보리밥칼국수,"칼국수,만두",장소,https://map.naver.com/p/entry/place/1896253509
+경기·인천,경기,양주시,포레스트바베큐,양식,장소,https://map.naver.com/p/entry/place/1558537739
+경기·인천,경기,화성시,뼉따구아지매육칼,"칼국수,만두",장소,https://map.naver.com/p/entry/place/2050547869
+경기·인천,경기,파주시,심학산뜨락,한정식,장소,https://map.naver.com/p/entry/place/37943229
+경기·인천,경기,김포시,태백산,"육류,고기요리",장소,https://map.naver.com/p/entry/place/1715338955
+경기·인천,경기,하남시,신사냉삼촌하남미사점,돼지고기구이,장소,https://map.naver.com/p/entry/place/1409228883
+경기·인천,경기,파주시,장어명가지중해,"장어,먹장어요리",장소,https://map.naver.com/p/entry/place/11834460
+경기·인천,경기,안산시,미친닭날개상록수점,야식,장소,https://map.naver.com/p/entry/place/1288116379
+경기·인천,경기,수원시,매향통닭,"치킨,닭강정",장소,https://map.naver.com/p/entry/place/20033954
+경기·인천,인천,영종구,진짜물회,생선회,장소,https://map.naver.com/p/entry/place/2037665198
+경기·인천,인천,검단구,제주온달,중식당,장소,https://map.naver.com/p/entry/place/2098894947
+경기·인천,인천,영종구,을왕리꾸덕집영종본점,생선구이,장소,https://map.naver.com/p/entry/place/1382882310
+경기·인천,인천,남동구,고가네본가족발보쌈,"족발,보쌈",장소,https://map.naver.com/p/entry/place/16470770
+경기·인천,인천,영종구,고가생막창본점,"곱창,막창,양",장소,https://map.naver.com/p/entry/place/2016883841
+경기·인천,인천,미추홀구,행복한연탄구이,"육류,고기요리",장소,https://map.naver.com/p/entry/place/1865266744
+경기·인천,인천,제물포구,십리향,중식당,장소,https://map.naver.com/p/entry/place/13502736
+경기·인천,인천,남동구,부암갈비,"육류,고기요리",장소,https://map.naver.com/p/entry/place/12034346
+경기·인천,경기,성남시,180커피로스터스,카페·디저트,검색,https://map.naver.com/p/search/180%EC%BB%A4%ED%94%BC%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%8A%A4%20%EC%84%B1%EB%82%A8%EC%8B%9C
+경기·인천,경기,수원시,가보정,고기·구이,검색,https://map.naver.com/p/search/%EA%B0%80%EB%B3%B4%EC%A0%95%20%EC%88%98%EC%9B%90%EC%8B%9C
+경기·인천,경기,여주시,강천매운탕,해산물,검색,https://map.naver.com/p/search/%EA%B0%95%EC%B2%9C%EB%A7%A4%EC%9A%B4%ED%83%95%20%EC%97%AC%EC%A3%BC%EC%8B%9C
+경기·인천,경기,용인시,고기리막국수,면·국밥,검색,https://map.naver.com/p/search/%EA%B3%A0%EA%B8%B0%EB%A6%AC%EB%A7%89%EA%B5%AD%EC%88%98%20%EC%9A%A9%EC%9D%B8%EC%8B%9C
+경기·인천,경기,남양주시,기와집순두부조안본점,면·국밥,검색,https://map.naver.com/p/search/%EA%B8%B0%EC%99%80%EC%A7%91%EC%88%9C%EB%91%90%EB%B6%80%EC%A1%B0%EC%95%88%EB%B3%B8%EC%A0%90%20%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C
+경기·인천,경기,성남시,능라도본점,중식·아시안,검색,https://map.naver.com/p/search/%EB%8A%A5%EB%9D%BC%EB%8F%84%EB%B3%B8%EC%A0%90%20%EC%84%B1%EB%82%A8%EC%8B%9C
+경기·인천,경기,양평군,디안토니오 DA ANTONIO,양식,검색,https://map.naver.com/p/search/%EB%94%94%EC%95%88%ED%86%A0%EB%8B%88%EC%98%A4%20DA%20ANTONIO%20%EC%96%91%ED%8F%89%EA%B5%B0
+경기·인천,경기,성남시,동무밥상,중식·아시안,검색,https://map.naver.com/p/search/%EB%8F%99%EB%AC%B4%EB%B0%A5%EC%83%81%20%EC%84%B1%EB%82%A8%EC%8B%9C
+경기·인천,경기,수원시,삼부자갈비,고기·구이,검색,https://map.naver.com/p/search/%EC%82%BC%EB%B6%80%EC%9E%90%EA%B0%88%EB%B9%84%20%EC%88%98%EC%9B%90%EC%8B%9C
+경기·인천,경기,고양시,서동관 瑞東館,면·국밥,검색,https://map.naver.com/p/search/%EC%84%9C%EB%8F%99%EA%B4%80%20%E7%91%9E%E6%9D%B1%E9%A4%A8%20%EA%B3%A0%EC%96%91%EC%8B%9C
+경기·인천,경기,양평군,쉐즈롤 CHEZ-ROLL,카페·디저트,검색,https://map.naver.com/p/search/%EC%89%90%EC%A6%88%EB%A1%A4%20CHEZ-ROLL%20%EC%96%91%ED%8F%89%EA%B5%B0
+경기·인천,경기,고양시,양수면옥,고기·구이,검색,https://map.naver.com/p/search/%EC%96%91%EC%88%98%EB%A9%B4%EC%98%A5%20%EA%B3%A0%EC%96%91%EC%8B%9C
+경기·인천,경기,이천시,우동선 うどん 膳,일식,검색,https://map.naver.com/p/search/%EC%9A%B0%EB%8F%99%EC%84%A0%20%E3%81%86%E3%81%A9%E3%82%93%20%E8%86%B3%20%EC%9D%B4%EC%B2%9C%EC%8B%9C
+경기·인천,경기,광주시,원조분원붕어찜,기타,검색,https://map.naver.com/p/search/%EC%9B%90%EC%A1%B0%EB%B6%84%EC%9B%90%EB%B6%95%EC%96%B4%EC%B0%9C%20%EA%B4%91%EC%A3%BC%EC%8B%9C
+경기·인천,경기,수원시,유치회관,해산물,검색,https://map.naver.com/p/search/%EC%9C%A0%EC%B9%98%ED%9A%8C%EA%B4%80%20%EC%88%98%EC%9B%90%EC%8B%9C
+경기·인천,경기,수원시,평양면옥,면·국밥,검색,https://map.naver.com/p/search/%ED%8F%89%EC%96%91%EB%A9%B4%EC%98%A5%20%EC%88%98%EC%9B%90%EC%8B%9C
+경기·인천,경기,양평군,화천갈비,고기·구이,검색,https://map.naver.com/p/search/%ED%99%94%EC%B2%9C%EA%B0%88%EB%B9%84%20%EC%96%91%ED%8F%89%EA%B5%B0
+경기·인천,경기,광주시,건업리보리밥,보리밥,장소,https://map.naver.com/p/entry/place/19846772
+경기·인천,경기,광주시,골목집소머리국밥,국밥,장소,https://map.naver.com/p/entry/place/11724238
+경기·인천,경기,광주시,구일가든,국밥,장소,https://map.naver.com/p/entry/place/18050259
+경기·인천,경기,광주시,최미자소머리국밥,국밥,장소,https://map.naver.com/p/entry/place/11727438
+경기·인천,경기,이천시,강민주의들밥,한식,장소,https://map.naver.com/p/entry/place/13573708
+경기·인천,경기,이천시,지산가든,육류,장소,https://map.naver.com/p/entry/place/11590868
+경기·인천,경기,수원시,아웃백스테이크하우스 수원스타필드점,패밀리레스토랑,장소,https://map.naver.com/p/entry/place/1388268430
+경기·인천,경기,안양시,교카이젠,일식당,장소,https://map.naver.com/p/entry/place/1556512585
+강원,강원,철원군,동송칡냉면,냉면,장소,https://map.naver.com/p/entry/place/257497713
+강원,강원,철원군,든든한추어탕 힘나는낙지볶음,추어탕·낙지볶음,장소,https://map.naver.com/p/entry/place/1488687331
+강원,강원,철원군,화강송어회,송어회,장소,https://map.naver.com/p/entry/place/13473866
+강원,강원,속초시,전원식당,한식,장소,https://map.naver.com/p/entry/place/15005668
+강원,강원,속초시,아바이회국수,회국수,장소,https://map.naver.com/p/entry/place/35308401
+강원,강원,영월군,박가네,향토음식,장소,https://map.naver.com/p/entry/place/33284247
+강원,강원,영월군,마차갈비,돼지갈비,장소,https://map.naver.com/p/entry/place/1349725366
+강원,강원,강릉시,선우기사식당,기사식당,장소,https://map.naver.com/p/entry/place/1799014321
+강원,강원,동해시,냉면권가,냉면,장소,https://map.naver.com/p/entry/place/347466729
+강원,강원,강릉시,31건어물,건어물,장소,https://map.naver.com/p/entry/place/1117111622
+강원,강원,춘천시,감자아일랜드춘천,"맥주,호프",장소,https://map.naver.com/p/entry/place/1975966576
+강원,강원,강릉시,강릉칼제비본점,"칼국수,만두",장소,https://map.naver.com/p/entry/place/1717795976
+강원,강원,평창군,납작식당,고기·구이,검색,https://map.naver.com/p/search/%EB%82%A9%EC%9E%91%EC%8B%9D%EB%8B%B9%20%ED%8F%89%EC%B0%BD%EA%B5%B0
+강원,강원,고성군,백촌막국수,면·국밥,검색,https://map.naver.com/p/search/%EB%B0%B1%EC%B4%8C%EB%A7%89%EA%B5%AD%EC%88%98%20%EA%B3%A0%EC%84%B1%EA%B5%B0
+강원,강원,강릉시,보헤미안박이추커피,카페·디저트,검색,https://map.naver.com/p/search/%EB%B3%B4%ED%97%A4%EB%AF%B8%EC%95%88%EB%B0%95%EC%9D%B4%EC%B6%94%EC%BB%A4%ED%94%BC%20%EA%B0%95%EB%A6%89%EC%8B%9C
+강원,강원,춘천시,부안막국수,면·국밥,검색,https://map.naver.com/p/search/%EB%B6%80%EC%95%88%EB%A7%89%EA%B5%AD%EC%88%98%20%EC%B6%98%EC%B2%9C%EC%8B%9C
+강원,강원,평창군,부일식당,일식,검색,https://map.naver.com/p/search/%EB%B6%80%EC%9D%BC%EC%8B%9D%EB%8B%B9%20%ED%8F%89%EC%B0%BD%EA%B5%B0
+강원,강원,춘천시,샘밭막국수,면·국밥,검색,https://map.naver.com/p/search/%EC%83%98%EB%B0%AD%EB%A7%89%EA%B5%AD%EC%88%98%20%EC%B6%98%EC%B2%9C%EC%8B%9C
+강원,강원,홍천군,양지말화로구이,고기·구이,검색,https://map.naver.com/p/search/%EC%96%91%EC%A7%80%EB%A7%90%ED%99%94%EB%A1%9C%EA%B5%AC%EC%9D%B4%20%ED%99%8D%EC%B2%9C%EA%B5%B0
+강원,강원,양양군,영광정메밀국수,면·국밥,검색,https://map.naver.com/p/search/%EC%98%81%EA%B4%91%EC%A0%95%EB%A9%94%EB%B0%80%EA%B5%AD%EC%88%98%20%EC%96%91%EC%96%91%EA%B5%B0
+강원,강원,평창군,용평회관,카페·디저트,검색,https://map.naver.com/p/search/%EC%9A%A9%ED%8F%89%ED%9A%8C%EA%B4%80%20%ED%8F%89%EC%B0%BD%EA%B5%B0
+강원,강원,춘천시,우성닭갈비,고기·구이,검색,https://map.naver.com/p/search/%EC%9A%B0%EC%84%B1%EB%8B%AD%EA%B0%88%EB%B9%84%20%EC%B6%98%EC%B2%9C%EC%8B%9C
+강원,강원,평창군,운두령,고기·구이,검색,https://map.naver.com/p/search/%EC%9A%B4%EB%91%90%EB%A0%B9%20%ED%8F%89%EC%B0%BD%EA%B5%B0
+강원,강원,춘천시,원조숯불닭불고기집,고기·구이,검색,https://map.naver.com/p/search/%EC%9B%90%EC%A1%B0%EC%88%AF%EB%B6%88%EB%8B%AD%EB%B6%88%EA%B3%A0%EA%B8%B0%EC%A7%91%20%EC%B6%98%EC%B2%9C%EC%8B%9C
+강원,강원,춘천시,유포리막국수,면·국밥,검색,https://map.naver.com/p/search/%EC%9C%A0%ED%8F%AC%EB%A6%AC%EB%A7%89%EA%B5%AD%EC%88%98%20%EC%B6%98%EC%B2%9C%EC%8B%9C
+강원,강원,영월군,주천묵집,기타,검색,https://map.naver.com/p/search/%EC%A3%BC%EC%B2%9C%EB%AC%B5%EC%A7%91%20%EC%98%81%EC%9B%94%EA%B5%B0
+강원,강원,철원군,철원막국수,면·국밥,검색,https://map.naver.com/p/search/%EC%B2%A0%EC%9B%90%EB%A7%89%EA%B5%AD%EC%88%98%20%EC%B2%A0%EC%9B%90%EA%B5%B0
+강원,강원,속초시,춘선네,면·국밥,검색,https://map.naver.com/p/search/%EC%B6%98%EC%84%A0%EB%84%A4%20%EC%86%8D%EC%B4%88%EC%8B%9C
+강원,강원,춘천시,카페모요,카페·디저트,검색,https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%EB%AA%A8%EC%9A%94%20%EC%B6%98%EC%B2%9C%EC%8B%9C
+강원,강원,원주시,흥업묵집,기타,검색,https://map.naver.com/p/search/%ED%9D%A5%EC%97%85%EB%AC%B5%EC%A7%91%20%EC%9B%90%EC%A3%BC%EC%8B%9C
+강원,강원,정선군,낙원회관,한식,장소,https://map.naver.com/p/entry/place/19497051
+강원,강원,정선군,동박골식당,한식,장소,https://map.naver.com/p/entry/place/11477369
+강원,강원,정선군,정선면옥,막국수,장소,https://map.naver.com/p/entry/place/15564909
+강원,강원,평창군,방림메밀막국수,막국수,장소,https://map.naver.com/p/entry/place/13482832
+강원,강원,홍천군,늘푸름한우사랑,소고기구이,장소,https://map.naver.com/p/entry/place/12890171
+강원,강원,홍천군,장원막국수,막국수,장소,https://map.naver.com/p/entry/place/11781615
+강원,강원,속초시,봉포머구리집,생선회,장소,https://map.naver.com/p/entry/place/20420854

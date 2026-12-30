@@ -14,6 +14,17 @@ import {
   sourcesOf,
   toggleBookmarkIds,
 } from './select-top3.js';
+import {
+  MAP_CHECK_KEY,
+  MAP_PAGE,
+  filterMapItems,
+  linkKindLabel,
+  mapListByKey,
+  parseMapChecked,
+  progressLabel,
+  regionProgress,
+  toggleMapChecked,
+} from './map-lists.js';
 
 const SITUATION_TAGS = ['혼밥', '데이트', '모임', '노포', '가성비', '특별한 날'];
 const SAVED_KEY = 'top3-saved';
@@ -92,8 +103,23 @@ const els = {
   savedEmpty: $('#savedEmpty'),
   savedGoList: $('#savedGoList'),
   savedTitleCount: $('#savedTitleCount'),
+  mapsView: $('#mapsView'),
+  mapsTotalCount: $('#mapsTotalCount'),
+  mapsRegions: $('#mapsRegions'),
+  mapsProgressText: $('#mapsProgressText'),
+  mapsProgressFill: $('#mapsProgressFill'),
+  mapsFilterCount: $('#mapsFilterCount'),
+  mapsSearch: $('#mapsSearch'),
+  mapsUnsavedChip: $('#mapsUnsavedChip'),
+  mapsState: $('#mapsState'),
+  mapsStateTitle: $('#mapsStateTitle'),
+  mapsRetry: $('#mapsRetry'),
+  mapsEmpty: $('#mapsEmpty'),
+  mapsItems: $('#mapsItems'),
+  mapsMore: $('#mapsMore'),
   tabHome: $('#tabHome'),
   tabList: $('#tabList'),
+  tabMaps: $('#tabMaps'),
   tabSaved: $('#tabSaved'),
   savedCount: $('#savedCount'),
   backdrop: $('#backdrop'),
@@ -122,9 +148,10 @@ const state = {
   area: null,
   tag: null,
   page: 0,
-  view: 'home', // home | results | list | saved
+  view: 'home', // home | results | list | maps | saved
   filters: { crossOnly: false, blueRibbonOnly: false, cuisineGroup: null, hasHours: false },
   list: { q: '', region: 'all', cuisine: 'all', award: 'all', limit: LIST_PAGE },
+  map: { doc: null, loading: false, region: null, q: '', unsavedOnly: false, limit: MAP_PAGE, checked: [] },
   saved: [],
   reviews: [],
   rendered: { home: false, list: false, saved: false },
@@ -138,6 +165,7 @@ let sheetKind = null;
 let hideTimer = 0;
 let toastTimer = 0;
 let searchTimer = 0;
+let mapSearchTimer = 0;
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -271,6 +299,7 @@ async function loadData() {
   els.home.hidden = true;
   els.results.hidden = true;
   els.listView.hidden = true;
+  els.mapsView.hidden = true;
   els.savedView.hidden = true;
   els.error.hidden = true;
   els.errorDetail.hidden = true;
@@ -300,17 +329,24 @@ function setView(view) {
   els.home.hidden = view !== 'home';
   els.results.hidden = view !== 'results';
   els.listView.hidden = view !== 'list';
+  els.mapsView.hidden = view !== 'maps';
   els.savedView.hidden = view !== 'saved';
   els.loading.hidden = true;
   els.error.hidden = true;
   const tab = view === 'results' ? 'home' : view;
-  for (const [id, el] of [['home', els.tabHome], ['list', els.tabList], ['saved', els.tabSaved]]) {
+  for (const [id, el] of [['home', els.tabHome], ['list', els.tabList], ['maps', els.tabMaps], ['saved', els.tabSaved]]) {
     el.setAttribute('aria-selected', String(id === tab));
   }
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 function switchTab(tab) {
+  if (tab === 'maps') {
+    // 지도 모음은 식당 데이터와 별도 파일(권역별 네이버지도 링크)을 쓴다
+    setView('maps');
+    ensureMapsLoaded();
+    return;
+  }
   if (state.restaurants.length === 0) {
     // 데이터 로드 실패 상태에서 목록 탭을 눌러 '0곳'으로 보이는 것을 막는다
     if (!els.error.hidden) els.error.scrollIntoView({ behavior: 'auto', block: 'center' });
@@ -673,6 +709,137 @@ function renderSaved() {
   els.savedEmpty.hidden = items.length !== 0;
   els.savedItems.hidden = items.length === 0;
   els.savedItems.innerHTML = items.map((r, i) => listRowHTML(r, i + 1)).join('');
+}
+
+/* ── 지도 모음 (권역별 네이버지도 링크) ─── */
+
+function loadMapChecked() {
+  try {
+    state.map.checked = parseMapChecked(localStorage.getItem(MAP_CHECK_KEY));
+  } catch {
+    state.map.checked = [];
+  }
+}
+
+function persistMapChecked() {
+  try {
+    localStorage.setItem(MAP_CHECK_KEY, JSON.stringify(state.map.checked));
+  } catch {
+    // 저장이 막힌 환경(사파리 프라이빗 등)에서는 이번 세션에만 적용
+  }
+}
+
+async function fetchMapLists() {
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  let timer = 0;
+  const arm = (ms) => {
+    if (!ctrl) return;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, ms);
+  };
+  try {
+    arm(FETCH_HEADERS_TIMEOUT_MS);
+    const opts = {};
+    if (ctrl) opts.signal = ctrl.signal;
+    const res = await fetch('data/georeusam-naver-maps.json', opts);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    arm(FETCH_BODY_TIMEOUT_MS);
+    const json = await res.json();
+    if (!Array.isArray(json.lists) || json.lists.length === 0) throw new Error('빈 지도 목록');
+    return json;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+async function ensureMapsLoaded(force = false) {
+  if (state.map.loading) return;
+  if (state.map.doc && !force) {
+    renderMaps();
+    return;
+  }
+  state.map.loading = true;
+  els.mapsState.hidden = false;
+  els.mapsStateTitle.textContent = '지도 목록을 불러오는 중…';
+  els.mapsRetry.hidden = true;
+  els.mapsItems.hidden = true;
+  els.mapsMore.hidden = true;
+  els.mapsEmpty.hidden = true;
+  try {
+    const doc = await fetchMapLists();
+    state.map.doc = doc;
+    state.map.region = mapListByKey(doc, state.map.region)?.key ?? null;
+    els.mapsState.hidden = true;
+    els.mapsItems.hidden = false;
+    els.mapsTotalCount.textContent = `${doc.total}곳`;
+    renderMaps();
+  } catch {
+    els.mapsState.hidden = false;
+    els.mapsStateTitle.textContent = '지도 목록을 불러오지 못했어요.';
+    els.mapsRetry.hidden = false;
+  } finally {
+    state.map.loading = false;
+  }
+}
+
+function mapRowHTML(item) {
+  const on = state.map.checked.includes(item.id);
+  const kind = item.kind === 'place' ? 'place' : 'search';
+  const sub = [item.area, item.cuisine].filter(Boolean).map(esc).join(' · ');
+  return `
+    <li class="map-row">
+      <button class="map-check" type="button" data-action="toggle-map-check" data-id="${esc(item.id)}" aria-pressed="${on}" aria-label="${esc(item.name)} 저장 체크"><span class="map-check-box" aria-hidden="true">✓</span></button>
+      <span class="map-main">
+        <span class="map-name">${esc(item.name)}</span>
+        <span class="map-sub">${sub}${sub ? ' ' : ''}<span class="lk lk-${kind}">${linkKindLabel(kind)}</span></span>
+      </span>
+      <a class="map-btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.name)} 네이버지도 열기">네이버지도 <span aria-hidden="true">↗</span></a>
+    </li>`;
+}
+
+function updateMapProgress(list = mapListByKey(state.map.doc, state.map.region)) {
+  if (!list) return;
+  const { saved, total, percent } = regionProgress(list, state.map.checked);
+  els.mapsProgressText.textContent = progressLabel(saved, total);
+  els.mapsProgressFill.style.width = `${percent}%`;
+}
+
+function renderMaps() {
+  const doc = state.map.doc;
+  if (!doc) return;
+  const list = mapListByKey(doc, state.map.region);
+  if (!list) return;
+  state.map.region = list.key;
+
+  els.mapsRegions.innerHTML = doc.lists
+    .map(
+      (l) =>
+        `<button class="chip sm" type="button" data-action="pick-map-region" data-key="${esc(l.key)}" aria-pressed="${l.key === list.key}">${esc(l.label)} <small>${l.total}</small></button>`,
+    )
+    .join('');
+  els.mapsTotalCount.textContent = `${doc.total}곳`;
+  els.mapsUnsavedChip.setAttribute('aria-pressed', String(state.map.unsavedOnly));
+
+  const filtered = filterMapItems(list.items, { q: state.map.q, unsavedOnly: state.map.unsavedOnly, checked: state.map.checked });
+  const shown = filtered.slice(0, state.map.limit);
+  els.mapsItems.innerHTML = shown.map(mapRowHTML).join('');
+  els.mapsEmpty.hidden = filtered.length !== 0;
+  const remain = filtered.length - shown.length;
+  els.mapsMore.hidden = remain <= 0;
+  els.mapsMore.textContent = `더 보기 (${remain}곳 남음)`;
+  els.mapsFilterCount.textContent = filtered.length === list.total ? '' : `${filtered.length}곳 표시`;
+  updateMapProgress(list);
+}
+
+function toggleMapCheck(id) {
+  state.map.checked = toggleMapChecked(state.map.checked, id);
+  persistMapChecked();
+  const on = state.map.checked.includes(id);
+  document.querySelectorAll(`[data-action="toggle-map-check"][data-id="${id}"]`).forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(on));
+  });
+  updateMapProgress();
+  if (state.map.unsavedOnly) renderMaps();
 }
 
 /* ── 음식 종류 · 지역 · 상황 시트 ────────── */
@@ -1081,6 +1248,12 @@ function onClick(event) {
     openDetail(target.dataset.id);
   } else if (action === 'toggle-save') {
     toggleSave(target.dataset.id);
+  } else if (action === 'toggle-map-check') {
+    toggleMapCheck(target.dataset.id);
+  } else if (action === 'pick-map-region') {
+    state.map.region = target.dataset.key || state.map.region;
+    state.map.limit = MAP_PAGE;
+    renderMaps();
   } else if (action === 'copy-address') {
     copyAddress(target.dataset.id);
   } else if (action === 'list-award') {
@@ -1119,6 +1292,7 @@ function onKeydown(event) {
 
 function init() {
   loadSaved();
+  loadMapChecked();
   updateSavedBadge();
   loadReviews();
   renderReviews();
@@ -1190,6 +1364,23 @@ function init() {
   els.listMore.addEventListener('click', () => {
     state.list.limit += LIST_PAGE;
     renderList();
+  });
+
+  els.mapsRetry.addEventListener('click', () => ensureMapsLoaded(true));
+  els.mapsUnsavedChip.addEventListener('click', () => {
+    state.map.unsavedOnly = !state.map.unsavedOnly;
+    state.map.limit = MAP_PAGE;
+    renderMaps();
+  });
+  els.mapsSearch.addEventListener('input', () => {
+    state.map.q = els.mapsSearch.value;
+    state.map.limit = MAP_PAGE;
+    window.clearTimeout(mapSearchTimer);
+    mapSearchTimer = window.setTimeout(renderMaps, 100);
+  });
+  els.mapsMore.addEventListener('click', () => {
+    state.map.limit += MAP_PAGE;
+    renderMaps();
   });
 
   document.addEventListener('click', onClick);

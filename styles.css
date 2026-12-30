@@ -1416,6 +1416,212 @@ main {
   margin-top: 18px;
 }
 
+/* ── 지도 모음 (권역별 네이버지도 링크) ─── */
+.maps-intro {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.lk {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--badge-bg);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink-2);
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.lk-place {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.lk-search {
+  border-style: dashed;
+  background: transparent;
+}
+
+.maps-regions {
+  display: flex;
+  gap: 8px;
+  margin: 0 -20px;
+  padding: 2px 20px 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.maps-regions::-webkit-scrollbar {
+  display: none;
+}
+
+.maps-regions .chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.maps-progress {
+  margin: 6px 0 14px;
+}
+
+.maps-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 22px;
+}
+
+.maps-progress-text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.maps-filter-count {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.maps-progress-bar {
+  margin-top: 6px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.maps-progress-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: width 0.2s ease;
+}
+
+.maps-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.maps-view .state {
+  margin: 12px 0 0;
+}
+
+.map-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.map-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+}
+
+.map-row + .map-row {
+  border-top: 1px solid var(--line);
+}
+
+.map-check {
+  flex: 0 0 auto;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-check-box {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.map-check[aria-pressed="true"] .map-check-box {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+.map-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+}
+
+.map-name {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.map-row .map-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.maps-csv {
+  width: 100%;
+  margin-top: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maps-progress-bar span {
+    transition: none;
+  }
+}
+
 /* 하단 탭 */
 .tabbar {
   position: fixed;
