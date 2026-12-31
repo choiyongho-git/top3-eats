@@ -2,6 +2,20 @@
 
 ---
 
+## 📈 SEO 보강 — canonical · OG/Twitter 카드 · JSON-LD · sitemap lastmod (2026-12-31 · `georeusam-final`)
+
+> 기존 기능·레이아웃·디자인 변경 없음 (head의 메타·구조화 데이터와 정적 파일만 추가)
+> 테스트 `/workspace/.local/bin/node --test tests/*.test.js` **63/63 PASS** · 라이브 https://rjfm3.choiyongho.kr/ 반영 확인
+
+- `index.html` `<head>`: `<link rel="canonical" href="https://rjfm3.choiyongho.kr/">` · `meta[name=robots]` · `meta[name=keywords]` 추가
+- OG/Twitter: `og:site_name`·`og:locale`·`og:image`(`/og.png`, 1200×630)·`og:image:type/width/height/alt` · `twitter:card=summary_large_image`·`twitter:title/description/image/image:alt` 보강
+- `og.png` 신규 (1200×630, 검/크림 모노크롬 — 기존 `og:title`/`og:description` 문구 유지)
+- JSON-LD `WebSite` + `WebApplication` (`@graph`, 한국어 설명 · 전국 899곳 검증 맛집 큐레이션 · 무료 · `inLanguage: ko-KR`)
+- `sitemap.xml`에 `<lastmod>2026-12-31</lastmod>` 추가 · `robots.txt`(Google-Extended Allow · Sitemap) 무변경 유지
+- `tests/ui-static.test.js`: 외부 리소스 금지 검사에서 canonical 링크만 예외 처리 + canonical/lastmod/JSON-LD 회귀 검사 2건 추가
+
+---
+
 ## 🗺️ 권역별 네이버지도 모음 탭 — 8권역 899곳 · 저장 체크 · CSV 다운로드 (2026-12-30 · `georeusam-final`)
 
 > 커밋 `3de96f8` (코드·데이터·테스트) → 이 AUDIT_LOG 커밋 · 라이브 https://rjfm3.choiyongho.kr/ 자동 배포 완료

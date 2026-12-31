@@ -201,7 +201,8 @@ test('프로덕션 코드에 console.log와 외부 스크립트가 없다', () =
     assert.doesNotMatch(read(f), /console\.log\(/, `${f}`);
   }
   assert.doesNotMatch(html, /<script[^>]+src="https?:/);
-  assert.doesNotMatch(html, /<link[^>]+href="https?:/);
+  // canonical 링크(SEO)는 외부 리소스 요청이 아니므로 제외 — 외부 스타일시트·프리커넥트 등만 금지
+  assert.doesNotMatch(html.replace(/<link[^>]+rel="canonical"[^>]*>/g, ''), /<link[^>]+href="https?:/);
 });
 
 test('정적 파일과 배포 설정이 갖춰져 있다', () => {
@@ -212,8 +213,11 @@ test('정적 파일과 배포 설정이 갖춰져 있다', () => {
   assert.ok(Array.isArray(vercel.headers) && vercel.headers.length >= 2);
   // 2026-12-26: 커스텀 도메인으로 이전 — sitemap.xml·og:url 모두 rjfm3.choiyongho.kr 기준
   assert.match(read('sitemap.xml'), /<loc>https:\/\/rjfm3\.choiyongho\.kr\/<\/loc>/);
+  assert.match(read('sitemap.xml'), /<lastmod>2026-12-31<\/lastmod>/);
   assert.doesNotMatch(read('sitemap.xml'), /choiyongho-git\.github\.io/);
   assert.match(html, /property="og:url" content="https:\/\/rjfm3\.choiyongho\.kr\/"/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/rjfm3\.choiyongho\.kr\/">/);
+  assert.match(html, /<script type="application\/ld\+json">/);
   assert.equal(read('index.html').match(/<h1/g)?.length, 1, 'h1은 하나');
 });
 
