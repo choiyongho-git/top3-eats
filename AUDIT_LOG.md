@@ -2,6 +2,43 @@
 
 ---
 
+## 📍 지도 모음 `내 장소` 저장 · 저장함 연동 · 내 장소 필터/CSV (2027-01-02 · `georeusam-final`)
+
+> 코드 커밋 `c5a349f` → 이 AUDIT_LOG 커밋 · 라이브 https://rjfm3.choiyongho.kr/ 자동 반영 확인
+> 테스트 `/workspace/.local/bin/node --test tests/*.test.js` **67/67 PASS** (기존 63 + 내 장소 4) · Playwright 로컬·라이브 **14/14 checks · 0 failures**
+
+### 1) 확인한 기존 상태
+- **저장함** 탭: `localStorage` 키 **`top3-saved`** (`parseBookmarks`·`toggleBookmarkIds`·`savedRestaurants`) — 식당 id 문자열 배열. `updateSavedBadge()`가 하단 탭 배지(`#savedCount`)를 그림.
+- **지도 모음** 탭: `localStorage` 키 **`georeusam-map-checked`** (`parseMapChecked`·`toggleMapChecked`) — 지도 체크(진행률) 전용. 데이터 `data/georeusam-naver-maps.json` 899곳 id가 `restaurants.json` 899곳과 **1:1 일치**함을 확인(테스트로 고정) → 지도 모음에서 저장한 id를 저장함이 그대로 읽는다.
+- 혼동 지점: 지도 모음 진행률 문구가 `0 / 354 저장함`이라 저장함 탭과 같은 말을 써서, 지도 체크를 **`지도 체크 0 / 354`** 로 바꿔 구분.
+
+### 2) 추가한 것
+- **지도 모음 각 행 `♡ 내 장소` / `♥ 내 장소 ✓` 토글 버튼** — 저장함과 **같은 `top3-saved` 저장소**를 쓰는 `data-action="toggle-save"` 재사용. 저장/해제 시 토스트(`내 장소에 담았어요 · 저장함에서 모아 볼 수 있어요` / `내 장소에서 뺐어요`).
+- **양방향 즉시 동기화** — `toggleSave()`: 저장함 배지 · 상세/목록/저장함/지도 모음 버튼(`refreshSaveButtons`) · `내 장소 (N)` 칩 개수 · CSV 버튼을 같은 `state.saved`로 갱신. 추천/전체 목록/상세 시트/저장함에서 저장·삭제해도 지도 모음 행 버튼과 칩이 즉시 반영.
+- **`내 장소 (N)` 필터 칩** (`#mapsMyOnlyChip`, `저장 안 한 곳만` 옆) — 전 권역에서 저장해 둔 곳만 문서 순서(서울→…→강원)로 모아 보기, 각 행에 `네이버지도 ↗` + `♥ 내 장소 ✓`(해제) 그대로. 검색어(q)와 함께 동작, `저장 안 한 곳만`과는 상호 배타(하나를 켜면 다른 쪽 해제), 권역 칩을 누르면 필터가 풀리고 그 권역으로 이동.
+- **빈 상태 안내** — 내 장소 0곳에서 `내 장소 (0)` 필터를 누르면 `아직 저장한 내 장소가 없어요 · 마음에 드는 곳의 ‘내 장소’ 버튼을 눌러 보세요`. 필터 중에는 진행률 자리에 `내 장소 N곳` 표시.
+- **`내 장소만 CSV로 받기 (N곳)`** (`#mapsCsvMine`, `buildMyPlacesCsv`) — 저장한 곳만 기존 지도 CSV와 같은 7열(권역·시도·세부지역·식당명·카테고리·링크유형·네이버지도URL) · UTF-8 BOM · 파일명 `거르삼_내_장소_N곳.csv`. 0곳이면 비활성.
+- **개인정보 격리** — 새 `localStorage` 키 없음(기존 `top3-saved`만), 기본값 `[]`, 서버 전송 없음. 내 장소 CSV도 브라우저에서 Blob으로만 생성.
+- 라벨 정리: 지도 모음 안내문에 `지도 체크`(왼쪽 네모)와 `♡ 내 장소`(저장함) 구분 설명, 저장함 빈 상태 문구에 지도 모음 `♡ 내 장소` 안내 추가.
+- 파일: `src/map-lists.js`(`allMapItems`·`myPlaceItems`·`buildMyPlacesCsv`·`progressLabel` 변경) · `src/app.js` · `index.html` · `styles.css`(`.my-place-btn` 44px·`.maps-csv-mine`) · `tests/my-places-maps.test.js`(신규 4) · `tests/map-lists.test.js`(진행률 라벨 기대값 1건 갱신) · `AGENTS.md`/`CLAUDE.md`/`README.md`(테스트 67개·내 장소 반영)
+
+### 3) 검증
+- 단위·정적 **67/67 PASS**: 899곳 id 1:1·문서 순서·중복/없는 id 무시 · 지도 모음↔저장함 양방향 토글 시뮬레이션 · CSV BOM/헤더/행/따옴표 이스케이프 · UI 배선(`data-action="toggle-save"`·같은 `SAVED_KEY`만 사용·상호 배타·`updateMyPlacesUi`·44px).
+- 로컬·라이브 Playwright `/workspace/_scratch/georeusam_maps_myplaces_verify.py` **PASS · 14 checks · 0 failures**:
+  - 새 컨텍스트 `저장함 0곳`·`내 장소 (0)`·빈 상태 문구·CSV 비활성 → 지도 체크 2곳(`지도 체크 2 / 354`) → 서울 가겐·밍글스 `내 장소` 저장 → `내 장소 (2)` → 필터 2행 + 네이버지도 링크·해제 버튼 → 권역 왕복 → 내 장소 CSV 다운로드(`거르삼_내_장소_2곳.csv`, BOM, 헤더+2행) → `저장함` 탭에 정확히 밍글스·가겐(최신순) → 새로고침 유지(배지 2·지도 체크 2/354 유지) → 저장함에서 1곳 삭제 → 지도 모음 `내 장소 (1)`·밍글스 버튼 해제로 즉시 동기화 → 필터에서 마지막 1곳 해제 → 빈 상태 → 전체 목록 저장(♡)·상세 시트 저장 → 지도 모음 `내 장소 (2)` 동기화.
+  - 별도 새 컨텍스트: 저장함 0곳·내 장소 (0)·눌린 버튼 0 (격리 확인).
+  - 390 다크 · PC 1280: 가로 스크롤 0 · 콘솔/페이지 에러 0 · 평문 이메일 0건 · `robots.txt`/`privacy.html`/`guide.html` 무변경.
+- 라이브 `https://rjfm3.choiyongho.kr/` Pages 반영 확인 후 `MODE=live` 재검증 PASS.
+- 스크린샷: `/workspace/screenshots/georeusam-maps/my-places-maps-mobile-390.png` · `/workspace/screenshots/georeusam-maps/my-places-saved-mobile-390.png` (+ `live/` 폴더에 필터 화면·390 다크·1280 PC)
+
+### 4) 한계
+- 지도 모음 행이 이름·요약·`내 장소` 버튼 3줄이 되어 기존(약 58px)보다 높다(약 107px). 40곳씩 `더 보기`는 그대로.
+- `내 장소만 CSV로 받기`는 검색어로 좁힌 결과가 아니라 저장한 내 장소 전체를 내려받는다.
+- 기존 지도 체크 진행률 문구를 `N / M 저장함` → `지도 체크 N / M`으로 바꿨다 — 옛 문구를 기대값으로 둔 스크래치 스크립트(`georeusam_maps_verify.py`)는 진행률 문구 18건만 실패(기능 실패 0).
+- Playwright Chromium으로만 검증(실기기 iOS Safari 미검증).
+
+---
+
 ## 📈 SEO 보강 — canonical · OG/Twitter 카드 · JSON-LD · sitemap lastmod (2026-12-31 · `georeusam-final`)
 
 > 기존 기능·레이아웃·디자인 변경 없음 (head의 메타·구조화 데이터와 정적 파일만 추가)
