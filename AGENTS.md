@@ -14,6 +14,7 @@
 
 - 라이브: https://choiyongho-git.github.io/top3-eats/ · https://rjfm3.choiyongho.kr/ (GitHub Pages, **`georeusam-final`** 브랜치 루트 + 커스텀 도메인. 모든 경로는 상대경로 `./data/...` 로 두 주소 모두 동작)
 - 저장소: https://github.com/choiyongho-git/top3-eats
+- 지도 모음 탭의 **`내 장소`** 버튼은 저장함과 같은 `localStorage` 키(`top3-saved`)를 쓰고, 지도 체크는 `georeusam-map-checked`로 분리된다.
 - 제품명: **거르삼** — 2026-12-26 최종 전환(구 DIT · Top 3 Eats). 저장소 이름(`top3-eats`)과 Pages URL은 기존 링크 보호를 위해 바꾸지 않는다. `localStorage` 키(`top3-saved`·`top3-theme`)도 호환을 위해 그대로 둔다.
 - 사용자: **용호** (용호가 직접 폰으로 써 보고 피드백을 준다. 한국어로 소통한다.)
 
@@ -26,13 +27,13 @@ index.html               첫 화면 한 장 (추천 홈 / 결과 / 전체 목록
 styles.css               스타일 (라이트·다크, 모바일 우선, 44px 터치 타깃, 16px 입력)
 src/app.js               데이터 로드·렌더·이벤트 (탭·필터·시트·저장함·지도 모음·테마·토스트)
 src/select-top3.js       선별 로직 (등급·3축 검증 정렬, 필터·검색, 3곳 순환, 저장함 유틸) — 순수 함수, DOM 없음
-src/map-lists.js         지도 모음 순수 로직 (권역 진행률·저장 체크·검색/미저장 필터) — DOM 없음
+src/map-lists.js         지도 모음 순수 로직 (권역 진행률·지도 체크·검색/미저장 필터·내 장소(저장함) 모음·CSV) — DOM 없음
 data/restaurants.json    식당 데이터 899곳 + meta (1.9MB)
 data/georeusam-naver-maps.json  권역별 네이버지도 모음 8권역 899곳 (장소 645 · 검색 254)
 data/georeusam-naver-maps.csv   같은 내용 CSV (UTF-8 BOM · 지도 모음 탭 다운로드)
 data/types.d.ts          데이터 타입 정의 (JSDoc용)
 data/README.md           엄선 기준 · 3축 스키마 · 출처 기록 규칙 · 식당 추가 가이드
-tests/*.test.js          node:test 단위·정적 검증 (63개)
+tests/*.test.js          node:test 단위·정적 검증 (67개)
 AUDIT_LOG.md             단계별 작업 기록 (최신 기록이 맨 위)
 AGENTS.md / CLAUDE.md    이 문서 (다른 AI용 인수인계)
 vercel.json              (대비용) Vercel 정적 배포 헤더 설정 — 현재 실사용 안 함
@@ -134,7 +135,7 @@ status, statusCheckedAt, lastChecked, naverMapUrl, provenance
 # 작업 위치
 cd /workspace/top3-eats
 
-# 단위·정적 테스트 (전원 통과 필수 · 63개)
+# 단위·정적 테스트 (전원 통과 필수 · 67개)
 /workspace/.local/bin/node --test tests/*.test.js        # 또는: npm test (node가 PATH에 있으면)
 
 # 로컬 미리보기 (정적 서버)
@@ -163,7 +164,7 @@ LD_LIBRARY_PATH=/workspace/_scratch/shlibs:/workspace/.local/sysroot/usr/lib/x86
 
 ## 8. 배포 흐름
 
-1. 테스트 63개 전원 통과 + 로컬 Playwright 통과.
+1. 테스트 67개 전원 통과 + 로컬 Playwright 통과.
 2. `AUDIT_LOG.md`에 결과 기록(전/후 수치, 출처, 한계).
 3. 커밋 → 푸시: `git push origin georeusam-final` → GitHub Pages 자동 재배포(1~2분).
 4. 배포 확인: `curl -s https://choiyongho-git.github.io/top3-eats/data/restaurants.json` 의 `meta.count`·`index.html`의 새 id 존재 확인 → `MODE=live`로 Playwright 재검증.

@@ -53,9 +53,9 @@ export function regionProgress(list, checked = []) {
   return { saved, total, percent };
 }
 
-/** 진행률 문구 — 예: "3 / 37 저장함" */
+/** 진행률 문구 — 예: "지도 체크 3 / 37" (저장함 탭의 '내 장소'와 구분되는 지도 체크 전용 라벨) */
 export function progressLabel(saved, total) {
-  return `${saved} / ${total} 저장함`;
+  return `지도 체크 ${saved} / ${total}`;
 }
 
 /** 링크 유형 표시 — placeId 직통(장소) vs 검색 */
@@ -67,4 +67,38 @@ export function linkKindLabel(kind) {
 export function mapListByKey(doc, key) {
   const lists = Array.isArray(doc?.lists) ? doc.lists : [];
   return lists.find((l) => l.key === key) ?? lists[0] ?? null;
+}
+
+/** 전체 권역을 문서 순서대로 펼친 지도 항목 — 각 항목에 listKey·listLabel(권역 이름)을 붙인다 */
+export function allMapItems(doc) {
+  const lists = Array.isArray(doc?.lists) ? doc.lists : [];
+  const out = [];
+  for (const list of lists) {
+    const items = Array.isArray(list?.items) ? list.items : [];
+    for (const item of items) out.push({ ...item, listKey: list.key, listLabel: list.label });
+  }
+  return out;
+}
+
+/** 내 장소(저장함 id, localStorage 'top3-saved')에 담긴 지도 항목 — 권역 문서 순서 유지, 중복·없는 id 무시 */
+export function myPlaceItems(doc, saved = []) {
+  const savedSet = saved instanceof Set ? saved : new Set(Array.isArray(saved) ? saved : []);
+  if (savedSet.size === 0) return [];
+  return allMapItems(doc).filter((item) => savedSet.has(item.id));
+}
+
+export const MAP_CSV_HEADER = ['권역', '시도', '세부지역', '식당명', '카테고리', '링크유형', '네이버지도URL'];
+
+function csvField(value) {
+  const s = String(value ?? '');
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+/** 내 장소만 CSV 문자열 — UTF-8 BOM + 기존 지도 CSV와 같은 7열 · CRLF */
+export function buildMyPlacesCsv(doc, saved = []) {
+  const rows = [MAP_CSV_HEADER];
+  for (const item of myPlaceItems(doc, saved)) {
+    rows.push([item.listLabel, item.region, item.area, item.name, item.cuisine, linkKindLabel(item.kind), item.url]);
+  }
+  return `\uFEFF${rows.map((r) => r.map(csvField).join(',')).join('\r\n')}\r\n`;
 }

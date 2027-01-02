@@ -153,7 +153,7 @@ test('지도 모음 순수 로직: 저장 체크 파싱·토글·진행률·필�
   const two = [gangwon.items[0].id, gangwon.items[3].id];
   assert.deepEqual(regionProgress(gangwon, two), { saved: 2, total: 37, percent: 5 });
   assert.deepEqual(regionProgress(gangwon, [...two, 'gaggen']), { saved: 2, total: 37, percent: 5 });
-  assert.equal(progressLabel(3, 37), '3 / 37 저장함');
+  assert.equal(progressLabel(3, 37), '지도 체크 3 / 37');
 
   assert.equal(linkKindLabel('place'), '장소');
   assert.equal(linkKindLabel('search'), '검색');

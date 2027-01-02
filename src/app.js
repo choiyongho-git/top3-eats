@@ -17,9 +17,11 @@ import {
 import {
   MAP_CHECK_KEY,
   MAP_PAGE,
+  buildMyPlacesCsv,
   filterMapItems,
   linkKindLabel,
   mapListByKey,
+  myPlaceItems,
   parseMapChecked,
   progressLabel,
   regionProgress,
@@ -111,6 +113,9 @@ const els = {
   mapsFilterCount: $('#mapsFilterCount'),
   mapsSearch: $('#mapsSearch'),
   mapsUnsavedChip: $('#mapsUnsavedChip'),
+  mapsMyOnlyChip: $('#mapsMyOnlyChip'),
+  mapsMyOnlyCount: $('#mapsMyOnlyCount'),
+  mapsCsvMine: $('#mapsCsvMine'),
   mapsState: $('#mapsState'),
   mapsStateTitle: $('#mapsStateTitle'),
   mapsRetry: $('#mapsRetry'),
@@ -151,7 +156,7 @@ const state = {
   view: 'home', // home | results | list | maps | saved
   filters: { crossOnly: false, blueRibbonOnly: false, cuisineGroup: null, hasHours: false },
   list: { q: '', region: 'all', cuisine: 'all', award: 'all', limit: LIST_PAGE },
-  map: { doc: null, loading: false, region: null, q: '', unsavedOnly: false, limit: MAP_PAGE, checked: [] },
+  map: { doc: null, loading: false, region: null, q: '', unsavedOnly: false, myOnly: false, limit: MAP_PAGE, checked: [] },
   saved: [],
   reviews: [],
   rendered: { home: false, list: false, saved: false },
@@ -784,16 +789,20 @@ async function ensureMapsLoaded(force = false) {
 
 function mapRowHTML(item) {
   const on = state.map.checked.includes(item.id);
+  const mine = isSaved(item.id);
   const kind = item.kind === 'place' ? 'place' : 'search';
-  const sub = [item.area, item.cuisine].filter(Boolean).map(esc).join(' · ');
+  const subParts = state.map.myOnly ? [item.region, item.area, item.cuisine] : [item.area, item.cuisine];
+  const sub = subParts.filter(Boolean).map(esc).join(' · ');
+  const name = esc(item.name);
   return `
     <li class="map-row">
-      <button class="map-check" type="button" data-action="toggle-map-check" data-id="${esc(item.id)}" aria-pressed="${on}" aria-label="${esc(item.name)} 저장 체크"><span class="map-check-box" aria-hidden="true">✓</span></button>
-      <span class="map-main">
-        <span class="map-name">${esc(item.name)}</span>
+      <button class="map-check" type="button" data-action="toggle-map-check" data-id="${esc(item.id)}" aria-pressed="${on}" aria-label="${name} 지도 체크"><span class="map-check-box" aria-hidden="true">✓</span></button>
+      <div class="map-main">
+        <span class="map-name">${name}</span>
         <span class="map-sub">${sub}${sub ? ' ' : ''}<span class="lk lk-${kind}">${linkKindLabel(kind)}</span></span>
-      </span>
-      <a class="map-btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.name)} 네이버지도 열기">네이버지도 <span aria-hidden="true">↗</span></a>
+        <button class="my-place-btn" type="button" data-action="toggle-save" data-id="${esc(item.id)}" data-name="${name}" aria-pressed="${mine}" aria-label="${name} 내 장소 ${mine ? '해제' : '저장'}">${mine ? '♥ 내 장소 ✓' : '♡ 내 장소'}</button>
+      </div>
+      <a class="map-btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${name} 네이버지도 열기">네이버지도 <span aria-hidden="true">↗</span></a>
     </li>`;
 }
 
@@ -804,31 +813,69 @@ function updateMapProgress(list = mapListByKey(state.map.doc, state.map.region))
   els.mapsProgressFill.style.width = `${percent}%`;
 }
 
+/** 내 장소(저장함) 개수 — 지도 문서가 있으면 899곳과 교집합, 없으면 저장 id 수 */
+function myPlaceCount() {
+  if (state.map.doc) return myPlaceItems(state.map.doc, state.saved).length;
+  return state.saved.length;
+}
+
+/** 내 장소 관련 UI(필터 칩 개수·CSV 버튼)를 state.saved에 맞춘다 */
+function updateMyPlacesUi() {
+  const n = myPlaceCount();
+  if (els.mapsMyOnlyCount) els.mapsMyOnlyCount.textContent = `(${n})`;
+  if (els.mapsMyOnlyChip) els.mapsMyOnlyChip.setAttribute('aria-pressed', String(state.map.myOnly));
+  if (els.mapsCsvMine) {
+    els.mapsCsvMine.disabled = n === 0;
+    els.mapsCsvMine.textContent = `내 장소만 CSV로 받기 (${n}곳) ↓`;
+  }
+}
+
 function renderMaps() {
   const doc = state.map.doc;
   if (!doc) return;
   const list = mapListByKey(doc, state.map.region);
   if (!list) return;
   state.map.region = list.key;
+  const myOnly = state.map.myOnly;
 
   els.mapsRegions.innerHTML = doc.lists
     .map(
       (l) =>
-        `<button class="chip sm" type="button" data-action="pick-map-region" data-key="${esc(l.key)}" aria-pressed="${l.key === list.key}">${esc(l.label)} <small>${l.total}</small></button>`,
+        `<button class="chip sm" type="button" data-action="pick-map-region" data-key="${esc(l.key)}" aria-pressed="${!myOnly && l.key === list.key}">${esc(l.label)} <small>${l.total}</small></button>`,
     )
     .join('');
   els.mapsTotalCount.textContent = `${doc.total}곳`;
   els.mapsUnsavedChip.setAttribute('aria-pressed', String(state.map.unsavedOnly));
+  updateMyPlacesUi();
 
-  const filtered = filterMapItems(list.items, { q: state.map.q, unsavedOnly: state.map.unsavedOnly, checked: state.map.checked });
+  let baseTotal;
+  let filtered;
+  if (myOnly) {
+    const mine = myPlaceItems(doc, state.saved);
+    baseTotal = mine.length;
+    filtered = filterMapItems(mine, { q: state.map.q });
+  } else {
+    baseTotal = list.total;
+    filtered = filterMapItems(list.items, { q: state.map.q, unsavedOnly: state.map.unsavedOnly, checked: state.map.checked });
+  }
   const shown = filtered.slice(0, state.map.limit);
   els.mapsItems.innerHTML = shown.map(mapRowHTML).join('');
+  els.mapsEmpty.textContent =
+    myOnly && baseTotal === 0
+      ? '아직 저장한 내 장소가 없어요 · 마음에 드는 곳의 ‘내 장소’ 버튼을 눌러 보세요'
+      : '조건에 맞는 식당이 없어요. 검색어나 권역을 바꿔 보세요.';
   els.mapsEmpty.hidden = filtered.length !== 0;
   const remain = filtered.length - shown.length;
   els.mapsMore.hidden = remain <= 0;
   els.mapsMore.textContent = `더 보기 (${remain}곳 남음)`;
-  els.mapsFilterCount.textContent = filtered.length === list.total ? '' : `${filtered.length}곳 표시`;
-  updateMapProgress(list);
+  if (myOnly) {
+    els.mapsProgressText.textContent = `내 장소 ${baseTotal}곳`;
+    els.mapsProgressFill.style.width = baseTotal > 0 ? '100%' : '0%';
+    els.mapsFilterCount.textContent = state.map.q ? `${filtered.length}곳 표시` : '';
+  } else {
+    updateMapProgress(list);
+    els.mapsFilterCount.textContent = filtered.length === list.total ? '' : `${filtered.length}곳 표시`;
+  }
 }
 
 function toggleMapCheck(id) {
@@ -1006,16 +1053,53 @@ function refreshSaveButtons() {
     else if (btn.classList.contains('save-icon')) {
       btn.textContent = on ? '♥' : '♡';
       btn.setAttribute('aria-label', on ? '저장 해제' : '저장');
+    } else if (btn.classList.contains('my-place-btn')) {
+      btn.textContent = on ? '♥ 내 장소 ✓' : '♡ 내 장소';
+      const name = btn.dataset.name ? `${btn.dataset.name} ` : '';
+      btn.setAttribute('aria-label', `${name}내 장소 ${on ? '해제' : '저장'}`);
     } else btn.textContent = on ? '저장됨' : '저장';
   });
 }
 
-function toggleSave(id) {
+/** 저장함(top3-saved) 토글 — 상세·목록·저장함·지도 모음의 '내 장소'가 같은 저장소를 쓴다 */
+function toggleSave(id, from = '') {
+  const was = isSaved(id);
   state.saved = toggleBookmarkIds(state.saved, id);
   persistSaved();
   updateSavedBadge();
   refreshSaveButtons();
+  updateMyPlacesUi();
   if (state.view === 'saved') renderSaved();
+  if (state.view === 'maps' && state.map.myOnly) renderMaps();
+  if (from === 'maps') showToast(was ? '내 장소에서 뺐어요' : '내 장소에 담았어요 · 저장함에서 모아 볼 수 있어요');
+}
+
+function downloadCsv(text, filename) {
+  try {
+    const blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function downloadMyPlacesCsv() {
+  if (!state.map.doc) return;
+  const mine = myPlaceItems(state.map.doc, state.saved);
+  if (mine.length === 0) {
+    showToast('저장한 내 장소가 없어요');
+    return;
+  }
+  const ok = downloadCsv(buildMyPlacesCsv(state.map.doc, state.saved), `거르삼_내_장소_${mine.length}곳.csv`);
+  showToast(ok ? `내 장소 ${mine.length}곳을 CSV로 받았어요` : 'CSV를 만들지 못했어요');
 }
 
 function showToast(message) {
@@ -1247,10 +1331,11 @@ function onClick(event) {
   } else if (action === 'open-detail') {
     openDetail(target.dataset.id);
   } else if (action === 'toggle-save') {
-    toggleSave(target.dataset.id);
+    toggleSave(target.dataset.id, target.classList.contains('my-place-btn') ? 'maps' : '');
   } else if (action === 'toggle-map-check') {
     toggleMapCheck(target.dataset.id);
   } else if (action === 'pick-map-region') {
+    state.map.myOnly = false;
     state.map.region = target.dataset.key || state.map.region;
     state.map.limit = MAP_PAGE;
     renderMaps();
@@ -1294,6 +1379,7 @@ function init() {
   loadSaved();
   loadMapChecked();
   updateSavedBadge();
+  updateMyPlacesUi();
   loadReviews();
   renderReviews();
 
@@ -1369,9 +1455,17 @@ function init() {
   els.mapsRetry.addEventListener('click', () => ensureMapsLoaded(true));
   els.mapsUnsavedChip.addEventListener('click', () => {
     state.map.unsavedOnly = !state.map.unsavedOnly;
+    if (state.map.unsavedOnly) state.map.myOnly = false;
     state.map.limit = MAP_PAGE;
     renderMaps();
   });
+  els.mapsMyOnlyChip.addEventListener('click', () => {
+    state.map.myOnly = !state.map.myOnly;
+    if (state.map.myOnly) state.map.unsavedOnly = false;
+    state.map.limit = MAP_PAGE;
+    renderMaps();
+  });
+  els.mapsCsvMine.addEventListener('click', downloadMyPlacesCsv);
   els.mapsSearch.addEventListener('input', () => {
     state.map.q = els.mapsSearch.value;
     state.map.limit = MAP_PAGE;

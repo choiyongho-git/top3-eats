@@ -1561,7 +1561,7 @@ main {
 
 .map-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   padding: 7px 0;
 }
@@ -1610,6 +1610,35 @@ main {
   display: block;
 }
 
+/* 지도 모음 행 — '내 장소'(저장함 top3-saved) 토글 버튼 */
+.my-place-btn {
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.my-place-btn:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+
+.my-place-btn[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
 .map-name {
   display: block;
   font-size: 15.5px;
@@ -1644,8 +1673,18 @@ main {
   margin-top: 22px;
 }
 
+.maps-csv-mine {
+  margin-top: 12px;
+}
+
+.maps-csv-mine:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .maps-progress-bar span {
+  .maps-progress-bar span,
+  .my-place-btn {
     transition: none;
   }
 }
